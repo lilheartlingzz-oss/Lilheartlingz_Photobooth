@@ -1,2407 +1,949 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Heartlingz Photobooth — Luxury Keepsake Studio</title>
-<meta name="theme-color" content="#560B18" />
-<meta name="description" content="Heartlingz Photobooth luxury keepsake studio for tablet photo sessions." />
-<link rel="manifest" href="manifest.webmanifest" />
-<link rel="apple-touch-icon" href="icons/icon-192.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --champagne: #F2E5C6;
-    --sand-gold: #F2D9A0;
-    --burgundy: #75162D;
-    --dark-maroon: #560B18;
-    --deep-wine: #3B010B;
-    --cream-card: #FAF3E3;
-    --cream-soft: #F7ECD2;
-    --border-gold: rgba(117, 22, 45, 0.16);
-    --text-primary: #3B010B;
-    --text-secondary: #6E3442;
-    --text-muted: #8C5864;
-  }
-
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  html, body {
-    margin: 0;
-    padding: 0;
-    min-height: 100%;
-    background-color: var(--champagne);
-    color: var(--text-primary);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .font-serif-editorial {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-  }
-
-  /* Subtle luxury grain / gold glow */
-  .studio-bg {
-    min-height: 100vh;
-    background:
-      radial-gradient(circle at 12% 8%, rgba(242, 217, 160, 0.75) 0%, transparent 42%),
-      radial-gradient(circle at 90% 15%, rgba(117, 22, 45, 0.06) 0%, transparent 45%),
-      radial-gradient(circle at 50% 100%, rgba(242, 217, 160, 0.5) 0%, transparent 55%),
-      var(--champagne);
-    padding: 20px 24px 48px;
-  }
-
-  .app-shell {
-    max-width: 1120px;
-    margin: 0 auto;
-  }
-
-  /* Header Bar */
-  .top-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    background: rgba(250, 243, 227, 0.85);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(117, 22, 45, 0.14);
-    border-radius: 24px;
-    padding: 14px 20px;
-    box-shadow: 0 10px 30px rgba(59, 1, 11, 0.06);
-    margin-bottom: 24px;
-    flex-wrap: wrap;
-  }
-
-  .brand-lockup {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .brand-emblem {
-    width: 50px;
-    height: 50px;
-    border-radius: 16px;
-    background: linear-gradient(145deg, var(--burgundy), var(--deep-wine));
-    color: var(--sand-gold);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 6px 16px rgba(59, 1, 11, 0.22);
-    flex-shrink: 0;
-  }
-
-  .brand-title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1.05;
-    color: var(--deep-wine);
-    margin: 0;
-    letter-spacing: -0.01em;
-  }
-
-  .brand-subtitle {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--burgundy);
-    margin-top: 3px;
-  }
-
-  /* Mode Switcher */
-  .mode-switch {
-    display: inline-flex;
-    align-items: center;
-    background: var(--sand-gold);
-    padding: 4px;
-    border-radius: 999px;
-    border: 1px solid rgba(117, 22, 45, 0.18);
-  }
-
-  .mode-btn {
-    border: none;
-    background: transparent;
-    color: var(--deep-wine);
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 10px 20px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    min-height: 42px;
-  }
-
-  .mode-btn.active {
-    background: var(--burgundy);
-    color: var(--champagne);
-    box-shadow: 0 4px 12px rgba(86, 11, 24, 0.28);
-  }
-
-  /* Stepper */
-  .stepper-bar {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-    margin-bottom: 24px;
-  }
-
-  @media (max-width: 720px) {
-    .stepper-bar {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Heartlingz Photobooth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { champagne:'#F2E5C6', sandgold:'#F2D9A0', burgundy:'#75162D', maroon:'#560B18', deepwine:'#3B010B', cream:'#FFFDF9' },
+        fontFamily: { serif:['"Playfair Display"','"Cormorant Garamond"','Georgia','serif'], sans:['"Plus Jakarta Sans"','-apple-system','BlinkMacSystemFont','sans-serif'] },
+        boxShadow: { luxury:'0 14px 38px -10px rgba(59,1,11,0.16)', card:'0 8px 24px -6px rgba(59,1,11,0.10)', strip:'0 20px 45px -12px rgba(59,1,11,0.28)' }
+      } }
+    };
+  </script>
+  <style>
+    :root { --bg-champagne:#F2E5C6; }
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body { background-color: var(--bg-champagne); color:#3B010B; font-family:'Plus Jakarta Sans',sans-serif; overflow-x:hidden; min-height:100vh; }
+    .luxury-surface { background-color:#F2E5C6; background-image: radial-gradient(at 15% 15%, rgba(242,217,160,0.55) 0px, transparent 50%), radial-gradient(at 85% 85%, rgba(242,217,160,0.45) 0px, transparent 55%); }
+    ::-webkit-scrollbar { width:6px; height:6px; } ::-webkit-scrollbar-track { background:#F2E5C6; } ::-webkit-scrollbar-thumb { background:#75162D; border-radius:9999px; }
+    @keyframes cameraFlash { 0% { opacity:.95; } 100% { opacity:0; } }
+    .animate-flash { animation: cameraFlash .45s cubic-bezier(.22,1,.36,1) forwards; }
+    @keyframes fadeSlideUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    .step-enter { animation: fadeSlideUp .32s ease-out forwards; }
+    @keyframes countPop { 0% { transform:scale(.6); opacity:0; } 40% { transform:scale(1.12); opacity:1; } 100% { transform:scale(1); opacity:.95; } }
+    .count-pop { animation: countPop .85s ease-out forwards; }
+    .peach { background: linear-gradient(135deg,#F2D9A0,#D8B2A2); }
+    @media print {
+      body * { visibility:hidden !important; }
+      #print-area, #print-area * { visibility:visible !important; }
+      #print-area { position:fixed !important; inset:0 !important; width:100% !important; height:100% !important; display:flex !important; flex-wrap:wrap !important; align-items:center !important; justify-content:center !important; gap:12mm !important; background:#FFF !important; padding:5mm !important; margin:0 !important; z-index:99999 !important; }
+      #print-area img { max-height:95vh !important; width:auto !important; object-fit:contain !important; box-shadow:none !important; page-break-inside:avoid !important; }
     }
-  }
-
-  .step-pill {
-    background: rgba(250, 243, 227, 0.65);
-    border: 1px solid rgba(117, 22, 45, 0.12);
-    border-radius: 16px;
-    padding: 10px 12px;
-    text-align: left;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .step-pill.active {
-    background: var(--burgundy);
-    border-color: var(--dark-maroon);
-    color: var(--champagne);
-    box-shadow: 0 8px 20px rgba(86, 11, 24, 0.2);
-  }
-
-  .step-pill.completed:not(.active) {
-    background: var(--cream-soft);
-    border-color: rgba(117, 22, 45, 0.3);
-  }
-
-  .step-num {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    opacity: 0.75;
-  }
-
-  .step-name {
-    font-size: 12px;
-    font-weight: 700;
-    margin-top: 2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  @media (max-width: 640px) {
-    .step-name {
-      display: none;
-    }
-    .step-pill {
-      text-align: center;
-      padding: 10px 6px;
-    }
-  }
-
-  /* Main Surface Card */
-  .studio-card {
-    background: var(--cream-card);
-    border: 1px solid rgba(117, 22, 45, 0.16);
-    border-radius: 28px;
-    padding: 28px;
-    box-shadow: 0 18px 44px rgba(59, 1, 11, 0.08);
-  }
-
-  @media (max-width: 640px) {
-    .studio-card {
-      padding: 18px;
-      border-radius: 22px;
-    }
-  }
-
-  .step-kicker {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--burgundy);
-    margin-bottom: 6px;
-  }
-
-  .step-heading {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: clamp(32px, 4.5vw, 46px);
-    font-weight: 700;
-    line-height: 1.05;
-    color: var(--deep-wine);
-    margin: 0 0 8px;
-  }
-
-  .step-lead {
-    font-size: 15px;
-    color: var(--text-secondary);
-    margin: 0;
-  }
-
-  .heading-row {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 22px;
-    flex-wrap: wrap;
-  }
-
-  .shot-badge {
-    background: var(--sand-gold);
-    color: var(--deep-wine);
-    border: 1px solid rgba(117, 22, 45, 0.22);
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-  }
-
-  /* Viewfinder */
-  .viewfinder-box {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    max-height: 500px;
-    border-radius: 24px;
-    background: var(--deep-wine);
-    border: 3px solid var(--dark-maroon);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.45), 0 14px 30px rgba(59, 1, 11, 0.18);
-  }
-
-  @media (max-width: 640px) {
-    .viewfinder-box {
-      aspect-ratio: 4 / 3;
-    }
-  }
-
-  .viewfinder-box video,
-  .viewfinder-box img.captured-preview {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .viewfinder-box video.mirrored {
-    transform: scaleX(-1);
-  }
-
-  .standby-overlay {
-    text-align: center;
-    padding: 24px;
-    color: var(--champagne);
-    max-width: 420px;
-    z-index: 2;
-  }
-
-  .heart-ring {
-    width: 76px;
-    height: 76px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(242, 217, 160, 0.45);
-    background: rgba(117, 22, 45, 0.45);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 18px;
-    color: var(--sand-gold);
-  }
-
-  .standby-title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 32px;
-    font-weight: 600;
-    margin: 0 0 8px;
-    color: var(--champagne);
-  }
-
-  .standby-sub {
-    font-size: 14px;
-    color: rgba(242, 229, 198, 0.8);
-    margin: 0 0 20px;
-    line-height: 1.5;
-  }
-
-  .shot-dots {
-    display: inline-flex;
-    gap: 10px;
-    padding: 8px 16px;
-    border-radius: 999px;
-    background: rgba(59, 1, 11, 0.72);
-    border: 1px solid rgba(242, 217, 160, 0.25);
-  }
-
-  .shot-dot {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: rgba(242, 229, 198, 0.28);
-    transition: all 0.25s ease;
-  }
-
-  .shot-dot.filled {
-    background: var(--sand-gold);
-    box-shadow: 0 0 10px rgba(242, 217, 160, 0.8);
-    transform: scale(1.15);
-  }
-
-  .countdown-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(59, 1, 11, 0.48);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
-    pointer-events: none;
-  }
-
-  .countdown-num {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 120px;
-    font-weight: 700;
-    color: var(--sand-gold);
-    text-shadow: 0 10px 35px rgba(0, 0, 0, 0.65);
-    line-height: 1;
-    animation: popIn 0.35s ease;
-  }
-
-  @keyframes popIn {
-    0% { transform: scale(0.65); opacity: 0.3; }
-    100% { transform: scale(1); opacity: 1; }
-  }
-
-  .flash-overlay {
-    position: absolute;
-    inset: 0;
-    background: var(--champagne);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 20;
-    transition: opacity 0.28s ease-out;
-  }
-
-  .flash-overlay.active {
-    opacity: 0.95;
-    transition: none;
-  }
-
-  /* Tablet-friendly Buttons */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 50px;
-    padding: 12px 22px;
-    border-radius: 999px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.18s ease;
-    border: 1.5px solid transparent;
-    user-select: none;
-  }
-
-  .btn:active {
-    transform: scale(0.98);
-  }
-
-  .btn:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-    transform: none;
-  }
-
-  .btn-primary {
-    background: linear-gradient(135deg, var(--burgundy), var(--dark-maroon));
-    color: var(--champagne);
-    border-color: var(--deep-wine);
-    box-shadow: 0 8px 20px rgba(86, 11, 24, 0.25);
-  }
-
-  .btn-primary:hover:not(:disabled) {
-    filter: brightness(1.08);
-  }
-
-  .btn-gold {
-    background: var(--sand-gold);
-    color: var(--deep-wine);
-    border-color: rgba(117, 22, 45, 0.25);
-  }
-
-  .btn-outline {
-    background: rgba(255, 255, 255, 0.55);
-    color: var(--deep-wine);
-    border-color: rgba(117, 22, 45, 0.25);
-  }
-
-  .btn-outline:hover:not(:disabled) {
-    background: var(--sand-gold);
-  }
-
-  .btn-soft-burgundy {
-    background: rgba(117, 22, 45, 0.12);
-    color: var(--burgundy);
-    border-color: rgba(117, 22, 45, 0.22);
-  }
-
-  .controls-bar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 20px;
-    flex-wrap: wrap;
-  }
-
-  .footer-meta-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(117, 22, 45, 0.12);
-    flex-wrap: wrap;
-  }
-
-  .keepsake-quote {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
-    font-size: 17px;
-    color: var(--burgundy);
-    margin: 0;
-  }
-
-  /* Step 2: 4 Photo Grid */
-  .moments-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-
-  @media (max-width: 900px) {
-    .moments-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  .moment-card {
-    background: var(--champagne);
-    border: 1.5px solid rgba(117, 22, 45, 0.18);
-    border-radius: 20px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .moment-frame {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    border-radius: 14px;
-    overflow: hidden;
-    background: linear-gradient(135deg, var(--sand-gold), rgba(117, 22, 45, 0.18));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .moment-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .moment-tag {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    background: rgba(59, 1, 11, 0.78);
-    color: var(--sand-gold);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-  }
-
-  /* Step 3: Layout Selector */
-  .layouts-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 24px;
-  }
-
-  @media (max-width: 820px) {
-    .layouts-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .layout-card {
-    background: #FFFDF8;
-    border: 2px solid rgba(117, 22, 45, 0.16);
-    border-radius: 22px;
-    padding: 20px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .layout-card.selected {
-    border-color: var(--burgundy);
-    background: var(--cream-soft);
-    box-shadow: 0 12px 26px rgba(117, 22, 45, 0.15);
-    transform: translateY(-2px);
-  }
-
-  .layout-mini-preview {
-    width: 130px;
-    height: 165px;
-    background: var(--champagne);
-    border: 1.5px solid rgba(117, 22, 45, 0.22);
-    border-radius: 10px;
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    margin-bottom: 14px;
-    box-shadow: 0 6px 14px rgba(59, 1, 11, 0.08);
-  }
-
-  .mini-slot {
-    background: linear-gradient(135deg, var(--sand-gold), rgba(117, 22, 45, 0.24));
-    border-radius: 4px;
-    flex: 1;
-    margin-bottom: 5px;
-  }
-
-  .mini-postcard-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5px;
-    flex: 1;
-    margin-bottom: 5px;
-  }
-
-  .mini-collage-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5px;
-    flex: 1;
-    margin-bottom: 5px;
-  }
-
-  .mini-footer {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--burgundy);
-    text-transform: uppercase;
-  }
-
-  .layout-title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--deep-wine);
-    margin: 0 0 4px;
-  }
-
-  .layout-desc {
-    font-size: 13px;
-    color: var(--text-secondary);
-    margin: 0;
-  }
-
-  /* Step 4: Customize Split */
-  .customize-layout {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 24px;
-    align-items: start;
-  }
-
-  @media (max-width: 860px) {
-    .customize-layout {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .controls-panel {
-    background: var(--champagne);
-    border: 1px solid rgba(117, 22, 45, 0.16);
-    border-radius: 22px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .field-group label {
-    display: block;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--burgundy);
-    margin-bottom: 8px;
-  }
-
-  .field-group select,
-  .field-group input[type="text"] {
-    width: 100%;
-    min-height: 48px;
-    padding: 10px 14px;
-    border-radius: 14px;
-    border: 1.5px solid rgba(117, 22, 45, 0.22);
-    background: #FFFDF8;
-    color: var(--deep-wine);
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 14px;
-    outline: none;
-  }
-
-  .field-group select:focus,
-  .field-group input[type="text"]:focus {
-    border-color: var(--burgundy);
-    box-shadow: 0 0 0 3px rgba(117, 22, 45, 0.12);
-  }
-
-  .swatch-row {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .swatch-btn {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 14px;
-    border: 1.5px solid rgba(117, 22, 45, 0.18);
-    background: #FFFDF8;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--deep-wine);
-    text-align: left;
-  }
-
-  .swatch-btn.active {
-    border-color: var(--burgundy);
-    background: var(--sand-gold);
-  }
-
-  .swatch-dot {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(59, 1, 11, 0.25);
-    flex-shrink: 0;
-  }
-
-  .toggle-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: #FFFDF8;
-    padding: 12px 14px;
-    border-radius: 14px;
-    border: 1.5px solid rgba(117, 22, 45, 0.16);
-  }
-
-  .preview-stage {
-    background: var(--champagne);
-    border: 1px solid rgba(117, 22, 45, 0.16);
-    border-radius: 22px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .canvas-frame-wrap {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    max-height: 540px;
-  }
-
-  canvas.keepsake-canvas {
-    max-width: 100%;
-    max-height: 520px;
-    width: auto;
-    height: auto;
-    border-radius: 12px;
-    box-shadow: 0 16px 36px rgba(59, 1, 11, 0.22);
-    background: #FFFDF8;
-  }
-
-  /* Step 5: Ready / Print / QR */
-  .ready-layout {
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 26px;
-    align-items: start;
-  }
-
-  @media (max-width: 860px) {
-    .ready-layout {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .action-stack-card {
-    background: var(--champagne);
-    border: 1px solid rgba(117, 22, 45, 0.18);
-    border-radius: 24px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .qr-box-card {
-    background: #FFFDF8;
-    border: 1.5px solid rgba(117, 22, 45, 0.2);
-    border-radius: 20px;
-    padding: 18px;
-    display: flex;
-    gap: 18px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  .qr-canvas-holder {
-    background: #FFFFFF;
-    padding: 10px;
-    border-radius: 14px;
-    border: 1px solid rgba(117, 22, 45, 0.18);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .qr-meta {
-    flex: 1;
-    min-width: 190px;
-  }
-
-  .session-code-pill {
-    display: inline-block;
-    background: var(--sand-gold);
-    color: var(--deep-wine);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 6px;
-  }
-
-  .qr-url-text {
-    font-size: 12px;
-    color: var(--text-secondary);
-    word-break: break-all;
-    background: var(--champagne);
-    padding: 8px 10px;
-    border-radius: 10px;
-    margin: 8px 0 12px;
-    border: 1px dashed rgba(117, 22, 45, 0.28);
-  }
-
-  /* Modal / Digital Guest Gallery */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(59, 1, 11, 0.68);
-    backdrop-filter: blur(6px);
-    z-index: 100;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-  }
-
-  .modal-backdrop.open {
-    display: flex;
-  }
-
-  .modal-panel {
-    background: var(--cream-card);
-    border: 2px solid var(--sand-gold);
-    border-radius: 26px;
-    max-width: 680px;
-    width: 100%;
-    max-height: 88vh;
-    overflow-y: auto;
-    padding: 24px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
-  }
-
-  .modal-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-
-  .single-shots-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin-top: 16px;
-  }
-
-  .single-shot-item {
-    background: var(--champagne);
-    border-radius: 14px;
-    padding: 8px;
-    border: 1px solid rgba(117, 22, 45, 0.16);
-    text-align: center;
-  }
-
-  .single-shot-item img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 10px;
-    display: block;
-    margin-bottom: 8px;
-  }
-
-  /* Owner Mode */
-  .owner-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 24px;
-  }
-
-  @media (max-width: 820px) {
-    .owner-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .history-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    max-height: 360px;
-    overflow-y: auto;
-  }
-
-  .history-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: var(--champagne);
-    padding: 12px 14px;
-    border-radius: 14px;
-    border: 1px solid rgba(117, 22, 45, 0.14);
-  }
-
-  .toast-banner {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--deep-wine);
-    color: var(--sand-gold);
-    border: 1px solid var(--sand-gold);
-    padding: 12px 22px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.25s ease;
-    z-index: 200;
-  }
-
-  .toast-banner.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  /* Heartlingz tablet/PWA refinements */
-  html { min-height: 100%; }
-  body { overscroll-behavior-y: contain; }
-  button, select, input { touch-action: manipulation; }
-  .btn, .mode-btn, .step-pill, .layout-card, .swatch-btn { touch-action: manipulation; }
-  @media (min-width: 900px) {
-    .studio-bg { padding: clamp(20px, 3vw, 40px) clamp(24px, 4vw, 56px) 48px; }
-    .studio-card { padding: clamp(28px, 3vw, 42px); }
-    .viewfinder-box { max-height: min(58vh, 620px); }
-  }
-  @media (orientation: landscape) and (max-height: 700px) {
-    .studio-bg { padding-top: 12px; }
-    .top-header { margin-bottom: 14px; }
-    .stepper-bar { margin-bottom: 14px; }
-    .viewfinder-box { max-height: 54vh; }
-  }
-  @media (display-mode: standalone) {
-    .studio-bg { padding-top: max(14px, env(safe-area-inset-top)); padding-bottom: max(24px, env(safe-area-inset-bottom)); }
-  }
-
-  /* Print Styles */
-  @page { size: auto; margin: 8mm; }
-  @media print {
-    body {
-      background: #FFFFFF !important;
-      margin: 0;
-      padding: 0;
-    }
-    .studio-bg {
-      background: #FFFFFF !important;
-      padding: 0 !important;
-    }
-    .top-header,
-    .stepper-bar,
-    .action-stack-card,
-    .heading-row,
-    .toast-banner,
-    .modal-backdrop {
-      display: none !important;
-    }
-    .studio-card {
-      box-shadow: none !important;
-      border: none !important;
-      background: #FFFFFF !important;
-      padding: 0 !important;
-    }
-    #printCopiesContainer {
-      display: flex !important;
-      flex-wrap: wrap;
-      gap: 16px;
-      justify-content: center;
-      align-items: flex-start;
-    }
-    #printCopiesContainer img {
-      max-height: 92vh;
-      width: auto;
-      page-break-inside: avoid;
-    }
-  }
-
-  #printCopiesContainer {
-    display: none;
-  }
-</style>
+  </style>
 </head>
-<body>
-<div class="studio-bg">
-  <div class="app-shell">
-    <!-- Top Brand Header -->
-    <header class="top-header">
-      <div class="brand-lockup">
-        <div class="brand-emblem" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20.5s-7-4.5-9.2-9.1C1.1 7.8 3.6 4 7.3 4c2.1 0 3.7 1.1 4.7 2.5C13 5.1 14.6 4 16.7 4c3.7 0 6.2 3.8 4.5 7.4-2.2 4.6-9.2 9.1-9.2 9.1z"/>
-            <path d="M12 9.2v4.6"/>
-            <path d="M9.7 11.5h4.6"/>
+<body class="luxury-surface selection:bg-burgundy selection:text-champagne">
+
+  <div id="print-area" class="hidden"></div>
+  <input type="file" id="device-photo-input" accept="image/*" capture="user" multiple class="hidden" />
+  <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-md px-4"></div>
+
+  <div class="min-h-screen flex flex-col max-w-6xl mx-auto px-4 sm:px-8 py-4 sm:py-6">
+
+    <header class="w-full bg-champagne/90 backdrop-blur-md border-b border-sandgold pb-4 mb-6 sm:mb-8 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-sandgold border border-burgundy/25 shadow-sm flex items-center justify-center shrink-0">
+          <svg class="w-7 h-7 sm:w-8 sm:h-8 text-burgundy" viewBox="0 0 32 32" fill="none">
+            <path d="M16 27.2C16 27.2 4.5 19.6 4.5 11.4C4.5 7.7 7.4 4.8 11.1 4.8C13.3 4.8 15.2 5.9 16 7.5C16.8 5.9 18.7 4.8 20.9 4.8C24.6 4.8 27.5 7.7 27.5 11.4C27.5 19.6 16 27.2 16 27.2Z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 10.5L17.1 13.1L19.8 14.2L17.1 15.3L16 17.9L14.9 15.3L12.2 14.2L14.9 13.1L16 10.5Z" fill="currentColor"/>
           </svg>
         </div>
         <div>
-          <h1 class="brand-title">Heartlingz Photobooth</h1>
-          <div class="brand-subtitle">Luxury Keepsake Studio</div>
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-deepwine leading-none">Heartlingz Photobooth</h1>
+          <p class="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-burgundy mt-1.5">LUXURY KEEPSAKE STUDIO</p>
         </div>
       </div>
-
-      <div class="mode-switch" role="tablist" aria-label="App Mode">
-        <button id="guestModeBtn" class="mode-btn active" type="button" onclick="setAppMode('guest')">Guest mode</button>
-        <button id="ownerModeBtn" class="mode-btn" type="button" onclick="setAppMode('owner')">Owner mode</button>
+      <div class="bg-sandgold/70 p-1.5 rounded-full border border-burgundy/20 flex items-center shadow-inner">
+        <button id="btn-mode-guest" onclick="switchAppMode('guest')" class="px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 bg-burgundy text-champagne shadow-sm cursor-pointer">Guest mode</button>
+        <button id="btn-mode-owner" onclick="switchAppMode('owner')" class="px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 text-deepwine hover:text-burgundy cursor-pointer">Owner mode</button>
       </div>
     </header>
 
-    <!-- GUEST MODE -->
-    <main id="guestView">
-      <!-- 5-Step Progress Bar -->
-      <nav class="stepper-bar" aria-label="Guest experience steps">
-        <button type="button" class="step-pill active" data-step="1" onclick="goToStep(1)">
-          <div class="step-num">Step 1</div>
-          <div class="step-name">Strike a pose</div>
-        </button>
-        <button type="button" class="step-pill" data-step="2" onclick="goToStep(2)">
-          <div class="step-num">Step 2</div>
-          <div class="step-name">Photo moments</div>
-        </button>
-        <button type="button" class="step-pill" data-step="3" onclick="goToStep(3)">
-          <div class="step-num">Step 3</div>
-          <div class="step-name">Keepsake style</div>
-        </button>
-        <button type="button" class="step-pill" data-step="4" onclick="goToStep(4)">
-          <div class="step-num">Step 4</div>
-          <div class="step-name">Little touch</div>
-        </button>
-        <button type="button" class="step-pill" data-step="5" onclick="goToStep(5)">
-          <div class="step-num">Step 5</div>
-          <div class="step-name">Ready &amp; QR</div>
-        </button>
-      </nav>
+    <main id="guest-experience" class="flex-1 flex flex-col">
 
-      <!-- STEP 1: STRIKE A POSE -->
-      <section id="step1" class="studio-card">
-        <div class="heading-row">
+      <!-- STEP 1: CHOOSE FRAME (now before the camera) -->
+      <section id="step-1" class="step-enter flex-1 flex flex-col justify-between">
+        <div>
+          <p class="text-xs font-bold tracking-[0.18em] uppercase text-burgundy mb-1">GUEST EXPERIENCE &bull; STEP 1</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepwine">Choose your keepsake style</h2>
+          <p class="text-sm sm:text-base text-maroon/85 mt-1">Pick your frame first. We will take the photos to fit it.</p>
+          <div id="frame-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-7"></div>
+        </div>
+        <div class="mt-8 pt-5 border-t border-sandgold flex items-center justify-between gap-4">
+          <p class="font-serif italic text-sm sm:text-base text-maroon">A little frame makes a big difference.</p>
+          <button onclick="goToStep(2)" class="px-8 py-4 rounded-full bg-burgundy hover:bg-maroon text-champagne font-bold text-sm sm:text-base flex items-center gap-2 transition-all shadow-luxury cursor-pointer"><span>Open the camera</span><span>&rarr;</span></button>
+        </div>
+      </section>
+
+      <!-- STEP 2: CAMERA -->
+      <section id="step-2" class="hidden step-enter flex-1 flex flex-col justify-between">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
           <div>
-            <div class="step-kicker">Guest Experience &middot; Step 1</div>
-            <h2 class="step-heading">Strike a pose!</h2>
-            <p class="step-lead">Look at the camera and get ready for your close-up.</p>
+            <p class="text-xs font-bold tracking-[0.18em] uppercase text-burgundy mb-1">GUEST EXPERIENCE &bull; STEP 2</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepwine">Strike a pose!</h2>
+            <p class="text-sm sm:text-base text-maroon/85 mt-1">Fit your face inside the dotted guide. That is what your frame will show.</p>
           </div>
-          <div id="photoCounterBadge" class="shot-badge">&bull; Photo 1 of 4</div>
+          <div class="bg-sandgold/85 border border-burgundy/25 px-4 py-2 rounded-full flex items-center gap-2.5 shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-burgundy animate-pulse"></span>
+            <span id="step1-photo-counter" class="text-sm font-bold text-deepwine">Photo 1 of 4</span>
+          </div>
         </div>
 
-        <div class="viewfinder-box" id="viewfinderBox">
-          <video id="cameraVideo" class="mirrored" autoplay playsinline muted style="display:none;"></video>
-          <img id="slotReviewOverlay" class="captured-preview" alt="Captured shot preview" style="display:none;" />
+        <div id="viewfinder" class="relative w-full aspect-[4/3] sm:aspect-[16/10] max-h-[540px] bg-deepwine rounded-[2rem] border-4 border-sandgold shadow-luxury overflow-hidden flex items-center justify-center">
+          <div class="absolute inset-3 sm:inset-4 rounded-[1.4rem] border border-sandgold/20 pointer-events-none z-20"></div>
+          <video id="camera-video" autoplay playsinline muted class="hidden w-full h-full object-cover -scale-x-100 z-10"></video>
+          <div id="frame-guide" class="hidden absolute z-20 pointer-events-none rounded-xl border-2 border-dashed border-sandgold/90" style="box-shadow:0 0 0 9999px rgba(59,1,11,.38)"></div>
 
-          <div id="standbyOverlay" class="standby-overlay">
-            <div class="heart-ring">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M12 20.5s-7-4.5-9.2-9.1C1.1 7.8 3.6 4 7.3 4c2.1 0 3.7 1.1 4.7 2.5C13 5.1 14.6 4 16.7 4c3.7 0 6.2 3.8 4.5 7.4-2.2 4.6-9.2 9.1-9.2 9.1z"/>
-              </svg>
+          <div id="camera-idle-state" class="z-10 flex flex-col items-center justify-center text-center px-6 max-w-md">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-sandgold/30 bg-maroon/40 flex items-center justify-center mb-5 shadow-inner">
+              <svg class="w-9 h-9 sm:w-10 sm:h-10 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
             </div>
-            <h3 class="standby-title">Ready when you are</h3>
-            <p class="standby-sub">Enable your live camera below to begin capturing your moments, or upload photos from your tablet.</p>
-            <div class="shot-dots" id="shotDots">
-              <span class="shot-dot"></span>
-              <span class="shot-dot"></span>
-              <span class="shot-dot"></span>
-              <span class="shot-dot"></span>
-            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-champagne mb-2">Ready when you are</h3>
+            <p class="text-sm text-champagne/75 leading-relaxed">Enable your live camera below to begin capturing your moments, or upload photos directly from your tablet.</p>
           </div>
 
-          <div id="countdownOverlay" class="countdown-overlay" style="display:none;">
-            <div id="countdownNumber" class="countdown-num">3</div>
+          <div id="retake-mode-banner" class="hidden absolute top-6 left-1/2 -translate-x-1/2 z-30 bg-burgundy text-champagne border border-sandgold/50 px-5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase shadow-lg">Retaking Shot #<span id="retake-shot-number">1</span></div>
+          <div id="countdown-overlay" class="hidden absolute inset-0 z-30 bg-deepwine/45 backdrop-blur-[2px] flex flex-col items-center justify-center">
+            <span id="countdown-number" class="font-serif text-8xl sm:text-9xl font-bold text-champagne drop-shadow-[0_6px_24px_rgba(0,0,0,0.65)]">3</span>
+            <span class="text-xs uppercase tracking-[0.25em] text-sandgold font-semibold mt-2">Hold your smile</span>
           </div>
-
-          <div id="flashOverlay" class="flash-overlay"></div>
+          <div id="flash-overlay" class="hidden absolute inset-0 bg-cream z-40 pointer-events-none"></div>
+          <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 bg-deepwine/85 backdrop-blur-md border border-sandgold/30 px-5 py-2.5 rounded-full flex items-center gap-3" id="progress-dots"></div>
         </div>
 
-        <div class="controls-bar">
-          <button type="button" id="enableCameraBtn" class="btn btn-outline" onclick="toggleCamera()">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M23 7l-7 5 7 5V7z"/>
-              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
-            </svg>
-            <span id="enableCameraLabel">Enable camera</span>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <button id="btn-enable-camera" onclick="startCamera()" class="px-6 py-4 rounded-full bg-champagne hover:bg-sandgold/60 text-deepwine border-2 border-burgundy/30 font-semibold text-sm sm:text-base flex items-center gap-2.5 transition-all shadow-sm active:scale-[0.98] cursor-pointer">
+            <svg class="w-5 h-5 text-burgundy" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+            <span id="btn-enable-camera-label">Enable camera</span>
           </button>
-
-          <button type="button" id="capturePhotoBtn" class="btn btn-soft-burgundy" onclick="startCountdownCapture()">
-            <span style="width:9px;height:9px;border-radius:50%;background:currentColor;display:inline-block;"></span>
-            <span>Capture photo</span>
+          <button id="btn-capture-photo" onclick="triggerCaptureSequence()" class="px-8 py-4 rounded-full bg-burgundy hover:bg-maroon text-champagne font-bold text-sm sm:text-base flex items-center gap-3 transition-all shadow-luxury active:scale-[0.98] cursor-pointer">
+            <span class="w-3.5 h-3.5 rounded-full bg-sandgold"></span><span id="btn-capture-label">Capture photo</span>
           </button>
-
-          <button type="button" class="btn btn-gold" onclick="document.getElementById('fileUploadInput').click()">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="3" width="18" height="18" rx="2"/>
-              <circle cx="8.5" cy="8.5" r="1.5"/>
-              <polyline points="21 15 16 10 5 21"/>
-            </svg>
+          <button onclick="triggerDeviceUpload()" class="px-6 py-4 rounded-full bg-sandgold hover:bg-sandgold/80 text-deepwine border border-burgundy/25 font-semibold text-sm sm:text-base flex items-center gap-2.5 transition-all shadow-sm active:scale-[0.98] cursor-pointer">
+            <svg class="w-5 h-5 text-burgundy" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
             <span>Upload / Camera App</span>
           </button>
-          <input type="file" id="fileUploadInput" accept="image/*" capture="environment" multiple style="display:none;" onchange="handleFileUpload(event)" />
         </div>
 
-        <div class="footer-meta-row">
-          <button type="button" class="btn btn-outline" onclick="resetCurrentSlotOrCancel()">Cancel</button>
-          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-            <button type="button" id="reviewMomentsBtn" class="btn btn-primary" onclick="goToStep(2)">
-              Review moments &rarr;
-            </button>
-          </div>
-          <p class="keepsake-quote">Four lovely shots make one keepsake.</p>
-        </div>
-      </section>
-
-      <!-- STEP 2: YOUR PHOTO MOMENTS -->
-      <section id="step2" class="studio-card" style="display:none;">
-        <div class="heading-row">
-          <div>
-            <div class="step-kicker">Guest Experience &middot; Step 2</div>
-            <h2 class="step-heading">Your photo moments</h2>
-            <p class="step-lead">Love them? Keep going. Want another try? Retake any shot.</p>
-          </div>
-        </div>
-
-        <div class="moments-grid" id="momentsGrid"></div>
-
-        <div class="controls-bar" style="justify-content: space-between;">
-          <button type="button" class="btn btn-outline" onclick="retakeAllPhotos()">Retake all</button>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline" onclick="goToStep(1)">&larr; Camera</button>
-            <button type="button" class="btn btn-primary" onclick="goToStep(3)">Choose a frame &rarr;</button>
+        <div class="mt-6 pt-4 border-t border-sandgold flex items-center justify-between gap-4">
+          <button onclick="goToStep(1)" class="px-6 py-3 rounded-full bg-champagne hover:bg-sandgold/50 text-deepwine border border-burgundy/25 text-sm font-semibold transition-all cursor-pointer">&larr; Change frame</button>
+          <div class="flex items-center gap-4">
+            <button id="btn-step1-review" onclick="goToStep(3)" class="hidden px-5 py-2.5 rounded-full bg-maroon text-champagne text-sm font-semibold hover:bg-deepwine transition-all cursor-pointer">Review shots &rarr;</button>
+            <p class="font-serif italic text-sm sm:text-base text-maroon hidden sm:block">Lovely shots make one keepsake.</p>
           </div>
         </div>
       </section>
 
-      <!-- STEP 3: CHOOSE YOUR KEEPSAKE STYLE -->
-      <section id="step3" class="studio-card" style="display:none;">
-        <div class="heading-row">
-          <div>
-            <div class="step-kicker">Guest Experience &middot; Step 3</div>
-            <h2 class="step-heading">Choose your keepsake style</h2>
-            <p class="step-lead">A little frame makes a big difference. Pick your favorite.</p>
-          </div>
+      <!-- STEP 3: REVIEW -->
+      <section id="step-3" class="hidden step-enter flex-1 flex flex-col justify-between">
+        <div>
+          <p class="text-xs font-bold tracking-[0.18em] uppercase text-burgundy mb-1">GUEST EXPERIENCE &bull; STEP 3</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepwine">Your photo moments</h2>
+          <p class="text-sm sm:text-base text-maroon/85 mt-1">Love them? Keep going. Want another try? Retake any shot.</p>
+          <div id="review-grid" class="grid gap-4 sm:gap-6 mt-7"></div>
         </div>
-
-        <div class="layouts-grid">
-          <button type="button" class="layout-card selected" data-layout="classic_strip" onclick="selectLayout('classic_strip', this)">
-            <div class="layout-mini-preview">
-              <div class="mini-slot"></div>
-              <div class="mini-slot"></div>
-              <div class="mini-slot"></div>
-              <div class="mini-slot"></div>
-              <div class="mini-footer">HEARTLINGZ</div>
-            </div>
-            <h3 class="layout-title">Classic strip</h3>
-            <p class="layout-desc">2 &times; 6 &middot; Four frames</p>
-          </button>
-
-          <button type="button" class="layout-card" data-layout="sweet_postcard" onclick="selectLayout('sweet_postcard', this)">
-            <div class="layout-mini-preview" style="width:165px;height:130px;">
-              <div class="mini-postcard-grid">
-                <div class="mini-slot" style="margin:0;"></div>
-                <div class="mini-slot" style="margin:0;"></div>
-              </div>
-              <div class="mini-footer">A lovely day</div>
-            </div>
-            <h3 class="layout-title">Sweet postcard</h3>
-            <p class="layout-desc">4 &times; 6 &middot; Two featured frames</p>
-          </button>
-
-          <button type="button" class="layout-card" data-layout="little_collage" onclick="selectLayout('little_collage', this)">
-            <div class="layout-mini-preview" style="width:148px;height:148px;">
-              <div class="mini-collage-grid">
-                <div class="mini-slot" style="margin:0;"></div>
-                <div class="mini-slot" style="margin:0;"></div>
-                <div class="mini-slot" style="margin:0;"></div>
-                <div class="mini-slot" style="margin:0;"></div>
-              </div>
-              <div class="mini-footer">&hearts; memories &hearts;</div>
-            </div>
-            <h3 class="layout-title">Little collage</h3>
-            <p class="layout-desc">Square &middot; Four frames</p>
-          </button>
-        </div>
-
-        <div class="footer-meta-row">
-          <button type="button" class="btn btn-outline" onclick="goToStep(2)">Back</button>
-          <button type="button" class="btn btn-primary" onclick="goToStep(4)">Customize design &rarr;</button>
+        <div class="mt-8 pt-5 border-t border-sandgold flex flex-wrap items-center justify-center gap-4">
+          <button onclick="retakeAllPhotos()" class="px-7 py-4 rounded-full bg-cream/80 hover:bg-sandgold text-deepwine border border-burgundy/25 font-semibold text-sm sm:text-base transition-all shadow-sm cursor-pointer">Retake all</button>
+          <button onclick="goToStep(4)" class="px-8 py-4 rounded-full bg-burgundy hover:bg-maroon text-champagne font-bold text-sm sm:text-base flex items-center gap-2 transition-all shadow-luxury cursor-pointer"><span>Customize design</span><span>&rarr;</span></button>
         </div>
       </section>
 
-      <!-- STEP 4: ADD YOUR LITTLE TOUCH -->
-      <section id="step4" class="studio-card" style="display:none;">
-        <div class="heading-row">
-          <div>
-            <div class="step-kicker">Guest Experience &middot; Step 4</div>
-            <h2 class="step-heading">Add your little touch</h2>
-            <p class="step-lead">Choose a mood, add a note, pick a palette frame, and decide if you want your custom QR on the strip.</p>
-          </div>
-        </div>
-
-        <div class="customize-layout">
-          <div class="controls-panel">
-            <div class="field-group">
-              <label for="filterSelect">Photo Filter</label>
-              <select id="filterSelect" onchange="updateCustomization()">
-                <option value="original">Original (True-to-life)</option>
-                <option value="champagne_glow">Champagne Glow (Warm &amp; Luminous)</option>
-                <option value="burgundy_velvet">Burgundy Velvet (Rich Contrast)</option>
-                <option value="vintage_gold">Vintage Gold (Soft Sepia)</option>
-                <option value="noir_editorial">Noir Editorial (Classic B&amp;W)</option>
-              </select>
-            </div>
-
-            <div class="field-group">
-              <label for="captionInput">Your Caption</label>
-              <input id="captionInput" type="text" maxlength="46" value="A lovely day..." oninput="updateCustomization()" placeholder="Write a sweet note..." />
-            </div>
-
-            <div class="field-group">
-              <label>Frame Color</label>
-              <div class="swatch-row">
-                <button type="button" class="swatch-btn active" data-frame="#F2E5C6" onclick="selectFrameColor('#F2E5C6', this)">
-                  <span class="swatch-dot" style="background:#F2E5C6;"></span>
-                  <span>Champagne Beige</span>
-                </button>
-                <button type="button" class="swatch-btn" data-frame="#F2D9A0" onclick="selectFrameColor('#F2D9A0', this)">
-                  <span class="swatch-dot" style="background:#F2D9A0;"></span>
-                  <span>Sand Gold</span>
-                </button>
-                <button type="button" class="swatch-btn" data-frame="#75162D" onclick="selectFrameColor('#75162D', this)">
-                  <span class="swatch-dot" style="background:#75162D;"></span>
-                  <span>Burgundy</span>
-                </button>
-                <button type="button" class="swatch-btn" data-frame="#3B010B" onclick="selectFrameColor('#3B010B', this)">
-                  <span class="swatch-dot" style="background:#3B010B;"></span>
-                  <span>Deep Wine</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="toggle-row">
+      <!-- STEP 4: CUSTOMIZE -->
+      <section id="step-4" class="hidden step-enter flex-1 flex flex-col justify-between">
+        <div>
+          <p class="text-xs font-bold tracking-[0.18em] uppercase text-burgundy mb-1">GUEST EXPERIENCE &bull; STEP 4</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepwine">Add your little touch</h2>
+          <p class="text-sm sm:text-base text-maroon/85 mt-1">Choose a mood and a personal keepsake note.</p>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mt-6 items-start">
+            <div class="lg:col-span-5 bg-cream/85 backdrop-blur-sm border border-sandgold rounded-3xl p-6 shadow-card space-y-5">
               <div>
-                <div style="font-size:13px;font-weight:700;color:var(--deep-wine);">Include Custom QR on Strip</div>
-                <div style="font-size:12px;color:var(--text-secondary);">Print a scannable digital download QR on this keepsake</div>
+                <label for="select-filter" class="block text-xs font-bold tracking-[0.14em] uppercase text-burgundy mb-2">PHOTO FILTER</label>
+                <select id="select-filter" onchange="updateDesignState()" class="w-full px-4 py-3.5 rounded-2xl bg-champagne/60 border-2 border-burgundy/30 focus:border-burgundy text-deepwine font-medium text-sm sm:text-base outline-none cursor-pointer">
+                  <option value="original">Original Studio</option><option value="vintage">Warm Vintage</option><option value="rose">Soft Champagne Rose</option><option value="bw">B&amp;W Editorial</option><option value="golden">Golden Hour Glow</option>
+                </select>
               </div>
-              <input id="embedQrCheckbox" type="checkbox" checked onchange="updateCustomization()" style="width:22px;height:22px;accent-color:#75162D;cursor:pointer;" />
+              <div>
+                <label for="input-caption" class="block text-xs font-bold tracking-[0.14em] uppercase text-burgundy mb-2">YOUR CAPTION</label>
+                <input type="text" id="input-caption" maxlength="36" value="A lovely day..." oninput="updateDesignState()" placeholder="Write a sweet memory..." class="w-full px-4 py-3.5 rounded-2xl bg-champagne/60 border-2 border-burgundy/25 focus:border-burgundy text-deepwine font-medium text-sm sm:text-base outline-none" />
+              </div>
+              <div id="palette-section">
+                <label class="block text-xs font-bold tracking-[0.14em] uppercase text-burgundy mb-2.5">FRAME COLOR PALETTE</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" onclick="setFrameColor('#FFFFFF')" data-frame="#FFFFFF" class="frame-swatch flex items-center gap-2.5 p-3 rounded-2xl border-2 border-burgundy ring-2 ring-burgundy/25 bg-champagne/40 text-left cursor-pointer"><span class="w-6 h-6 rounded-full bg-[#FFFFFF] border border-deepwine/25 shrink-0"></span><span class="text-xs font-bold text-deepwine">Classic White</span></button>
+                  <button type="button" onclick="setFrameColor('#FFFDF9')" data-frame="#FFFDF9" class="frame-swatch flex items-center gap-2.5 p-3 rounded-2xl border-2 border-sandgold bg-champagne/40 text-left cursor-pointer"><span class="w-6 h-6 rounded-full bg-[#FFFDF9] border border-deepwine/25 shrink-0"></span><span class="text-xs font-bold text-deepwine">Classic Cream</span></button>
+                  <button type="button" onclick="setFrameColor('#F2E5C6')" data-frame="#F2E5C6" class="frame-swatch flex items-center gap-2.5 p-3 rounded-2xl border-2 border-sandgold bg-champagne/40 text-left cursor-pointer"><span class="w-6 h-6 rounded-full bg-[#F2E5C6] border border-deepwine/25 shrink-0"></span><span class="text-xs font-bold text-deepwine">Champagne Beige</span></button>
+                  <button type="button" onclick="setFrameColor('#F2D9A0')" data-frame="#F2D9A0" class="frame-swatch flex items-center gap-2.5 p-3 rounded-2xl border-2 border-sandgold bg-champagne/40 text-left cursor-pointer"><span class="w-6 h-6 rounded-full bg-[#F2D9A0] border border-deepwine/25 shrink-0"></span><span class="text-xs font-bold text-deepwine">Sand Gold</span></button>
+                  <button type="button" onclick="setFrameColor('#3B010B')" data-frame="#3B010B" class="frame-swatch flex items-center gap-2.5 p-3 rounded-2xl border-2 border-sandgold bg-champagne/40 text-left cursor-pointer"><span class="w-6 h-6 rounded-full bg-[#3B010B] border border-sandgold/50 shrink-0"></span><span class="text-xs font-bold text-deepwine">Deep Wine</span></button>
+                </div>
+              </div>
+              <p id="custom-frame-note" class="hidden text-xs text-maroon/85 bg-champagne/70 border border-sandgold rounded-2xl p-3">This frame uses its own colors, so the color palette is not needed.</p>
+              <p id="no-footer-note" class="hidden text-xs text-maroon/85 bg-champagne/70 border border-sandgold rounded-2xl p-3">This frame has no free space at the bottom, so the caption and QR code are not printed on it.</p>
+              <div class="pt-2 border-t border-sandgold flex items-center justify-between gap-3">
+                <div><p class="text-sm font-bold text-deepwine">Print Digital QR on Strip</p><p class="text-xs text-maroon/80">Guests scan strip to download digital photos</p></div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="toggle-embed-qr" checked onchange="updateDesignState()" class="sr-only peer" />
+                  <div class="w-12 h-7 bg-sandgold rounded-full peer peer-checked:bg-burgundy transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-cream after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:after:translate-x-5"></div>
+                </label>
+              </div>
             </div>
-          </div>
-
-          <div class="preview-stage">
-            <div style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--burgundy);margin-bottom:12px;">
-              Live Keepsake Preview
-            </div>
-            <div class="canvas-frame-wrap">
-              <canvas id="customizeCanvas" class="keepsake-canvas"></canvas>
+            <div class="lg:col-span-7 bg-cream/75 border border-sandgold rounded-3xl p-6 sm:p-8 shadow-card flex flex-col items-center justify-center min-h-[420px]">
+              <img id="step4-preview-img" alt="Live Keepsake Preview" class="max-h-[470px] w-auto max-w-full rounded-lg shadow-strip transition-all duration-200" />
+              <p class="text-xs text-maroon/75 mt-4 font-medium">Live high-resolution keepsake preview &bull; ID: <span id="step4-session-id" class="font-mono font-bold text-burgundy"></span></p>
             </div>
           </div>
         </div>
-
-        <div class="footer-meta-row">
-          <button type="button" class="btn btn-outline" onclick="goToStep(3)">Back</button>
-          <button type="button" class="btn btn-primary" onclick="finalizeAndGoToReady()">Preview my photos &rarr;</button>
+        <div class="mt-8 pt-5 border-t border-sandgold flex items-center justify-between gap-4">
+          <button onclick="goToStep(3)" class="px-7 py-3.5 rounded-full bg-cream/80 hover:bg-sandgold text-deepwine border border-burgundy/25 font-semibold text-sm sm:text-base transition-all cursor-pointer">Back</button>
+          <button onclick="goToStep(5)" class="px-8 py-4 rounded-full bg-burgundy hover:bg-maroon text-champagne font-bold text-sm sm:text-base flex items-center gap-2 transition-all shadow-luxury cursor-pointer"><span>Preview my photos</span><span>&rarr;</span></button>
         </div>
       </section>
 
-      <!-- STEP 5: YOUR KEEPSAKE IS READY -->
-      <section id="step5" class="studio-card" style="display:none;">
-        <div class="heading-row">
-          <div>
-            <div class="step-kicker">Guest Experience &middot; Step 5</div>
-            <h2 class="step-heading">Your keepsake is ready!</h2>
-            <p class="step-lead">Download immediately to print on your tablet or scan the custom QR code to view &amp; save digitally.</p>
-          </div>
-        </div>
-
-        <div class="ready-layout">
-          <div class="preview-stage">
-            <canvas id="finalCanvas" class="keepsake-canvas"></canvas>
-          </div>
-
-          <div class="action-stack-card">
-            <div>
-              <h3 class="font-serif-editorial" style="font-size:28px;margin:0 0 4px;color:var(--deep-wine);">Make it yours to keep</h3>
-              <p style="font-size:13px;color:var(--text-secondary);margin:0;">
-                Immediate high-resolution PNG download for tablet printing, plus a unique QR code per photostrip.
-              </p>
+      <!-- STEP 5: READY -->
+      <section id="step-5" class="hidden step-enter flex-1 flex flex-col justify-between">
+        <div>
+          <p class="text-xs font-bold tracking-[0.18em] uppercase text-burgundy mb-1">GUEST EXPERIENCE &bull; STEP 5</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepwine">Your keepsake is ready!</h2>
+          <p class="text-sm sm:text-base text-maroon/85 mt-1">A little memory, made just for you. Print or scan your custom QR code below.</p>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mt-6 items-start">
+            <div class="lg:col-span-6 flex flex-col items-center justify-center bg-cream/65 border border-sandgold rounded-3xl p-6 sm:p-8 shadow-card">
+              <img id="step5-final-img" alt="Final Heartlingz Photostrip" class="max-h-[540px] w-auto max-w-full rounded-lg shadow-strip" />
+              <div class="mt-4 flex items-center gap-2 text-xs font-semibold text-maroon"><span>Keepsake Code:</span><span id="step5-session-badge" class="px-2.5 py-1 rounded-md bg-sandgold text-deepwine font-mono font-bold"></span></div>
             </div>
-
-            <div class="field-group" style="margin:0;">
-              <label for="printCopiesSelect">Print Copies</label>
-              <select id="printCopiesSelect">
-                <option value="1" selected>1 copy</option>
-                <option value="2">2 copies</option>
-                <option value="3">3 copies</option>
-                <option value="4">4 copies</option>
-              </select>
-            </div>
-
-            <button type="button" class="btn btn-primary" onclick="downloadAndPrintKeepsake()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 6 2 18 2 18 9"/>
-                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-                <rect x="6" y="14" width="12" height="8"/>
-              </svg>
-              <span>Download &amp; Print my photos</span>
-            </button>
-
-            <button type="button" class="btn btn-gold" onclick="downloadKeepsakeOnly()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              <span>Save strip PNG to tablet</span>
-            </button>
-
-            <!-- Custom Per-Strip QR Card -->
-            <div class="qr-box-card">
-              <div class="qr-canvas-holder">
-                <canvas id="qrCodeCanvas" width="136" height="136" aria-label="Custom photostrip QR code"></canvas>
+            <div class="lg:col-span-6 bg-cream/90 border border-sandgold rounded-3xl p-6 sm:p-8 shadow-luxury space-y-6">
+              <div><h3 class="font-serif text-2xl sm:text-3xl font-bold text-deepwine">Make it yours to keep</h3><p class="text-sm text-maroon/85 mt-1">Print your physical keepsake strip or download your digital copy right away.</p></div>
+              <div class="space-y-3">
+                <label for="select-copies" class="block text-xs font-bold tracking-[0.15em] uppercase text-burgundy">PRINT COPIES</label>
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <select id="select-copies" class="sm:w-28 px-4 py-3.5 rounded-2xl bg-champagne/60 border-2 border-burgundy/30 text-deepwine font-bold text-base outline-none cursor-pointer"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+                  <button onclick="printAndDownloadPhotostrip()" class="flex-1 py-4 px-6 rounded-full bg-burgundy hover:bg-maroon text-champagne font-bold text-base flex items-center justify-center gap-2.5 shadow-luxury transition-all active:scale-[0.98] cursor-pointer">
+                    <svg class="w-5 h-5 text-sandgold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg><span>Print my photos</span>
+                  </button>
+                </div>
               </div>
-              <div class="qr-meta">
-                <span id="stripCodeBadge" class="session-code-pill">STRIP #HLZ-00000</span>
-                <div style="font-size:14px;font-weight:700;color:var(--deep-wine);">Custom Photostrip QR</div>
-                <div id="qrLinkDisplay" class="qr-url-text">https://heartlingz.studio/s/HLZ-00000</div>
-                <button type="button" class="btn btn-soft-burgundy" style="min-height:42px;padding:8px 16px;font-size:13px;" onclick="openDigitalGalleryModal()">
-                  View &amp; Download Digital Photos
-                </button>
+              <button onclick="downloadPhotostripPNG(true)" class="w-full py-3.5 px-6 rounded-full bg-sandgold hover:bg-sandgold/80 text-deepwine border border-burgundy/25 font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all active:scale-[0.98] cursor-pointer">
+                <svg class="w-5 h-5 text-burgundy" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg><span>Download Photostrip (PNG)</span>
+              </button>
+              <div class="p-4 sm:p-5 rounded-2xl bg-champagne/75 border border-burgundy/20 flex flex-col sm:flex-row items-center gap-4">
+                <div id="step5-qr-container" class="bg-cream p-2.5 rounded-xl border border-sandgold shadow-sm shrink-0"></div>
+                <div class="text-center sm:text-left flex-1">
+                  <span class="inline-block text-[10px] font-bold tracking-[0.16em] uppercase px-2.5 py-0.5 rounded-full bg-burgundy text-champagne mb-1">CUSTOM DIGITAL QR</span>
+                  <h4 class="font-serif text-lg font-bold text-deepwine leading-snug">Scan to view &amp; save digitally</h4>
+                  <p class="text-xs text-maroon/85 mt-1 leading-relaxed">Unique to this photostrip (<span id="qr-short-id" class="font-mono font-semibold"></span>).</p>
+                  <button onclick="openDigitalPortalModal()" class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-burgundy hover:text-deepwine underline underline-offset-4 cursor-pointer"><span>Preview Customer Digital Gallery &rarr;</span></button>
+                </div>
               </div>
+              <button onclick="finishAndNextGuest()" class="w-full py-3.5 px-6 rounded-full bg-cream hover:bg-champagne text-deepwine border-2 border-burgundy/25 font-semibold text-sm sm:text-base transition-all cursor-pointer">Finish session</button>
             </div>
-
-            <button type="button" class="btn btn-outline" onclick="finishSession()">Finish session &amp; start new</button>
           </div>
         </div>
       </section>
     </main>
 
     <!-- OWNER MODE -->
-    <section id="ownerView" class="studio-card" style="display:none;">
-      <div class="heading-row">
-        <div>
-          <div class="step-kicker">Studio Management &middot; Owner Mode</div>
-          <h2 class="step-heading">Heartlingz Studio Controls</h2>
-          <p class="step-lead">Configure countdown speed, studio watermark, QR gallery base link, and inspect guest strips.</p>
-        </div>
-        <button type="button" class="btn btn-primary" onclick="setAppMode('guest')">Return to Guest mode</button>
+    <main id="owner-experience" class="hidden step-enter flex-1 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div><p class="text-xs font-bold tracking-[0.18em] uppercase text-burgundy mb-1">BOOTH OPERATOR CONSOLE</p><h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepwine">Owner Settings &amp; Event Studio</h2></div>
+        <button onclick="switchAppMode('guest')" class="px-6 py-3 rounded-full bg-burgundy hover:bg-maroon text-champagne font-bold text-sm shadow-md cursor-pointer">Return to Guest Booth &rarr;</button>
       </div>
 
-      <div class="owner-grid">
-        <div class="controls-panel">
-          <div class="field-group">
-            <label for="ownerBrandInput">Studio Brand Name</label>
-            <input id="ownerBrandInput" type="text" value="Heartlingz Photobooth" oninput="applyOwnerSettings()" />
-          </div>
-
-          <div class="field-group">
-            <label for="ownerWatermarkInput">Keepsake Footer / Watermark</label>
-            <input id="ownerWatermarkInput" type="text" value="HEARTLINGZ PHOTOBOOTH" oninput="applyOwnerSettings()" />
-          </div>
-
-          <div class="field-group">
-            <label for="ownerCountdownSelect">Capture Countdown Duration</label>
-            <select id="ownerCountdownSelect" onchange="applyOwnerSettings()">
-              <option value="3" selected>3 seconds</option>
-              <option value="5">5 seconds</option>
-              <option value="2">2 seconds (Fast event pace)</option>
-            </select>
-          </div>
-
-          <div class="field-group">
-            <label for="ownerQrBaseInput">Customer QR Gallery Base URL</label>
-            <input id="ownerQrBaseInput" type="text" value="https://heartlingz.studio/gallery" oninput="applyOwnerSettings()" />
-          </div>
-        </div>
-
-        <div class="controls-panel">
-          <div style="display:flex;align-items:center;justify-content:space-between;">
-            <span style="font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--burgundy);">
-              Recent Guest Strips (<span id="sessionHistoryCount">0</span>)
-            </span>
-          </div>
-          <div id="sessionHistoryList" class="history-list">
-            <p style="font-size:13px;color:var(--text-secondary);margin:8px 0;">
-              Completed photostrips will appear here with their unique QR code ID so you can re-open or re-download them anytime.
-            </p>
-          </div>
-        </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+        <div class="bg-cream/85 border border-sandgold rounded-3xl p-6 shadow-card"><p class="text-xs font-bold uppercase tracking-widest text-burgundy">Completed Sessions</p><p id="owner-stat-sessions" class="font-serif text-4xl font-bold text-deepwine mt-2">0</p><p class="text-xs text-maroon/75 mt-1">Guests photographed today</p></div>
+        <div class="bg-cream/85 border border-sandgold rounded-3xl p-6 shadow-card"><p class="text-xs font-bold uppercase tracking-widest text-burgundy">Total Strips Printed</p><p id="owner-stat-prints" class="font-serif text-4xl font-bold text-deepwine mt-2">0</p><p class="text-xs text-maroon/75 mt-1">Print &amp; PNG exports triggered</p></div>
+        <div class="bg-cream/85 border border-sandgold rounded-3xl p-6 shadow-card"><p class="text-xs font-bold uppercase tracking-widest text-burgundy">Custom PNG Frames</p><p id="owner-stat-frames" class="font-serif text-4xl font-bold text-deepwine mt-2">0</p><p class="text-xs text-maroon/75 mt-1">Saved on this tablet</p></div>
       </div>
-    </section>
+
+      <!-- FRAME LIBRARY -->
+      <div class="bg-cream/90 border border-sandgold rounded-3xl p-6 sm:p-8 shadow-card space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-deepwine">Frame library</h3>
+            <p class="text-xs text-maroon/80 mt-1 max-w-xl">Upload PNG frames with see-through windows. The booth finds the windows by itself, sets how many photos to take, and shows the frame to guests in Step 1. Frames stay saved on this tablet.</p>
+          </div>
+          <label class="px-6 py-3.5 rounded-full bg-burgundy hover:bg-maroon text-champagne font-bold text-sm shadow-md cursor-pointer">
+            + Add PNG frames
+            <input type="file" id="frame-upload" accept="image/png" multiple class="hidden" />
+          </label>
+        </div>
+        <div id="owner-frame-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="bg-cream/90 border border-sandgold rounded-3xl p-6 sm:p-8 shadow-card space-y-5">
+        <h3 class="font-serif text-2xl font-bold text-deepwine">Event Branding &amp; Booth Setup</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div><label class="block text-xs font-bold uppercase tracking-wider text-burgundy mb-2">STRIP WATERMARK / EVENT TITLE</label><input type="text" id="owner-watermark-input" value="HEARTLINGZ PHOTOBOOTH" class="w-full px-4 py-3 rounded-2xl bg-champagne/60 border border-burgundy/30 text-deepwine font-semibold text-sm outline-none" /></div>
+          <div><label class="block text-xs font-bold uppercase tracking-wider text-burgundy mb-2">CUSTOM QR GALLERY BASE URL</label><input type="url" id="owner-qr-baseurl-input" value="https://heartlingz.studio/keepsake" class="w-full px-4 py-3 rounded-2xl bg-champagne/60 border border-burgundy/30 text-deepwine font-mono text-sm outline-none" /></div>
+          <div><label class="block text-xs font-bold uppercase tracking-wider text-burgundy mb-2">COUNTDOWN TIMER</label><select id="owner-timer-select" class="w-full px-4 py-3 rounded-2xl bg-champagne/60 border border-burgundy/30 text-deepwine font-semibold text-sm outline-none"><option value="3" selected>3 Seconds (Standard)</option><option value="5">5 Seconds (Group Pose)</option><option value="1">1 Second (Quick Snap)</option></select></div>
+          <div><label class="block text-xs font-bold uppercase tracking-wider text-burgundy mb-2">CAPTURE MODE</label><select id="owner-auto-select" class="w-full px-4 py-3 rounded-2xl bg-champagne/60 border border-burgundy/30 text-deepwine font-semibold text-sm outline-none"><option value="manual" selected>One tap per photo</option><option value="auto">Automatic sequence (one tap, all photos)</option></select></div>
+          <div><label class="block text-xs font-bold uppercase tracking-wider text-burgundy mb-2">OWNER PIN (OPTIONAL)</label><input type="text" id="owner-pin-input" inputmode="numeric" maxlength="8" placeholder="Leave empty for no PIN" class="w-full px-4 py-3 rounded-2xl bg-champagne/60 border border-burgundy/30 text-deepwine font-mono text-sm outline-none" /></div>
+        </div>
+        <button onclick="saveOwnerSettings()" class="px-7 py-3.5 rounded-full bg-burgundy hover:bg-maroon text-champagne font-bold text-sm shadow-md transition-all cursor-pointer">Save Booth Configuration</button>
+      </div>
+
+      <div class="bg-cream/90 border border-sandgold rounded-3xl p-6 sm:p-8 shadow-card">
+        <h3 class="font-serif text-2xl font-bold text-deepwine mb-2">Recent Keepsake Log</h3>
+        <p class="text-xs text-maroon/80 mb-4">Tap any past session to re-download it.</p>
+        <div id="owner-session-log" class="space-y-3 max-h-[300px] overflow-y-auto pr-1"></div>
+      </div>
+    </main>
   </div>
-</div>
 
-<!-- Print Target Container -->
-<div id="printCopiesContainer"></div>
-
-<!-- Customer Digital Gallery Modal (Simulates what guest sees when scanning QR) -->
-<div id="digitalGalleryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
-  <div class="modal-panel">
-    <div class="modal-top">
+  <div id="digital-portal-modal" class="hidden fixed inset-0 z-50 bg-deepwine/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-champagne border-2 border-sandgold rounded-[2rem] max-w-lg w-full p-6 sm:p-8 shadow-2xl relative my-8">
+      <button onclick="closeDigitalPortalModal()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-sandgold hover:bg-burgundy hover:text-champagne text-deepwine flex items-center justify-center font-bold transition-colors cursor-pointer">&times;</button>
+      <div class="text-center mb-5">
+        <span class="text-[10px] font-bold tracking-[0.22em] uppercase px-3 py-1 rounded-full bg-burgundy text-champagne">MOBILE GUEST VIEW</span>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-deepwine mt-3">Heartlingz Digital Keepsake</h3>
+        <p id="modal-qr-url-display" class="text-[11px] font-mono text-maroon/80 break-all mt-1 px-2"></p>
+      </div>
+      <div class="bg-cream/85 border border-sandgold rounded-2xl p-4 flex flex-col items-center mb-5">
+        <img id="modal-strip-preview" alt="Digital Keepsake Strip" class="max-h-64 w-auto max-w-full rounded shadow-md" />
+        <button onclick="downloadPhotostripPNG(true)" class="mt-4 w-full py-3 px-5 rounded-full bg-burgundy hover:bg-maroon text-champagne font-bold text-sm shadow-md cursor-pointer">Save Full Photostrip to Phone</button>
+      </div>
       <div>
-        <div class="step-kicker">Customer Digital Pass &middot; <span id="modalStripId">HLZ-00000</span></div>
-        <h3 id="galleryModalTitle" class="font-serif-editorial" style="font-size:30px;margin:0;color:var(--deep-wine);">Your Heartlingz Digital Keepsake</h3>
-      </div>
-      <button type="button" class="btn btn-outline" style="min-height:40px;padding:8px 14px;" onclick="closeDigitalGalleryModal()">Close &times;</button>
-    </div>
-    <p style="font-size:13px;color:var(--text-secondary);margin:0 0 14px;">
-      Guests who scan this photostrip's QR code can view and download their full keepsake strip as well as individual shots.
-    </p>
-    <div style="text-align:center;background:var(--champagne);padding:14px;border-radius:18px;border:1px solid rgba(117,22,45,0.16);">
-      <img id="modalStripImg" alt="Digital photostrip" style="max-height:320px;max-width:100%;border-radius:10px;box-shadow:0 8px 20px rgba(59,1,11,0.18);" />
-      <div style="margin-top:12px;">
-        <button type="button" class="btn btn-primary" onclick="downloadKeepsakeOnly()">Download Full Keepsake (PNG)</button>
+        <p class="text-xs font-bold uppercase tracking-wider text-burgundy mb-2.5">INDIVIDUAL DIGITAL PHOTOS</p>
+        <div id="modal-individual-photos" class="grid grid-cols-4 gap-2.5"></div>
       </div>
     </div>
-    <div class="single-shots-grid" id="modalSingleShotsGrid"></div>
   </div>
-</div>
 
-<!-- Toast Feedback -->
-<div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
-
-<script>
-  // Palette Constants
-  const PALETTE = {
-    champagne: '#F2E5C6',
-    sandGold: '#F2D9A0',
-    burgundy: '#75162D',
-    darkMaroon: '#560B18',
-    deepWine: '#3B010B',
-    creamCard: '#FAF3E3'
-  };
-
-  // App State
-  const state = {
-    step: 1,
-    activeSlot: 0,
-    photos: [null, null, null, null], // dataURLs
-    layout: 'classic_strip', // classic_strip | sweet_postcard | little_collage
-    filter: 'original',
-    caption: 'A lovely day...',
-    frameColor: '#F2E5C6',
-    embedQr: true,
-    stripId: generateStripId(),
-    countdownSeconds: 3,
-    brandName: 'Heartlingz Photobooth',
-    watermark: 'HEARTLINGZ PHOTOBOOTH',
-    qrBaseUrl: 'https://heartlingz.studio/gallery',
-    cameraStream: null,
-    isCountingDown: false,
-    sessions: []
-  };
-
-  function generateStripId() {
-    const num = Math.floor(10000 + Math.random() * 90000);
-    return 'HLZ-' + num;
-  }
-
-  function showToast(message) {
-    const el = document.getElementById('toastBanner');
-    el.textContent = message;
-    el.classList.add('show');
-    clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(() => el.classList.remove('show'), 2600);
-  }
-
-  // Mode Switching
-  function setAppMode(mode) {
-    const guestBtn = document.getElementById('guestModeBtn');
-    const ownerBtn = document.getElementById('ownerModeBtn');
-    const guestView = document.getElementById('guestView');
-    const ownerView = document.getElementById('ownerView');
-
-    if (mode === 'owner') {
-      stopCamera();
-      guestBtn.classList.remove('active');
-      ownerBtn.classList.add('active');
-      guestView.style.display = 'none';
-      ownerView.style.display = 'block';
-      renderSessionHistory();
-    } else {
-      ownerBtn.classList.remove('active');
-      guestBtn.classList.add('active');
-      ownerView.style.display = 'none';
-      guestView.style.display = 'block';
-      if (state.step === 4) renderCanvasTo('customizeCanvas');
-      if (state.step === 5) renderCanvasTo('finalCanvas');
-    }
-  }
-
-  // Step Navigation
-  function goToStep(stepNum) {
-    if (stepNum !== 1) stopCamera();
-    state.step = stepNum;
-
-    for (let i = 1; i <= 5; i++) {
-      const sec = document.getElementById('step' + i);
-      if (sec) sec.style.display = (i === stepNum) ? 'block' : 'none';
-
-      const pill = document.querySelector('.step-pill[data-step="' + i + '"]');
-      if (pill) {
-        pill.classList.toggle('active', i === stepNum);
-        const hasProgress = (i === 1 && state.photos.some(Boolean)) ||
-                          (i === 2 && state.photos.every(Boolean)) ||
-                          (i > 2);
-        pill.classList.toggle('completed', hasProgress && i !== stepNum);
-      }
-    }
-
-    if (stepNum === 1) updateCaptureUI();
-    if (stepNum === 2) renderMomentsGrid();
-    if (stepNum === 4) renderCanvasTo('customizeCanvas');
-    if (stepNum === 5) prepareReadyScreen();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  // Camera & Capture Logic
-  async function toggleCamera() {
-    if (state.cameraStream) {
-      stopCamera();
-      showToast('Camera paused');
-      return;
-    }
-    try {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast('Camera unavailable in this browser — use Upload / Camera App');
-        return;
-      }
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } },
-        audio: false
-      });
-      state.cameraStream = stream;
-      const video = document.getElementById('cameraVideo');
-      video.srcObject = stream;
-      video.style.display = 'block';
-      document.getElementById('slotReviewOverlay').style.display = 'none';
-      document.getElementById('standbyOverlay').style.display = 'none';
-      document.getElementById('enableCameraLabel').textContent = 'Stop camera';
-      showToast('Live camera ready');
-    } catch (err) {
-      showToast('Camera permission blocked — you can tap Upload / Camera App');
-    }
-  }
-
-  function stopCamera() {
-    if (state.cameraStream) {
-      state.cameraStream.getTracks().forEach(t => t.stop());
-      state.cameraStream = null;
-    }
-    const video = document.getElementById('cameraVideo');
-    if (video) {
-      video.srcObject = null;
-      video.style.display = 'none';
-    }
-    const btnLabel = document.getElementById('enableCameraLabel');
-    if (btnLabel) btnLabel.textContent = 'Enable camera';
-    if (!state.photos[state.activeSlot]) {
-      document.getElementById('standbyOverlay').style.display = 'block';
-    }
-  }
-
-  async function startCountdownCapture() {
-    if (state.isCountingDown) return;
-    const video = document.getElementById('cameraVideo');
-    const reviewImg = document.getElementById('slotReviewOverlay');
-
-    // If camera isn't active yet, try starting it or fallback to studio snapshot
-    if (!state.cameraStream) {
-      await toggleCamera();
-      if (!state.cameraStream) {
-        captureDemoStudioShot();
-        return;
-      }
-    }
-
-    reviewImg.style.display = 'none';
-    video.style.display = 'block';
-    state.isCountingDown = true;
-
-    const cdOverlay = document.getElementById('countdownOverlay');
-    const cdNum = document.getElementById('countdownNumber');
-    cdOverlay.style.display = 'flex';
-
-    for (let c = state.countdownSeconds; c >= 1; c--) {
-      cdNum.textContent = c;
-      cdNum.style.animation = 'none';
-      void cdNum.offsetWidth;
-      cdNum.style.animation = 'popIn 0.35s ease';
-      await new Promise(r => setTimeout(r, 850));
-    }
-
-    cdOverlay.style.display = 'none';
-    triggerShutterFlash();
-
-    const tempCanvas = document.createElement('canvas');
-    const vw = video.videoWidth || 1280;
-    const vh = video.videoHeight || 720;
-    tempCanvas.width = vw;
-    tempCanvas.height = vh;
-    const ctx = tempCanvas.getContext('2d');
-    // Mirror horizontally to match front-facing tablet camera
-    ctx.translate(vw, 0);
-    ctx.scale(-1, 1);
-    ctx.drawImage(video, 0, 0, vw, vh);
-
-    const dataUrl = tempCanvas.toDataURL('image/jpeg', 0.92);
-    savePhotoToSlot(state.activeSlot, dataUrl);
-    state.isCountingDown = false;
-  }
-
-  function captureDemoStudioShot() {
-    triggerShutterFlash();
-    const c = document.createElement('canvas');
-    c.width = 960;
-    c.height = 720;
-    const ctx = c.getContext('2d');
-    const grad = ctx.createLinearGradient(0, 0, 960, 720);
-    grad.addColorStop(0, PALETTE.champagne);
-    grad.addColorStop(0.55, PALETTE.sandGold);
-    grad.addColorStop(1, '#D8B376');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 960, 720);
-
-    ctx.strokeStyle = PALETTE.burgundy;
-    ctx.lineWidth = 6;
-    ctx.strokeRect(36, 36, 888, 648);
-
-    ctx.fillStyle = PALETTE.deepWine;
-    ctx.font = 'bold 54px "Cormorant Garamond", Georgia, serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Heartlingz Moment #' + (state.activeSlot + 1), 480, 330);
-
-    ctx.fillStyle = PALETTE.burgundy;
-    ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('Luxury Keepsake Studio', 480, 380);
-
-    savePhotoToSlot(state.activeSlot, c.toDataURL('image/jpeg', 0.9));
-  }
-
-  function triggerShutterFlash() {
-    const flash = document.getElementById('flashOverlay');
-    flash.classList.add('active');
-    setTimeout(() => flash.classList.remove('active'), 120);
-  }
-
-  function savePhotoToSlot(slotIdx, dataUrl) {
-    state.photos[slotIdx] = dataUrl;
-    const reviewImg = document.getElementById('slotReviewOverlay');
-    reviewImg.src = dataUrl;
-    reviewImg.style.display = 'block';
-    document.getElementById('standbyOverlay').style.display = 'none';
-
-    showToast('Captured Photo ' + (slotIdx + 1) + ' of 4');
-
-    // Advance to next empty slot if available
-    const nextEmpty = state.photos.findIndex((p, idx) => idx > slotIdx && !p);
-    const anyEmpty = state.photos.findIndex(p => !p);
-
-    if (nextEmpty !== -1) {
-      state.activeSlot = nextEmpty;
-      setTimeout(() => {
-        if (state.step === 1 && !state.isCountingDown) {
-          reviewImg.style.display = 'none';
-          if (!state.cameraStream) document.getElementById('standbyOverlay').style.display = 'block';
-          updateCaptureUI();
-        }
-      }, 650);
-    } else if (anyEmpty !== -1) {
-      state.activeSlot = anyEmpty;
-      updateCaptureUI();
-    } else {
-      updateCaptureUI();
-      setTimeout(() => {
-        if (state.step === 1) goToStep(2);
-      }, 700);
-    }
-  }
-
-  function handleFileUpload(event) {
-    const files = Array.from(event.target.files || []);
-    if (!files.length) return;
-
-    let currentSlot = state.activeSlot;
-    files.forEach(file => {
-      const reader = new FileReader();
-      reader.onload = e => {
-        // Find target slot
-        let target = state.photos[currentSlot] ? state.photos.findIndex(p => !p) : currentSlot;
-        if (target === -1) target = currentSlot;
-        state.activeSlot = target;
-        savePhotoToSlot(target, e.target.result);
-        currentSlot = (target + 1) % 4;
-      };
-      reader.readAsDataURL(file);
-    });
-    event.target.value = '';
-  }
-
-  function resetCurrentSlotOrCancel() {
-    state.photos[state.activeSlot] = null;
-    document.getElementById('slotReviewOverlay').style.display = 'none';
-    if (!state.cameraStream) {
-      document.getElementById('standbyOverlay').style.display = 'block';
-    }
-    updateCaptureUI();
-    showToast('Cleared Photo ' + (state.activeSlot + 1));
-  }
-
-  function updateCaptureUI() {
-    const badge = document.getElementById('photoCounterBadge');
-    if (badge) badge.textContent = '• Photo ' + (state.activeSlot + 1) + ' of 4';
-
-    const dots = document.querySelectorAll('#shotDots .shot-dot');
-    dots.forEach((dot, idx) => {
-      dot.classList.toggle('filled', Boolean(state.photos[idx]));
-    });
-  }
-
-  // Step 2: Moments Grid
-  function renderMomentsGrid() {
-    const grid = document.getElementById('momentsGrid');
-    grid.innerHTML = '';
-
-    for (let i = 0; i < 4; i++) {
-      const card = document.createElement('div');
-      card.className = 'moment-card';
-
-      const frame = document.createElement('div');
-      frame.className = 'moment-frame';
-
-      const tag = document.createElement('span');
-      tag.className = 'moment-tag';
-      tag.textContent = 'Shot ' + (i + 1);
-      frame.appendChild(tag);
-
-      if (state.photos[i]) {
-        const img = document.createElement('img');
-        img.src = state.photos[i];
-        img.alt = 'Photo moment ' + (i + 1);
-        frame.appendChild(img);
-      } else {
-        const placeholder = document.createElement('span');
-        placeholder.style.fontSize = '12px';
-        placeholder.style.fontWeight = '700';
-        placeholder.style.color = PALETTE.burgundy;
-        placeholder.textContent = 'Empty slot';
-        frame.appendChild(placeholder);
-      }
-
-      const retakeBtn = document.createElement('button');
-      retakeBtn.type = 'button';
-      retakeBtn.className = 'btn btn-outline';
-      retakeBtn.style.minHeight = '42px';
-      retakeBtn.textContent = 'Retake';
-      retakeBtn.onclick = () => {
-        state.activeSlot = i;
-        state.photos[i] = null;
-        goToStep(1);
-        toggleCamera();
-      };
-
-      card.appendChild(frame);
-      card.appendChild(retakeBtn);
-      grid.appendChild(card);
-    }
-  }
-
-  function retakeAllPhotos() {
-    state.photos = [null, null, null, null];
-    state.activeSlot = 0;
-    goToStep(1);
-    toggleCamera();
-  }
-
-  // Step 3: Layout Selection
-  function selectLayout(layoutKey, el) {
-    state.layout = layoutKey;
-    document.querySelectorAll('.layout-card').forEach(c => c.classList.remove('selected'));
-    if (el) el.classList.add('selected');
-  }
-
-  // Step 4: Customization
-  function selectFrameColor(hex, btnEl) {
-    state.frameColor = hex;
-    document.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
-    if (btnEl) btnEl.classList.add('active');
-    updateCustomization();
-  }
-
-  function updateCustomization() {
-    state.filter = document.getElementById('filterSelect').value;
-    state.caption = document.getElementById('captionInput').value.trim() || state.watermark;
-    state.embedQr = document.getElementById('embedQrCheckbox').checked;
-    renderCanvasTo('customizeCanvas');
-  }
-
-  // Canvas Rendering Engine (Strip, Postcard, Collage + Filters + Custom QR)
-  function getFilterCss(filterKey) {
-    switch (filterKey) {
-      case 'champagne_glow': return 'brightness(1.06) contrast(0.96) saturate(1.18)';
-      case 'burgundy_velvet': return 'contrast(1.16) saturate(1.22) brightness(0.97)';
-      case 'vintage_gold': return 'sepia(0.45) contrast(1.04) brightness(1.02)';
-      case 'noir_editorial': return 'grayscale(1) contrast(1.18)';
-      default: return 'none';
-    }
-  }
-
-  function getSampledPhotos() {
-    return [0, 1, 2, 3].map(idx => {
-      if (state.photos[idx]) return state.photos[idx];
-      // Default studio placeholder card in palette
-      const c = document.createElement('canvas');
-      c.width = 640;
-      c.height = 480;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = idx % 2 === 0 ? PALETTE.sandGold : '#E5C687';
-      ctx.fillRect(0, 0, 640, 480);
-      ctx.fillStyle = PALETTE.burgundy;
-      ctx.font = 'bold 34px "Cormorant Garamond", Georgia, serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('Heartlingz Shot ' + (idx + 1), 320, 248);
-      return c.toDataURL('image/jpeg', 0.85);
-    });
-  }
-
-  function loadImagePromise(src) {
-    return new Promise(resolve => {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => resolve(img);
-      img.onerror = () => resolve(null);
-      img.src = src;
-    });
-  }
-
-  function drawCoverImage(ctx, img, x, y, w, h, filterCss) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.roundRect(x, y, w, h, 14);
-    ctx.clip();
-    ctx.filter = filterCss || 'none';
-
-    if (img) {
-      const imgRatio = img.width / img.height;
-      const boxRatio = w / h;
-      let drawW = w, drawH = h, dx = x, dy = y;
-      if (imgRatio > boxRatio) {
-        drawW = h * imgRatio;
-        dx = x - (drawW - w) / 2;
-      } else {
-        drawH = w / imgRatio;
-        dy = y - (drawH - h) / 2;
-      }
-      ctx.drawImage(img, dx, dy, drawW, drawH);
-    } else {
-      ctx.fillStyle = PALETTE.sandGold;
-      ctx.fillRect(x, y, w, h);
-    }
-    ctx.restore();
-  }
-
-  // Deterministic QR Matrix Generator (Version 3 / 29x29 scannable-style pattern with finder patterns & timing)
-  function generateQrMatrix(text) {
-    const size = 29;
-    const grid = Array.from({ length: size }, () => Array(size).fill(0));
-
-    function drawFinder(r0, c0) {
-      for (let r = -1; r <= 7; r++) {
-        for (let c = -1; c <= 7; c++) {
-          const rr = r0 + r, cc = c0 + c;
-          if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-          const inOuter = r === 0 || r === 6 || c === 0 || c === 6;
-          const inInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-          grid[rr][cc] = (inOuter || inInner) ? 1 : 0;
-        }
-      }
-    }
-
-    drawFinder(0, 0);
-    drawFinder(0, size - 7);
-    drawFinder(size - 7, 0);
-
-    // Timing lines
-    for (let i = 8; i < size - 8; i++) {
-      grid[6][i] = (i % 2 === 0) ? 1 : 0;
-      grid[i][6] = (i % 2 === 0) ? 1 : 0;
-    }
-
-    // Hash text into data modules
-    let hash = 2166136261;
-    for (let i = 0; i < text.length; i++) {
-      hash ^= text.charCodeAt(i);
-      hash = Math.imul(hash, 16777619);
-    }
-
-    for (let r = 0; r < size; r++) {
-      for (let c = 0; c < size; c++) {
-        const isTopLeft = r < 8 && c < 8;
-        const isTopRight = r < 8 && c >= size - 8;
-        const isBotLeft = r >= size - 8 && c < 8;
-        const isTiming = r === 6 || c === 6;
-        if (isTopLeft || isTopRight || isBotLeft || isTiming) continue;
-
-        const mix = (hash ^ Math.imul(r + 13, 374761393) ^ Math.imul(c + 29, 668265263)) >>> 0;
-        grid[r][c] = ((mix + r * 7 + c * 11) % 3 === 0) ? 1 : 0;
-      }
-    }
-    return grid;
-  }
-
-  function renderQrToCanvas(canvasEl, urlText, darkColor = PALETTE.deepWine, lightColor = '#FFFFFF') {
-    if (!canvasEl) return;
-    const grid = generateQrMatrix(urlText);
-    const size = grid.length;
-    const pad = 8;
-    const cell = Math.floor((canvasEl.width - pad * 2) / size);
-    const offset = Math.floor((canvasEl.width - cell * size) / 2);
-
-    const ctx = canvasEl.getContext('2d');
-    ctx.fillStyle = lightColor;
-    ctx.fillRect(0, 0, canvasEl.width, canvasEl.height);
-
-    ctx.fillStyle = darkColor;
-    for (let r = 0; r < size; r++) {
-      for (let c = 0; c < size; c++) {
-        if (grid[r][c]) {
-          ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
-        }
-      }
-    }
-  }
-
-  async function renderCanvasTo(targetCanvasId) {
-    const canvas = document.getElementById(targetCanvasId);
-    if (!canvas) return;
-
-    const sources = getSampledPhotos();
-    const imgs = await Promise.all(sources.map(loadImagePromise));
-    const filterCss = getFilterCss(state.filter);
-    const isDarkFrame = (state.frameColor === PALETTE.burgundy || state.frameColor === PALETTE.deepWine);
-    const primaryInk = isDarkFrame ? PALETTE.sandGold : PALETTE.deepWine;
-    const secondaryInk = isDarkFrame ? PALETTE.champagne : PALETTE.burgundy;
-
-    const ctx = canvas.getContext('2d');
-
-    if (state.layout === 'classic_strip') {
-      canvas.width = 600;
-      canvas.height = state.embedQr ? 1840 : 1720;
-
-      ctx.fillStyle = state.frameColor;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Gold/Burgundy border accent
-      ctx.strokeStyle = isDarkFrame ? 'rgba(242,217,160,0.45)' : 'rgba(117,22,45,0.22)';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
-
-      const photoW = 504;
-      const photoH = 345;
-      const startX = (canvas.width - photoW) / 2;
-      const gap = 24;
-
-      for (let i = 0; i < 4; i++) {
-        const y = 44 + i * (photoH + gap);
-        drawCoverImage(ctx, imgs[i], startX, y, photoW, photoH, filterCss);
-      }
-
-      const footerTop = 44 + 4 * (photoH + gap) + 12;
-      ctx.fillStyle = primaryInk;
-      ctx.font = 'italic 600 32px "Cormorant Garamond", Georgia, serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(state.caption, canvas.width / 2, footerTop + 26);
-
-      ctx.fillStyle = secondaryInk;
-      ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(state.watermark.toUpperCase() + '  •  ' + state.stripId, canvas.width / 2, footerTop + 58);
-
-      if (state.embedQr) {
-        const qrMini = document.createElement('canvas');
-        qrMini.width = 92;
-        qrMini.height = 92;
-        renderQrToCanvas(qrMini, getStripGalleryUrl(), PALETTE.deepWine, '#FFFDF8');
-        ctx.drawImage(qrMini, canvas.width / 2 - 46, footerTop + 72);
-      }
-    } else if (state.layout === 'sweet_postcard') {
-      canvas.width = 1200;
-      canvas.height = 800;
-
-      ctx.fillStyle = state.frameColor;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = isDarkFrame ? 'rgba(242,217,160,0.45)' : 'rgba(117,22,45,0.22)';
-      ctx.lineWidth = 5;
-      ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
-
-      drawCoverImage(ctx, imgs[0], 56, 56, 520, 560, filterCss);
-      drawCoverImage(ctx, imgs[1], 624, 56, 520, 560, filterCss);
-
-      ctx.fillStyle = primaryInk;
-      ctx.font = 'italic 700 38px "Cormorant Garamond", Georgia, serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(state.caption, 58, 690);
-
-      ctx.fillStyle = secondaryInk;
-      ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
-      ctx.textAlign = 'right';
-      ctx.fillText(state.watermark.toUpperCase() + ' · ' + state.stripId, 1140, 688);
-
-      if (state.embedQr) {
-        const qrMini = document.createElement('canvas');
-        qrMini.width = 94;
-        qrMini.height = 94;
-        renderQrToCanvas(qrMini, getStripGalleryUrl(), PALETTE.deepWine, '#FFFDF8');
-        ctx.drawImage(qrMini, 1048, 626);
-      }
-    } else {
-      // little_collage (Square 4-frame)
-      canvas.width = 1080;
-      canvas.height = state.embedQr ? 1240 : 1140;
-
-      ctx.fillStyle = state.frameColor;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = isDarkFrame ? 'rgba(242,217,160,0.45)' : 'rgba(117,22,45,0.22)';
-      ctx.lineWidth = 5;
-      ctx.strokeRect(22, 22, canvas.width - 44, canvas.height - 44);
-
-      const cellW = 476;
-      const cellH = 420;
-      const positions = [
-        [52, 52],
-        [552, 52],
-        [52, 496],
-        [552, 496]
-      ];
-      positions.forEach(([x, y], idx) => {
-        drawCoverImage(ctx, imgs[idx], x, y, cellW, cellH, filterCss);
-      });
-
-      ctx.fillStyle = primaryInk;
-      ctx.font = 'italic 700 36px "Cormorant Garamond", Georgia, serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(state.caption, 56, 980);
-
-      ctx.fillStyle = secondaryInk;
-      ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(state.watermark.toUpperCase() + '  •  ' + state.stripId, 56, 1022);
-
-      if (state.embedQr) {
-        const qrMini = document.createElement('canvas');
-        qrMini.width = 104;
-        qrMini.height = 104;
-        renderQrToCanvas(qrMini, getStripGalleryUrl(), PALETTE.deepWine, '#FFFDF8');
-        ctx.drawImage(qrMini, canvas.width - 160, 938);
-      }
-    }
-  }
-
-  // Step 5: Ready Screen, Immediate Download, Print & Custom QR
-  function getStripGalleryUrl() {
-    const cleanBase = state.qrBaseUrl.replace(/\/+$/, '');
-    return cleanBase + '/' + encodeURIComponent(state.stripId);
-  }
-
-  async function finalizeAndGoToReady() {
-    state.stripId = generateStripId();
-    await renderCanvasTo('customizeCanvas');
-    goToStep(5);
-  }
-
-  async function prepareReadyScreen() {
-    await renderCanvasTo('finalCanvas');
-    const url = getStripGalleryUrl();
-    document.getElementById('stripCodeBadge').textContent = 'STRIP #' + state.stripId;
-    document.getElementById('qrLinkDisplay').textContent = url;
-    renderQrToCanvas(document.getElementById('qrCodeCanvas'), url, PALETTE.deepWine, '#FFFFFF');
-
-    const finalDataUrl = document.getElementById('finalCanvas').toDataURL('image/png');
-    document.getElementById('modalStripId').textContent = state.stripId;
-    document.getElementById('modalStripImg').src = finalDataUrl;
-
-    // Populate individual digital photos in gallery modal
-    const singleGrid = document.getElementById('modalSingleShotsGrid');
-    singleGrid.innerHTML = '';
-    getSampledPhotos().forEach((shotUrl, idx) => {
-      const box = document.createElement('div');
-      box.className = 'single-shot-item';
-      box.innerHTML = `
-        <img src="${shotUrl}" alt="Digital Photo ${idx + 1}" />
-        <a download="${state.stripId}-photo-${idx + 1}.jpg" href="${shotUrl}" class="btn btn-outline" style="min-height:38px;padding:6px 12px;font-size:12px;">
-          Save Photo ${idx + 1}
-        </a>
-      `;
-      singleGrid.appendChild(box);
-    });
-
-    recordCompletedSession(finalDataUrl);
-  }
-
-  function recordCompletedSession(dataUrl) {
-    const exists = state.sessions.some(s => s.id === state.stripId);
-    if (!exists) {
-      state.sessions.unshift({
-        id: state.stripId,
-        layout: state.layout,
-        caption: state.caption,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        dataUrl
-      });
-    }
-  }
-
-  function triggerPngDownload(canvasId, filename) {
-    const canvas = document.getElementById(canvasId);
-    if (!canvas) return;
-    const link = document.createElement('a');
-    link.download = filename;
-    link.href = canvas.toDataURL('image/png');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }
-
-  function downloadKeepsakeOnly() {
-    triggerPngDownload('finalCanvas', state.stripId + '-heartlingz.png');
-    showToast('Saved ' + state.stripId + '-heartlingz.png to device');
-  }
-
-  function downloadAndPrintKeepsake() {
-    const copies = parseInt(document.getElementById('printCopiesSelect').value || '1', 10);
-    // Immediate download to device for tablet printing
-    triggerPngDownload('finalCanvas', state.stripId + '-print-ready.png');
-
-    // Prepare multi-copy print container
-    const container = document.getElementById('printCopiesContainer');
-    container.innerHTML = '';
-    const dataUrl = document.getElementById('finalCanvas').toDataURL('image/png');
-    for (let i = 0; i < copies; i++) {
-      const img = document.createElement('img');
-      img.src = dataUrl;
-      img.alt = 'Print copy ' + (i + 1);
-      container.appendChild(img);
-    }
-
-    showToast('Downloaded PNG & opening print dialog (' + copies + (copies === 1 ? ' copy)' : ' copies)'));
-    setTimeout(() => window.print(), 350);
-  }
-
-  function openDigitalGalleryModal() {
-    document.getElementById('digitalGalleryModal').classList.add('open');
-  }
-
-  function closeDigitalGalleryModal() {
-    document.getElementById('digitalGalleryModal').classList.remove('open');
-  }
-
-  function finishSession() {
-    state.photos = [null, null, null, null];
-    state.activeSlot = 0;
-    state.stripId = generateStripId();
-    document.getElementById('slotReviewOverlay').style.display = 'none';
-    document.getElementById('standbyOverlay').style.display = 'block';
-    goToStep(1);
-    showToast('New guest session started');
-  }
-
-  // Owner Mode Functions
-  function applyOwnerSettings() {
-    state.brandName = document.getElementById('ownerBrandInput').value.trim() || 'Heartlingz Photobooth';
-    state.watermark = document.getElementById('ownerWatermarkInput').value.trim() || 'HEARTLINGZ PHOTOBOOTH';
-    state.countdownSeconds = parseInt(document.getElementById('ownerCountdownSelect').value, 10) || 3;
-    state.qrBaseUrl = document.getElementById('ownerQrBaseInput').value.trim() || 'https://heartlingz.studio/gallery';
-
-    document.querySelector('.brand-title').textContent = state.brandName;
-    if (!document.getElementById('captionInput').value.trim()) {
-      document.getElementById('captionInput').value = state.watermark;
-    }
-  }
-
-  function renderSessionHistory() {
-    const list = document.getElementById('sessionHistoryList');
-    const countEl = document.getElementById('sessionHistoryCount');
-    countEl.textContent = state.sessions.length;
-
-    if (!state.sessions.length) {
-      list.innerHTML = '<p style="font-size:13px;color:var(--text-secondary);margin:8px 0;">No completed photostrips yet in this session.</p>';
-      return;
-    }
-
-    list.innerHTML = '';
-    state.sessions.forEach(sess => {
-      const row = document.createElement('div');
-      row.className = 'history-row';
-      row.innerHTML = `
-        <div>
-          <div style="font-size:13px;font-weight:700;color:var(--deep-wine);">${sess.id} &middot; <span style="font-weight:500;color:var(--text-secondary);">${sess.time}</span></div>
-          <div style="font-size:12px;color:var(--text-secondary);">${sess.layout.replace('_', ' ')} &mdash; "${sess.caption}"</div>
-        </div>
-        <a href="${sess.dataUrl}" download="${sess.id}-heartlingz.png" class="btn btn-outline" style="min-height:38px;padding:6px 12px;font-size:12px;">
-          PNG
-        </a>
-      `;
-      list.appendChild(row);
-    });
-  }
-
-  // Initial Boot
-  updateCaptureUI();
-  renderCanvasTo('customizeCanvas');
-
-  // Heartlingz v1.1 reliability + persistence layer
-  const HLZ_DB_NAME = 'heartlingz-photobooth';
-  const HLZ_DB_VERSION = 1;
-  let hlzDbPromise;
-  function hlzOpenDb() {
-    if (hlzDbPromise) return hlzDbPromise;
-    hlzDbPromise = new Promise((resolve, reject) => {
-      if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
-      const req = indexedDB.open(HLZ_DB_NAME, HLZ_DB_VERSION);
-      req.onupgradeneeded = () => {
-        const db = req.result;
-        if (!db.objectStoreNames.contains('sessions')) db.createObjectStore('sessions', { keyPath: 'id' });
-        if (!db.objectStoreNames.contains('settings')) db.createObjectStore('settings', { keyPath: 'key' });
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error || new Error('Could not open local database'));
-    });
-    return hlzDbPromise;
-  }
-  async function hlzDbPut(store, value) {
-    const db = await hlzOpenDb();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(store, 'readwrite');
-      tx.objectStore(store).put(value);
-      tx.oncomplete = resolve;
-      tx.onerror = () => reject(tx.error);
-    });
-  }
-  async function hlzDbGetAll(store) {
-    const db = await hlzOpenDb();
-    return new Promise((resolve, reject) => {
-      const req = db.transaction(store, 'readonly').objectStore(store).getAll();
-      req.onsuccess = () => resolve(req.result || []);
-      req.onerror = () => reject(req.error);
-    });
-  }
-  function hlzPersistSettings() {
-    const settings = {
-      brandName: state.brandName, watermark: state.watermark,
-      countdownSeconds: state.countdownSeconds, qrBaseUrl: state.qrBaseUrl
+  <canvas id="capture-canvas" class="hidden"></canvas>
+  <canvas id="keepsake-canvas" class="hidden"></canvas>
+  <script>
+    // ==================== FRAMES ====================
+    const BUILTIN = [
+      { id:'strip',    name:'Classic strip',  sub:'2 × 6 · Four frames',          n:4, ar:512/345,   builtin:true },
+      { id:'postcard', name:'Sweet postcard', sub:'4 × 6 · Two featured frames',  n:2, ar:1056/710,  builtin:true },
+      { id:'collage',  name:'Little collage', sub:'Square · Four frames',         n:4, ar:1,          builtin:true }
+    ];
+
+    const state = {
+      mode:'guest', currentStep:1, frameId:'strip',
+      photos:[null,null,null,null], retakeIndex:null, stream:null, isCountingDown:false,
+      filter:'original', caption:'A lovely day...', frameColor:'#FFFFFF', embedQr:true,
+      sessionId:generateSessionId(), finalDataUrl:null, qrUrl:'', noFooter:false,
+      customFrames:[], ownerUnlocked:false,
+      owner:{ watermark:'HEARTLINGZ PHOTOBOOTH', qrBaseUrl:'https://heartlingz.studio/keepsake', countdownSeconds:3, auto:false, pin:'', sessionsCount:0, printsCount:0, history:[] }
     };
-    try { localStorage.setItem('heartlingz-settings', JSON.stringify(settings)); } catch (e) {}
-    hlzDbPut('settings', { key: 'owner', ...settings }).catch(() => {});
-  }
-  function hlzLoadSettings() {
-    try {
-      const saved = JSON.parse(localStorage.getItem('heartlingz-settings') || '{}');
-      if (saved.brandName) state.brandName = saved.brandName;
-      if (saved.watermark) state.watermark = saved.watermark;
-      if (saved.countdownSeconds) state.countdownSeconds = Math.min(10, Math.max(1, Number(saved.countdownSeconds)));
-      if (saved.qrBaseUrl) state.qrBaseUrl = saved.qrBaseUrl;
-    } catch (e) {}
-    const title = document.querySelector('.brand-title');
-    if (title) title.textContent = state.brandName;
-    const brand = document.getElementById('ownerBrandInput');
-    const watermark = document.getElementById('ownerWatermarkInput');
-    const countdown = document.getElementById('ownerCountdownSelect');
-    const qr = document.getElementById('ownerQrBaseInput');
-    if (brand) brand.value = state.brandName;
-    if (watermark) watermark.value = state.watermark;
-    if (countdown) countdown.value = String(state.countdownSeconds);
-    if (qr) qr.value = state.qrBaseUrl;
-  }
-  async function hlzRestoreHistory() {
-    try {
-      const sessions = await hlzDbGetAll('sessions');
-      state.sessions = sessions.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 50);
-      if (typeof renderSessionHistory === 'function') renderSessionHistory();
-    } catch (e) { /* App remains usable when private storage is unavailable. */ }
-  }
-  const hlzOriginalApplyOwnerSettings = applyOwnerSettings;
-  applyOwnerSettings = function() {
-    hlzOriginalApplyOwnerSettings();
-    hlzPersistSettings();
-    showToast('Owner settings saved on this device');
-  };
-  const hlzOriginalRecordCompletedSession = recordCompletedSession;
-  recordCompletedSession = function(dataUrl) {
-    hlzOriginalRecordCompletedSession(dataUrl);
-    const item = state.sessions.find(s => s.id === state.stripId);
-    if (item) {
-      item.createdAt = Date.now();
-      hlzDbPut('sessions', item).then(() => showToast('Keepsake saved to session history')).catch(() => showToast('Keepsake created. Local history storage is unavailable.'));
-    }
-  };
-  // Wait for camera frames before countdown capture; never substitute a fake photo silently.
-  startCountdownCapture = async function() {
-    if (state.isCountingDown) return;
-    const video = document.getElementById('cameraVideo');
-    if (!state.cameraStream) {
-      await toggleCamera();
-      if (!state.cameraStream) return;
-    }
-    try {
-      if (video.readyState < 2 || !video.videoWidth) {
-        await new Promise((resolve, reject) => {
-          const timer = setTimeout(() => reject(new Error('Camera did not become ready')), 8000);
-          const done = () => { clearTimeout(timer); video.removeEventListener('loadeddata', done); resolve(); };
-          video.addEventListener('loadeddata', done, { once: true });
-          if (video.readyState >= 2 && video.videoWidth) done();
-        });
-      }
-      await video.play();
-      if (!video.videoWidth || !video.videoHeight) throw new Error('No camera frame available');
-      state.isCountingDown = true;
-      document.getElementById('slotReviewOverlay').style.display = 'none';
-      video.style.display = 'block';
-      const overlay = document.getElementById('countdownOverlay');
-      const number = document.getElementById('countdownNumber');
-      overlay.style.display = 'flex';
-      for (let c = state.countdownSeconds; c >= 1; c--) {
-        number.textContent = c;
-        number.style.animation = 'none'; void number.offsetWidth;
-        number.style.animation = 'popIn 0.35s ease';
-        await new Promise(r => setTimeout(r, 850));
-      }
-      overlay.style.display = 'none';
-      triggerShutterFlash();
-      const w = video.videoWidth, h = video.videoHeight;
-      const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
-      const ctx = canvas.getContext('2d', { alpha: false });
-      ctx.translate(w, 0); ctx.scale(-1, 1); ctx.drawImage(video, 0, 0, w, h);
-      savePhotoToSlot(state.activeSlot, canvas.toDataURL('image/jpeg', 0.92));
-    } catch (err) {
-      document.getElementById('countdownOverlay').style.display = 'none';
-      showToast('Camera not ready. Please check permission and try again.');
-    } finally {
-      state.isCountingDown = false;
-    }
-  };
-  const hlzOriginalFinishSession = finishSession;
-  finishSession = function() {
-    stopCamera();
-    hlzOriginalFinishSession();
-  };
-  // Avoid camera streams remaining active when the tab is backgrounded or closed.
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && state.cameraStream) stopCamera();
-  });
-  window.addEventListener('pagehide', () => { if (state.cameraStream) stopCamera(); });
-  // A real public gallery requires a server upload. Until configured, label the QR as a link placeholder.
-  const hlzOriginalPrepareReadyScreen = prepareReadyScreen;
-  prepareReadyScreen = function() {
-    hlzOriginalPrepareReadyScreen();
-    const note = document.querySelector('.qr-meta p');
-    if (note && state.qrBaseUrl.includes('heartlingz.studio')) {
-      note.textContent = 'QR preview only: connect a hosted gallery service before guests can access photos from another device.';
-    }
-  };
-  hlzLoadSettings();
-  hlzRestoreHistory();
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-  }
 
-</script>
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const allFrames = () => BUILTIN.concat(state.customFrames);
+    const getFrame = () => allFrames().find(f => f.id === state.frameId) || BUILTIN[0];
+
+    function generateSessionId() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = 'HLZ-';
+      for (let i = 0; i < 5; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+      return code;
+    }
+
+    // ==================== STORAGE (frames in IndexedDB, settings in localStorage) ====================
+    const DB = {
+      open() { return new Promise((res, rej) => {
+        const r = indexedDB.open('heartlingz', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('frames', { keyPath:'id' });
+        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+      }); },
+      async all() { try { const db = await this.open(); return await new Promise(res => { const q = db.transaction('frames').objectStore('frames').getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => res([]); }); } catch (e) { return []; } },
+      async put(f) { try { const db = await this.open(); await new Promise(res => { const t = db.transaction('frames','readwrite'); t.objectStore('frames').put(f); t.oncomplete = res; t.onerror = res; }); } catch (e) {} },
+      async del(id) { try { const db = await this.open(); await new Promise(res => { const t = db.transaction('frames','readwrite'); t.objectStore('frames').delete(id); t.oncomplete = res; t.onerror = res; }); } catch (e) {} }
+    };
+
+    function loadOwnerPrefs() {
+      try {
+        const o = JSON.parse(localStorage.getItem('hlz-owner') || '{}');
+        ['watermark','qrBaseUrl','countdownSeconds','auto','pin'].forEach(k => { if (o[k] !== undefined) state.owner[k] = o[k]; });
+      } catch (e) {}
+      $('owner-watermark-input').value = state.owner.watermark;
+      $('owner-qr-baseurl-input').value = state.owner.qrBaseUrl;
+      $('owner-timer-select').value = String(state.owner.countdownSeconds);
+      $('owner-auto-select').value = state.owner.auto ? 'auto' : 'manual';
+      $('owner-pin-input').value = state.owner.pin || '';
+    }
+    function saveOwnerPrefs() {
+      try { localStorage.setItem('hlz-owner', JSON.stringify({ watermark:state.owner.watermark, qrBaseUrl:state.owner.qrBaseUrl, countdownSeconds:state.owner.countdownSeconds, auto:state.owner.auto, pin:state.owner.pin })); } catch (e) {}
+    }
+
+    // ==================== TOAST ====================
+    function showToast(message, type = 'info') {
+      const container = $('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error' ? 'bg-deepwine text-champagne border-burgundy' : 'bg-burgundy text-champagne border-sandgold/50';
+      toast.className = `${bgClass} border px-5 py-3 rounded-full shadow-luxury text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => { toast.classList.add('opacity-0', 'translate-y-2'); setTimeout(() => toast.remove(), 300); }, 3200);
+    }
+
+    // ==================== MODE & STEPS ====================
+    function switchAppMode(mode) {
+      if (mode === 'owner' && state.owner.pin && !state.ownerUnlocked) {
+        const p = window.prompt('Enter owner PIN');
+        if (p === null) return;
+        if (p !== state.owner.pin) { showToast('Incorrect PIN', 'error'); return; }
+        state.ownerUnlocked = true;
+      }
+      if (mode === 'guest') state.ownerUnlocked = false;
+      state.mode = mode;
+      const on = 'px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 bg-burgundy text-champagne shadow-sm cursor-pointer';
+      const off = 'px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 text-deepwine hover:text-burgundy cursor-pointer';
+      $('guest-experience').classList.toggle('hidden', mode !== 'guest');
+      $('owner-experience').classList.toggle('hidden', mode !== 'owner');
+      $('btn-mode-guest').className = mode === 'guest' ? on : off;
+      $('btn-mode-owner').className = mode === 'owner' ? on : off;
+      if (mode === 'owner') renderOwnerDashboard(); else updateGuide();
+    }
+
+    function ensurePhotoSlots() {
+      const n = getFrame().n;
+      if (state.photos.length !== n) state.photos = Array(n).fill(null);
+    }
+
+    async function goToStep(stepNumber) {
+      ensurePhotoSlots();
+      if (stepNumber > 2 && state.photos.some(p => !p)) { showToast('Please capture or upload all photos first.'); return; }
+      state.currentStep = stepNumber;
+      for (let i = 1; i <= 5; i++) $(`step-${i}`).classList.toggle('hidden', i !== stepNumber);
+      if (stepNumber === 1) renderFrameGrid();
+      else if (stepNumber === 2) { updateStep2Indicators(); updateGuide(); }
+      else if (stepNumber === 3) renderReviewGrid();
+      else if (stepNumber === 4) {
+        const f = getFrame();
+        $('step4-session-id').textContent = state.sessionId;
+        $('palette-section').classList.toggle('hidden', !f.builtin);
+        $('custom-frame-note').classList.toggle('hidden', !!f.builtin);
+        await renderKeepsakeCanvas();
+      } else if (stepNumber === 5) await prepareStep5Final();
+    }
+
+    // ==================== STEP 1: FRAME GRID ====================
+    function thumbHTML(f) {
+      if (f.id === 'strip') return `<div class="w-24 bg-sandgold/60 p-2 rounded-xl border border-burgundy/20 shadow-inner flex flex-col gap-1.5">${'<div class="w-full h-8 rounded peach"></div>'.repeat(4)}<div class="text-[7px] font-serif tracking-widest uppercase text-deepwine pt-0.5">HEARTLINGZ</div></div>`;
+      if (f.id === 'postcard') return `<div class="w-40 bg-sandgold/60 p-2.5 rounded-xl border border-burgundy/20 shadow-inner flex flex-col gap-2"><div class="w-full h-16 rounded peach"></div><div class="w-full h-16 rounded peach"></div><div class="text-[8px] font-serif italic text-deepwine pt-0.5">A lovely day</div></div>`;
+      if (f.id === 'collage') return `<div class="w-40 bg-sandgold/60 p-2.5 rounded-xl border border-burgundy/20 shadow-inner"><div class="grid grid-cols-2 gap-1.5">${'<div class="aspect-square rounded peach"></div>'.repeat(4)}</div><div class="text-[8px] font-serif text-deepwine pt-1.5">&hearts; memories &hearts;</div></div>`;
+      return `<div class="rounded-xl overflow-hidden border border-burgundy/25 shadow-inner peach"><img src="${f.dataUrl}" alt="" class="block h-44 max-w-[10rem] w-auto" /></div>`;
+    }
+
+    function renderFrameGrid() {
+      const grid = $('frame-grid');
+      grid.innerHTML = allFrames().map(f => {
+        const sel = f.id === state.frameId;
+        const cls = sel ? 'border-burgundy bg-cream ring-2 ring-burgundy/25' : 'border-sandgold bg-cream/65';
+        return `<button type="button" data-frame-id="${esc(f.id)}" onclick="selectFrame('${esc(f.id)}')" class="text-center p-6 rounded-3xl border-2 ${cls} shadow-card transition-all flex flex-col items-center justify-between cursor-pointer hover:bg-cream">
+          <div class="mb-5 flex items-center justify-center min-h-[160px]">${thumbHTML(f)}</div>
+          <div><h3 class="font-serif text-xl sm:text-2xl font-bold text-deepwine">${esc(f.name)}</h3><p class="text-xs sm:text-sm text-maroon/80 mt-1">${esc(f.sub)}</p></div></button>`;
+      }).join('');
+    }
+
+    function selectFrame(id) {
+      const f = allFrames().find(x => x.id === id);
+      if (!f) return;
+      if (f.n !== state.photos.length) state.photos = Array(f.n).fill(null);
+      state.frameId = id; state.retakeIndex = null;
+      renderFrameGrid();
+    }
+
+    // ==================== CAMERA ====================
+    function guideSize(Vw, Vh) {
+      const ar = getFrame().ar || 1.3333;
+      let w = Vw * 0.88, h = w / ar;
+      if (h > Vh * 0.88) { h = Vh * 0.88; w = h * ar; }
+      return { w, h };
+    }
+    function updateGuide() {
+      const vf = $('viewfinder'), g = $('frame-guide');
+      if (!state.stream || !vf.clientWidth) { g.classList.add('hidden'); return; }
+      const { w, h } = guideSize(vf.clientWidth, vf.clientHeight);
+      g.style.width = w + 'px'; g.style.height = h + 'px'; g.style.left = '50%'; g.style.top = '50%'; g.style.transform = 'translate(-50%,-50%)';
+      g.classList.remove('hidden');
+    }
+    if (window.ResizeObserver) new ResizeObserver(() => updateGuide()).observe($('viewfinder'));
+
+    async function startCamera() {
+      const video = $('camera-video');
+      if (state.stream) { showToast('Live camera is already active.'); return; }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'user', width:{ ideal:1280 }, height:{ ideal:960 } }, audio:false });
+        state.stream = stream; video.srcObject = stream;
+        video.classList.remove('hidden'); $('camera-idle-state').classList.add('hidden');
+        $('btn-enable-camera-label').textContent = 'Camera active';
+        updateGuide(); showToast('Camera ready! Strike a pose.');
+      } catch (err) {
+        console.warn('Camera access unavailable:', err);
+        showToast('Camera unavailable. Use the "Upload / Camera App" button.', 'error');
+      }
+    }
+
+    function getTargetSlotIndex() {
+      if (state.retakeIndex !== null) return state.retakeIndex;
+      const i = state.photos.findIndex(p => p === null);
+      return i === -1 ? 0 : i;
+    }
+
+    function updateStep2Indicators() {
+      ensurePhotoSlots();
+      const n = state.photos.length, target = getTargetSlotIndex(), captured = state.photos.filter(Boolean).length;
+      if (state.retakeIndex !== null) {
+        $('step1-photo-counter').textContent = `Retaking ${state.retakeIndex + 1} of ${n}`;
+        $('retake-mode-banner').classList.remove('hidden');
+        $('retake-shot-number').textContent = state.retakeIndex + 1;
+      } else {
+        $('step1-photo-counter').textContent = `Photo ${Math.min(captured + 1, n)} of ${n}`;
+        $('retake-mode-banner').classList.add('hidden');
+      }
+      $('progress-dots').innerHTML = state.photos.map((p, i) => {
+        if (p) return '<span class="w-3.5 h-3.5 rounded-full bg-sandgold shadow-[0_0_8px_#F2D9A0] transition-all duration-300"></span>';
+        if (i === target) return '<span class="w-3.5 h-3.5 rounded-full bg-burgundy ring-2 ring-sandgold transition-all duration-300"></span>';
+        return '<span class="w-3 h-3 rounded-full bg-sandgold/30 transition-all duration-300"></span>';
+      }).join('');
+      $('btn-step1-review').classList.toggle('hidden', !(captured === n && state.retakeIndex === null));
+      $('btn-step1-review').textContent = `Review ${n} shots →`;
+      const remaining = n - captured;
+      $('btn-capture-label').textContent = (state.owner.auto && state.retakeIndex === null && remaining > 1) ? `Start ${remaining}-photo sequence` : 'Capture photo';
+    }
+
+    async function runCountdown() {
+      const overlay = $('countdown-overlay'), numEl = $('countdown-number');
+      overlay.classList.remove('hidden');
+      let count = state.owner.countdownSeconds || 3;
+      while (count > 0) {
+        numEl.textContent = count; numEl.classList.remove('count-pop'); void numEl.offsetWidth; numEl.classList.add('count-pop');
+        await sleep(state.owner.countdownSeconds === 1 ? 700 : 850); count--;
+      }
+      overlay.classList.add('hidden');
+    }
+
+    async function triggerCaptureSequence() {
+      if (state.isCountingDown) return;
+      if (!state.stream) {
+        await startCamera();
+        if (!state.stream) { triggerDeviceUpload(); return; }
+      }
+      state.isCountingDown = true;
+      try {
+        do {
+          await runCountdown();
+          captureFrameFromVideo();
+          await sleep(900);
+        } while (state.owner.auto && state.currentStep === 2 && state.retakeIndex === null && state.photos.some(p => !p));
+      } finally { state.isCountingDown = false; }
+    }
+
+    function captureFrameFromVideo() {
+      const video = $('camera-video'), canvas = $('capture-canvas'), flash = $('flash-overlay'), vf = $('viewfinder');
+      flash.classList.remove('hidden', 'animate-flash'); void flash.offsetWidth; flash.classList.add('animate-flash');
+      setTimeout(() => flash.classList.add('hidden'), 480);
+
+      const vw = video.videoWidth || 1280, vh = video.videoHeight || 960;
+      const Vw = vf.clientWidth || 800, Vh = vf.clientHeight || 600;
+      const scale = Math.max(Vw / vw, Vh / vh);
+      const g = guideSize(Vw, Vh);
+      const sw = g.w / scale, sh = g.h / scale, sx = (vw - sw) / 2, sy = (vh - sh) / 2;
+      canvas.width = Math.min(1400, Math.round(sw));
+      canvas.height = Math.round(canvas.width * sh / sw);
+      const ctx = canvas.getContext('2d');
+      ctx.save(); ctx.translate(canvas.width, 0); ctx.scale(-1, 1);
+      ctx.drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+      ctx.restore();
+      assignCapturedPhoto(canvas.toDataURL('image/jpeg', 0.92));
+    }
+
+    function assignCapturedPhoto(dataUrl) {
+      ensurePhotoSlots();
+      const slot = getTargetSlotIndex();
+      state.photos[slot] = dataUrl;
+      if (state.retakeIndex !== null) {
+        state.retakeIndex = null; updateStep2Indicators();
+        showToast(`Shot #${slot + 1} updated!`);
+        setTimeout(() => goToStep(3), 450);
+        return;
+      }
+      updateStep2Indicators();
+      const captured = state.photos.filter(Boolean).length;
+      if (captured === state.photos.length) { showToast(`All ${captured} photos captured!`); setTimeout(() => goToStep(3), 550); }
+      else showToast(`Shot ${captured} of ${state.photos.length} saved!`);
+    }
+
+    function triggerDeviceUpload() { const input = $('device-photo-input'); input.value = ''; input.click(); }
+    $('device-photo-input').addEventListener('change', async e => {
+      for (const file of Array.from(e.target.files || [])) {
+        if (state.retakeIndex === null && state.photos.every(Boolean)) break;
+        assignCapturedPhoto(await readFileAsDataURL(file));
+      }
+    });
+    function readFileAsDataURL(file) { return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(file); }); }
+
+    // ==================== STEP 3: REVIEW ====================
+    function renderReviewGrid() {
+      const grid = $('review-grid');
+      const n = state.photos.length;
+      grid.style.gridTemplateColumns = `repeat(${n === 2 ? 2 : (window.innerWidth >= 1024 ? Math.min(n, 4) : 2)}, minmax(0, 1fr))`;
+      grid.innerHTML = '';
+      const ar = getFrame().ar || 1.333;
+      state.photos.forEach((photoUrl, idx) => {
+        const card = document.createElement('div');
+        card.className = 'relative rounded-3xl overflow-hidden bg-deepwine border-2 border-sandgold shadow-card';
+        card.style.aspectRatio = String(Math.max(0.75, Math.min(ar, 1.5)));
+        card.innerHTML = `<img src="${photoUrl}" alt="Photo moment ${idx + 1}" class="w-full h-full object-cover" />
+          <div class="absolute top-3 left-3 bg-deepwine/80 backdrop-blur-sm text-champagne text-xs font-bold px-3 py-1 rounded-full border border-sandgold/30">#${idx + 1}</div>
+          <button type="button" onclick="retakeSinglePhoto(${idx})" class="absolute bottom-4 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-cream/95 hover:bg-burgundy hover:text-champagne text-deepwine font-bold text-xs sm:text-sm shadow-lg border border-burgundy/20 transition-all cursor-pointer">Retake</button>`;
+        grid.appendChild(card);
+      });
+    }
+    function retakeSinglePhoto(index) { state.retakeIndex = index; goToStep(2); }
+    function retakeAllPhotos() { state.photos = Array(getFrame().n).fill(null); state.retakeIndex = null; goToStep(2); }
+
+    // ==================== STEP 4/5: RENDERING ====================
+    function setFrameColor(hex) {
+      state.frameColor = hex;
+      document.querySelectorAll('.frame-swatch').forEach(btn => {
+        const on = btn.dataset.frame === hex;
+        btn.classList.toggle('border-sandgold', !on);
+        ['border-burgundy', 'ring-2', 'ring-burgundy/25'].forEach(c => btn.classList.toggle(c, on));
+      });
+      renderKeepsakeCanvas();
+    }
+
+    async function updateDesignState() {
+      state.filter = $('select-filter').value;
+      state.caption = $('input-caption').value.trim() || 'A lovely day...';
+      state.embedQr = $('toggle-embed-qr').checked;
+      await renderKeepsakeCanvas();
+    }
+
+    function buildCustomQrUrl() {
+      const base = state.owner.qrBaseUrl.replace(/\/+$/, '');
+      state.qrUrl = `${base}?${new URLSearchParams({ id:state.sessionId, layout:state.frameId, note:state.caption }).toString()}`;
+      return state.qrUrl;
+    }
+
+    function generateQrCanvasElement(text, size = 160, darkColor = '#3B010B', lightColor = '#FFFDF9') {
+      return new Promise(resolve => {
+        const tempDiv = document.createElement('div');
+        new QRCode(tempDiv, { text, width:size, height:size, colorDark:darkColor, colorLight:lightColor, correctLevel:QRCode.CorrectLevel.M });
+        setTimeout(() => resolve(tempDiv.querySelector('canvas') || tempDiv.querySelector('img')), 40);
+      });
+    }
+
+    function loadImage(src) { return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = src; }); }
+
+    function getCanvasFilterString(name) {
+      switch (name) {
+        case 'vintage': return 'sepia(0.32) contrast(1.06) brightness(1.03) saturate(1.12)';
+        case 'rose': return 'sepia(0.18) hue-rotate(-12deg) saturate(1.18) brightness(1.05)';
+        case 'bw': return 'grayscale(1) contrast(1.18) brightness(1.03)';
+        case 'golden': return 'sepia(0.26) saturate(1.32) contrast(1.05) brightness(1.06)';
+        default: return 'contrast(1.03) saturate(1.05)';
+      }
+    }
+
+    function drawCoverImage(ctx, img, x, y, w, h, filterStr, radius = 10) {
+      ctx.save();
+      ctx.beginPath();
+      if (radius > 0 && ctx.roundRect) ctx.roundRect(x, y, w, h, radius); else ctx.rect(x, y, w, h);
+      ctx.clip();
+      ctx.filter = filterStr;
+      const imgRatio = img.width / img.height, boxRatio = w / h;
+      let dw, dh, ox, oy;
+      if (imgRatio > boxRatio) { dh = h; dw = h * imgRatio; ox = x - (dw - w) / 2; oy = y; }
+      else { dw = w; dh = w / imgRatio; ox = x; oy = y - (dh - h) / 2; }
+      ctx.drawImage(img, ox, oy, dw, dh);
+      ctx.restore();
+    }
+
+    // Footer drawing for custom PNG frames (uses space below the last window)
+    function drawCustomFooter(ctx, W, H, f, qrCanvas) {
+      const y0 = f.wins[f.wins.length - 1].y1 * H, sp = H - y0;
+      state.noFooter = sp < H * 0.07;
+      if (state.noFooter) return;
+      const color = f.txtCol, cy = y0 + sp / 2, padX = W * 0.08;
+      const withQr = state.embedQr && qrCanvas && sp >= W * 0.17;
+      const qs = Math.min(sp * 0.7, W * 0.2);
+      const s1 = Math.min(W * 0.05, sp * 0.2);
+      ctx.fillStyle = color; ctx.textBaseline = 'middle';
+      const cx = withQr ? padX : W / 2;
+      ctx.textAlign = withQr ? 'left' : 'center';
+      const maxW = withQr ? W - padX * 2 - qs - W * 0.04 : W - padX * 2;
+      ctx.font = `italic 600 ${Math.round(s1)}px "Playfair Display", Georgia, serif`;
+      ctx.fillText(state.caption, cx, cy - s1 * 0.8, maxW);
+      ctx.globalAlpha = 0.9;
+      ctx.font = `700 ${Math.round(s1 * 0.5)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText(state.owner.watermark.toUpperCase(), cx, cy + s1 * 0.35, maxW);
+      ctx.globalAlpha = 0.7;
+      ctx.font = `600 ${Math.round(s1 * 0.42)}px monospace`;
+      ctx.fillText(state.sessionId, cx, cy + s1 * 0.95, maxW);
+      ctx.globalAlpha = 1;
+      if (withQr) {
+        const qx = W - padX - qs, qy = cy - qs / 2;
+        ctx.fillStyle = '#FFFDF9'; ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(qx - 6, qy - 6, qs + 12, qs + 12, 10); else ctx.rect(qx - 6, qy - 6, qs + 12, qs + 12);
+        ctx.fill(); ctx.drawImage(qrCanvas, qx, qy, qs, qs);
+      }
+    }
+
+    async function renderKeepsakeCanvas() {
+      const canvas = $('keepsake-canvas'), ctx = canvas.getContext('2d');
+      const f = getFrame(), qrUrl = buildCustomQrUrl();
+      const loaded = await Promise.all(state.photos.map(src => loadImage(src)));
+      const filterStr = getCanvasFilterString(state.filter);
+      const qrCanvas = state.embedQr ? await generateQrCanvasElement(qrUrl, 130, '#3B010B', '#FFFDF9') : null;
+
+      if (!f.builtin) {
+        const W = Math.min(f.img.naturalWidth, 1200), H = Math.round(W * f.img.naturalHeight / f.img.naturalWidth);
+        canvas.width = W; canvas.height = H;
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+        f.wins.forEach((q, i) => drawCoverImage(ctx, loaded[i], q.x0 * W - 2, q.y0 * H - 2, (q.x1 - q.x0) * W + 4, (q.y1 - q.y0) * H + 4, filterStr, 0));
+        ctx.filter = 'none';
+        ctx.drawImage(f.img, 0, 0, W, H);
+        drawCustomFooter(ctx, W, H, f, qrCanvas);
+        $('no-footer-note').classList.toggle('hidden', !state.noFooter);
+      } else {
+        state.noFooter = false; $('no-footer-note').classList.add('hidden');
+        const isDark = state.frameColor === '#3B010B';
+        const primaryText = isDark ? '#F2E5C6' : '#3B010B', accentText = isDark ? '#F2D9A0' : '#75162D';
+        const borderStroke = isDark ? 'rgba(242,217,160,0.35)' : 'rgba(117,22,45,0.22)';
+        if (f.id === 'strip') {
+          canvas.width = 600; canvas.height = 1800;
+          ctx.fillStyle = state.frameColor; ctx.fillRect(0, 0, 600, 1800);
+          ctx.strokeStyle = borderStroke; ctx.lineWidth = 4; ctx.strokeRect(18, 18, 564, 1764);
+          const padX = 44, photoW = 512, photoH = 345, gapY = 26; let curY = 46;
+          for (let i = 0; i < 4; i++) { drawCoverImage(ctx, loaded[i], padX, curY, photoW, photoH, filterStr); curY += photoH + gapY; }
+          ctx.filter = 'none';
+          const footerTop = curY + 12;
+          if (state.embedQr && qrCanvas) {
+            ctx.fillStyle = primaryText; ctx.font = 'italic 600 30px "Playfair Display", Georgia, serif'; ctx.textAlign = 'left'; ctx.fillText(state.caption, padX, footerTop + 42, 340);
+            ctx.fillStyle = accentText; ctx.font = '700 15px "Plus Jakarta Sans", sans-serif'; ctx.fillText(state.owner.watermark.toUpperCase(), padX, footerTop + 76, 340);
+            ctx.fillStyle = primaryText; ctx.globalAlpha = 0.7; ctx.font = '600 13px monospace'; ctx.fillText(`SCAN FOR DIGITAL • ${state.sessionId}`, padX, footerTop + 104); ctx.globalAlpha = 1;
+            const qs = 114, qx = 600 - padX - qs, qy = footerTop + 4;
+            ctx.fillStyle = '#FFFDF9'; ctx.beginPath(); ctx.roundRect(qx - 6, qy - 6, qs + 12, qs + 12, 10); ctx.fill(); ctx.drawImage(qrCanvas, qx, qy, qs, qs);
+          } else {
+            ctx.textAlign = 'center'; ctx.fillStyle = primaryText; ctx.font = 'italic 600 34px "Playfair Display", Georgia, serif'; ctx.fillText(state.caption, 300, footerTop + 48, 500);
+            ctx.fillStyle = accentText; ctx.font = '700 16px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`${state.owner.watermark.toUpperCase()} • ${state.sessionId}`, 300, footerTop + 86);
+          }
+        } else if (f.id === 'postcard') {
+          canvas.width = 1200; canvas.height = 1800;
+          ctx.fillStyle = state.frameColor; ctx.fillRect(0, 0, 1200, 1800);
+          ctx.strokeStyle = borderStroke; ctx.lineWidth = 6; ctx.strokeRect(28, 28, 1144, 1744);
+          const padX = 72, photoW = 1056, photoH = 710;
+          drawCoverImage(ctx, loaded[0], padX, 72, photoW, photoH, filterStr);
+          drawCoverImage(ctx, loaded[1], padX, 72 + photoH + 44, photoW, photoH, filterStr);
+          ctx.filter = 'none';
+          const footerY = 1615;
+          if (state.embedQr && qrCanvas) {
+            ctx.textAlign = 'left'; ctx.fillStyle = primaryText; ctx.font = 'italic 600 48px "Playfair Display", Georgia, serif'; ctx.fillText(state.caption, padX, footerY + 28, 820);
+            ctx.fillStyle = accentText; ctx.font = '700 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`${state.owner.watermark.toUpperCase()}  •  ${state.sessionId}`, padX, footerY + 72);
+            const qs = 136, qx = 1200 - padX - qs, qy = footerY - 36;
+            ctx.fillStyle = '#FFFDF9'; ctx.beginPath(); ctx.roundRect(qx - 8, qy - 8, qs + 16, qs + 16, 12); ctx.fill(); ctx.drawImage(qrCanvas, qx, qy, qs, qs);
+          } else {
+            ctx.textAlign = 'center'; ctx.fillStyle = primaryText; ctx.font = 'italic 600 52px "Playfair Display", Georgia, serif'; ctx.fillText(state.caption, 600, footerY + 28, 980);
+            ctx.fillStyle = accentText; ctx.font = '700 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`${state.owner.watermark.toUpperCase()}  •  ${state.sessionId}`, 600, footerY + 74);
+          }
+        } else {
+          canvas.width = 1200; canvas.height = 1360;
+          ctx.fillStyle = state.frameColor; ctx.fillRect(0, 0, 1200, 1360);
+          ctx.strokeStyle = borderStroke; ctx.lineWidth = 5; ctx.strokeRect(24, 24, 1152, 1312);
+          const pad = 64, gap = 32, cell = (1200 - pad * 2 - gap) / 2;
+          drawCoverImage(ctx, loaded[0], pad, pad, cell, cell, filterStr);
+          drawCoverImage(ctx, loaded[1], pad + cell + gap, pad, cell, cell, filterStr);
+          drawCoverImage(ctx, loaded[2], pad, pad + cell + gap, cell, cell, filterStr);
+          drawCoverImage(ctx, loaded[3], pad + cell + gap, pad + cell + gap, cell, cell, filterStr);
+          ctx.filter = 'none';
+          const footerY = pad + cell * 2 + gap + 65;
+          if (state.embedQr && qrCanvas) {
+            ctx.textAlign = 'left'; ctx.fillStyle = primaryText; ctx.font = 'italic 600 44px "Playfair Display", Georgia, serif'; ctx.fillText(state.caption, pad, footerY + 12, 820);
+            ctx.fillStyle = accentText; ctx.font = '700 20px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`${state.owner.watermark.toUpperCase()}  •  ${state.sessionId}`, pad, footerY + 52);
+            const qs = 120, qx = 1200 - pad - qs, qy = footerY - 38;
+            ctx.fillStyle = '#FFFDF9'; ctx.beginPath(); ctx.roundRect(qx - 6, qy - 6, qs + 12, qs + 12, 10); ctx.fill(); ctx.drawImage(qrCanvas, qx, qy, qs, qs);
+          } else {
+            ctx.textAlign = 'center'; ctx.fillStyle = primaryText; ctx.font = 'italic 600 46px "Playfair Display", Georgia, serif'; ctx.fillText(state.caption, 600, footerY + 14, 980);
+            ctx.fillStyle = accentText; ctx.font = '700 20px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`${state.owner.watermark.toUpperCase()}  •  ${state.sessionId}`, 600, footerY + 54);
+          }
+        }
+      }
+      state.finalDataUrl = canvas.toDataURL('image/png');
+      $('step4-preview-img').src = state.finalDataUrl;
+    }
+
+    async function prepareStep5Final() {
+      await renderKeepsakeCanvas();
+      $('step5-final-img').src = state.finalDataUrl;
+      $('step5-session-badge').textContent = state.sessionId;
+      $('qr-short-id').textContent = state.sessionId;
+      const qrContainer = $('step5-qr-container');
+      qrContainer.innerHTML = '';
+      new QRCode(qrContainer, { text:state.qrUrl, width:112, height:112, colorDark:'#3B010B', colorLight:'#FFFDF9', correctLevel:QRCode.CorrectLevel.M });
+    }
+
+    // ==================== DOWNLOAD & PRINT ====================
+    function downloadPhotostripPNG(notify = true) {
+      if (!state.finalDataUrl) return;
+      const link = document.createElement('a');
+      link.download = `Heartlingz-${state.sessionId}.png`;
+      link.href = state.finalDataUrl;
+      document.body.appendChild(link); link.click(); document.body.removeChild(link);
+      if (notify) showToast(`Saved Heartlingz-${state.sessionId}.png to your device!`);
+    }
+
+    function printAndDownloadPhotostrip() {
+      if (!state.finalDataUrl) return;
+      const copies = parseInt($('select-copies').value, 10) || 1;
+      downloadPhotostripPNG(false);
+      const printArea = $('print-area'); printArea.innerHTML = '';
+      for (let i = 0; i < copies; i++) { const img = document.createElement('img'); img.src = state.finalDataUrl; printArea.appendChild(img); }
+      state.owner.printsCount += copies; recordSessionInHistory(copies);
+      showToast(`Downloading PNG & preparing ${copies} print ${copies > 1 ? 'copies' : 'copy'}...`);
+      setTimeout(() => window.print(), 250);
+    }
+
+    function recordSessionInHistory(copiesAdded = 0) {
+      const existing = state.owner.history.find(h => h.id === state.sessionId);
+      if (existing) { existing.prints += copiesAdded; existing.dataUrl = state.finalDataUrl; existing.qrUrl = state.qrUrl; }
+      else {
+        state.owner.sessionsCount += 1;
+        state.owner.history.unshift({ id:state.sessionId, caption:state.caption, layout:getFrame().name, prints:copiesAdded, time:new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }), dataUrl:state.finalDataUrl, qrUrl:state.qrUrl });
+      }
+    }
+
+    function finishAndNextGuest() { recordSessionInHistory(0); resetSession(); showToast('Ready for the next guest!'); }
+    function resetSession() {
+      state.photos = Array(getFrame().n).fill(null); state.retakeIndex = null;
+      state.sessionId = generateSessionId(); state.finalDataUrl = null;
+      $('input-caption').value = 'A lovely day...'; state.caption = 'A lovely day...';
+      goToStep(1);
+    }
+
+    // ==================== DIGITAL GALLERY MODAL ====================
+    function openDigitalPortalModal() {
+      $('modal-qr-url-display').textContent = state.qrUrl;
+      $('modal-strip-preview').src = state.finalDataUrl;
+      const grid = $('modal-individual-photos'); grid.innerHTML = '';
+      state.photos.forEach((src, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.title = `Download Shot #${i + 1}`;
+        btn.className = 'group relative aspect-[3/4] rounded-xl overflow-hidden border border-sandgold shadow-sm cursor-pointer';
+        btn.innerHTML = `<img src="${src}" class="w-full h-full object-cover" /><div class="absolute inset-0 bg-deepwine/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity"><span class="text-[10px] font-bold text-champagne px-2 py-1 rounded bg-burgundy">Save #${i + 1}</span></div>`;
+        btn.onclick = () => { const a = document.createElement('a'); a.download = `Heartlingz-${state.sessionId}-Shot-${i + 1}.jpg`; a.href = src; a.click(); showToast(`Saved individual photo #${i + 1}!`); };
+        grid.appendChild(btn);
+      });
+      $('digital-portal-modal').classList.remove('hidden');
+    }
+    function closeDigitalPortalModal() { $('digital-portal-modal').classList.add('hidden'); }
+
+    // ==================== CUSTOM PNG FRAMES ====================
+    async function prepareFrameAsset(f) {
+      const img = await loadImage(f.dataUrl);
+      const w = 300, h = Math.round(w * img.naturalHeight / img.naturalWidth);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const cx = c.getContext('2d'); cx.drawImage(img, 0, 0, w, h);
+      const d = cx.getImageData(0, 0, w, h).data, runs = []; let cur = null;
+      for (let y = 0; y < h; y++) {
+        let a0 = w, a1 = -1;
+        for (let i = 0; i < w; i++) if (d[(y * w + i) * 4 + 3] < 128) { if (i < a0) a0 = i; if (i > a1) a1 = i; }
+        if (a1 >= 0) { if (!cur) cur = { x0:a0, x1:a1, y0:y, y1:y }; else { cur.x0 = Math.min(cur.x0, a0); cur.x1 = Math.max(cur.x1, a1); cur.y1 = y; } }
+        else if (cur) { runs.push(cur); cur = null; }
+      }
+      if (cur) runs.push(cur);
+      const ok = runs.filter(r => r.y1 - r.y0 > h * 0.03 && r.x1 - r.x0 > w * 0.1);
+      if (ok.length < 1 || ok.length > 6) { f.invalid = true; return f; }
+      const last = ok[ok.length - 1]; let r = 0, g = 0, b = 0, n = 0;
+      for (let y = Math.min(h - 1, last.y1 + 3); y < h; y++) for (let i = 0; i < w; i += 3) { const k = (y * w + i) * 4; if (d[k + 3] > 200) { r += d[k]; g += d[k + 1]; b += d[k + 2]; n++; } }
+      f.txtCol = (n && (0.3 * r + 0.59 * g + 0.11 * b) / n > 150) ? '#3B010B' : '#FFFDF9';
+      f.wins = ok.map(q => ({ x0:q.x0 / w, y0:q.y0 / h, x1:(q.x1 + 1) / w, y1:(q.y1 + 1) / h }));
+      f.ar = f.wins.reduce((s, q) => s + ((q.x1 - q.x0) * img.naturalWidth) / ((q.y1 - q.y0) * img.naturalHeight), 0) / f.wins.length;
+      f.n = f.wins.length; f.img = img; f.invalid = false;
+      f.sub = `PNG frame · ${f.n} photo${f.n > 1 ? 's' : ''}`;
+      return f;
+    }
+
+    $('frame-upload').addEventListener('change', async e => {
+      for (const file of Array.from(e.target.files || [])) {
+        try {
+          const f = { id:'f' + Date.now() + Math.floor(Math.random() * 1000), name:file.name.replace(/\.[^.]+$/, '').slice(0, 28), dataUrl:await readFileAsDataURL(file) };
+          await prepareFrameAsset(f);
+          if (f.invalid) { showToast(`"${file.name}" has no see-through windows.`, 'error'); continue; }
+          state.customFrames.push(f);
+          await DB.put({ id:f.id, name:f.name, dataUrl:f.dataUrl });
+          showToast(`Added "${f.name}" (${f.n} photos)`);
+        } catch (err) { showToast('Could not read that PNG.', 'error'); }
+      }
+      e.target.value = ''; renderOwnerFrames(); renderFrameGrid();
+    });
+
+    async function deleteFrame(id) {
+      if (!window.confirm('Delete this frame from the booth?')) return;
+      state.customFrames = state.customFrames.filter(f => f.id !== id);
+      await DB.del(id);
+      if (state.frameId === id) { state.frameId = 'strip'; state.photos = Array(4).fill(null); }
+      renderOwnerFrames(); renderFrameGrid();
+    }
+
+    function renderOwnerFrames() {
+      const el = $('owner-frame-list');
+      $('owner-stat-frames').textContent = state.customFrames.length;
+      if (!state.customFrames.length) { el.innerHTML = '<div class="md:col-span-2 p-4 rounded-2xl bg-champagne/50 border border-sandgold text-sm text-maroon/80 text-center">No custom frames yet. Tap "+ Add PNG frames" to upload one or more.</div>'; return; }
+      el.innerHTML = '';
+      state.customFrames.forEach(f => {
+        const row = document.createElement('div');
+        row.className = 'p-3 rounded-2xl bg-champagne/70 border border-sandgold flex items-center gap-3';
+        row.innerHTML = `<div class="rounded-lg overflow-hidden border border-burgundy/25 shrink-0 peach"><img src="${f.dataUrl}" class="block h-20 w-auto" alt="" /></div>
+          <div class="flex-1 min-w-0"><input type="text" value="${esc(f.name)}" maxlength="28" class="frame-name w-full px-3 py-2 rounded-xl bg-cream border border-burgundy/25 text-deepwine text-sm font-semibold outline-none" /><p class="text-[11px] text-maroon/80 mt-1">${f.n} photo window${f.n > 1 ? 's' : ''} found</p></div>
+          <button type="button" class="del px-3.5 py-2 rounded-full bg-burgundy text-champagne text-xs font-bold hover:bg-maroon cursor-pointer">Delete</button>`;
+        row.querySelector('.frame-name').onchange = async e => { f.name = e.target.value.trim() || f.name; await DB.put({ id:f.id, name:f.name, dataUrl:f.dataUrl }); renderFrameGrid(); };
+        row.querySelector('.del').onclick = () => deleteFrame(f.id);
+        el.appendChild(row);
+      });
+    }
+
+    // ==================== OWNER ====================
+    function saveOwnerSettings() {
+      const wm = $('owner-watermark-input').value.trim(), base = $('owner-qr-baseurl-input').value.trim();
+      if (wm) state.owner.watermark = wm;
+      if (base) state.owner.qrBaseUrl = base;
+      state.owner.countdownSeconds = parseInt($('owner-timer-select').value, 10) || 3;
+      state.owner.auto = $('owner-auto-select').value === 'auto';
+      state.owner.pin = $('owner-pin-input').value.trim();
+      saveOwnerPrefs(); updateStep2Indicators();
+      showToast('Owner studio settings saved!');
+    }
+
+    function renderOwnerDashboard() {
+      $('owner-stat-sessions').textContent = state.owner.sessionsCount;
+      $('owner-stat-prints').textContent = state.owner.printsCount;
+      renderOwnerFrames();
+      const logEl = $('owner-session-log');
+      if (!state.owner.history.length) { logEl.innerHTML = '<div class="p-4 rounded-2xl bg-champagne/50 border border-sandgold text-sm text-maroon/80 text-center">No completed keepsakes yet in this session.</div>'; return; }
+      logEl.innerHTML = '';
+      state.owner.history.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'p-3.5 rounded-2xl bg-champagne/70 border border-sandgold flex items-center justify-between gap-3';
+        row.innerHTML = `<div class="flex items-center gap-3"><img src="${item.dataUrl}" class="w-10 h-14 object-cover rounded border border-burgundy/25" /><div><p class="font-mono text-xs font-bold text-burgundy">${esc(item.id)} &bull; ${esc(item.time)}</p><p class="font-serif text-sm font-semibold text-deepwine">"${esc(item.caption)}"</p><p class="text-[11px] text-maroon/80">${esc(item.layout)} &bull; ${item.prints} printed</p></div></div>
+          <button type="button" class="px-3.5 py-2 rounded-full bg-burgundy text-champagne text-xs font-bold hover:bg-maroon cursor-pointer">Download</button>`;
+        row.querySelector('button').onclick = () => { const a = document.createElement('a'); a.download = `Heartlingz-${item.id}.png`; a.href = item.dataUrl; a.click(); showToast(`Re-downloaded ${item.id}.png`); };
+        logEl.appendChild(row);
+      });
+    }
+
+    // ==================== STARTUP ====================
+    window.addEventListener('DOMContentLoaded', async () => {
+      loadOwnerPrefs();
+      renderFrameGrid();
+      updateStep2Indicators();
+      const saved = await DB.all();
+      for (const rec of saved) {
+        try { const f = await prepareFrameAsset({ id:rec.id, name:rec.name, dataUrl:rec.dataUrl }); if (!f.invalid) state.customFrames.push(f); } catch (e) {}
+      }
+      renderFrameGrid(); renderOwnerFrames();
+    });
+    window.addEventListener('resize', () => { updateGuide(); if (state.currentStep === 3) renderReviewGrid(); });
+  </script>
 </body>
 </html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photo Booth</title>
+<style>
+:root{--bg:#fff5f8;--fg:#3a2a33;--accent:#e0457b;--card:#ffe3ec;--chip:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1519;--fg:#f7e8ee;--card:#33232a;--chip:#2a1c22}}
+:root[data-theme="dark"]{--bg:#1f1519;--fg:#f7e8ee;--card:#33232a;--chip:#2a1c22}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;text-align:center}
+h1{font-size:1.5rem;margin:12px 8px 4px}
+main{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:8px 12px 24px}
+.panel{flex:1 1 300px;max-width:640px}
+.ctl{background:var(--card);border-radius:16px;padding:10px 12px;margin-bottom:10px;text-align:left}
+.ctl b{display:block;font-size:.8rem;margin-bottom:6px;opacity:.8}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:1rem;padding:8px 12px;margin:0;border:2px solid transparent;border-radius:999px;background:var(--chip);color:var(--fg)}
+.chip.on{border-color:var(--accent)}
+input{width:100%;box-sizing:border-box;font-size:1.1rem;padding:10px;border-radius:10px;border:2px solid var(--accent);background:var(--chip);color:var(--fg)}
+#stage{position:relative;container-type:inline-size;border-radius:16px;overflow:hidden;background:#000}
+video{display:block;width:100%;transform:scaleX(-1)}
+#stk,#count{position:absolute;inset:0}
+.st{position:absolute;font-size:12cqw;line-height:1;transform:translate(-50%,-50%);pointer-events:none}
+#count{display:flex;align-items:center;justify-content:center;font-size:30cqw;color:#fff;text-shadow:0 2px 14px #000;pointer-events:none}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s}
+button.big{font-size:1.2rem;padding:14px 28px;margin:12px 6px;border:0;border-radius:999px;background:var(--accent);color:#fff}
+button.big:disabled{opacity:.5}
+#out img{width:100%;max-width:300px;border-radius:8px;box-shadow:0 4px 18px #0004}
+#msg{font-size:.9rem;min-height:1.2em}
+</style>
+</head>
+<body>
+<h1>📸 Photo Booth</h1>
+<main>
+<section class="panel">
+ <div class="ctl"><b>EVENT TITLE</b><input id="title" value="Our Photo Booth" maxlength="28"></div>
+ <div class="ctl"><b>FILTER</b><div class="chips" id="fl"></div></div>
+ <div class="ctl"><b>FRAME</b><div class="chips" id="fr"></div></div>
+ <div class="ctl"><b>STICKERS: pick one, then tap the camera to place it</b><div class="chips" id="sk"></div></div>
+</section>
+<section class="panel">
+ <div id="stage"><video id="cam" autoplay playsinline muted></video><div id="stk"></div><div id="flash"></div><div id="count"></div></div>
+ <p id="msg"></p>
+ <button class="big" id="go">Start!</button>
+ <div id="out" hidden><img id="res" alt="Your photo strip"><p>Press and hold the strip to save, or:</p><button class="big" id="save">Save strip</button></div>
+ <canvas id="c" hidden></canvas>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cam=$('cam'),c=$('c'),msg=$('msg');
+const FILTERS={none:['Normal',''],bw:['B&W','grayscale(1)'],sepia:['Retro','sepia(.9)'],pop:['Pop','saturate(1.6) contrast(1.1)']};
+const FRAMES={pink:['Pink','#ffc2d6','#3a2a33','🌸'],mint:['Mint','#c4f0dc','#23463a','🍃'],lilac:['Lilac','#dccbff','#33285a','✨'],cream:['Cream','#fff3d6','#4a3a1f','⭐']};
+const STICKERS=['❤️','⭐','🎀','😎','🦋','🌈','👑','🎉'];
+let filter='none',frame='pink',sticker=null,placed=[],shots=[],busy=false;
+function chips(el,items,get,pick,isOn){
+  el.innerHTML='';
+  items.forEach(k=>{const b=document.createElement('button');b.className='chip'+(isOn(k)?' on':'');b.textContent=get(k);
+    b.onclick=()=>{pick(k);chips(el,items,get,pick,isOn)};el.appendChild(b)});
+}
+function drawChips(){
+  chips($('fl'),Object.keys(FILTERS),k=>FILTERS[k][0],k=>{filter=k;cam.style.filter=FILTERS[k][1]},k=>k===filter);
+  chips($('fr'),Object.keys(FRAMES),k=>FRAMES[k][3]+' '+FRAMES[k][0],k=>frame=k,k=>k===frame);
+  const sk=$('sk');chips(sk,STICKERS.concat(['🗑️']),k=>k,k=>{if(k==='🗑️'){placed=[];sticker=null;renderStk()}else sticker=(sticker===k?null:k)},k=>k===sticker);
+}
+function renderStk(){
+  const s=$('stk');s.innerHTML='';
+  placed.forEach(p=>{const d=document.createElement('span');d.className='st';d.textContent=p.e;d.style.left=p.x*100+'%';d.style.top=p.y*100+'%';s.appendChild(d)});
+}
+$('stage').addEventListener('click',ev=>{
+  if(!sticker||busy)return;
+  const r=$('stage').getBoundingClientRect();
+  placed.push({e:sticker,x:(ev.clientX-r.left)/r.width,y:(ev.clientY-r.top)/r.height});renderStk();
+});
+async function startCam(){
+  try{cam.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false})}
+  catch(e){msg.textContent='Camera blocked. Allow camera access in your browser settings, then reload.'}
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function applyFilter(x,w,h){
+  if(filter==='none')return;
+  const d=x.getImageData(0,0,w,h),p=d.data;
+  for(let i=0;i<p.length;i+=4){
+    let r=p[i],g=p[i+1],b=p[i+2];const l=.3*r+.59*g+.11*b;
+    if(filter==='bw'){r=g=b=l}
+    else if(filter==='sepia'){const a=.393*r+.769*g+.189*b,e=.349*r+.686*g+.168*b,f=.272*r+.534*g+.131*b;r=a;g=e;b=f}
+    else{r=(l+(r-l)*1.6-128)*1.1+128;g=(l+(g-l)*1.6-128)*1.1+128;b=(l+(b-l)*1.6-128)*1.1+128}
+    p[i]=r;p[i+1]=g;p[i+2]=b;
+  }
+  x.putImageData(d,0,0);
+}
+function snap(){
+  const w=Math.min(cam.videoWidth,900),h=Math.round(w*cam.videoHeight/cam.videoWidth);
+  const s=document.createElement('canvas');s.width=w;s.height=h;
+  const x=s.getContext('2d');
+  x.translate(w,0);x.scale(-1,1);x.drawImage(cam,0,0,w,h);x.setTransform(1,0,0,1,0,0);
+  applyFilter(x,w,h);
+  x.font=Math.round(w*.12)+'px serif';x.textAlign='center';x.textBaseline='middle';
+  placed.forEach(p=>x.fillText(p.e,p.x*w,p.y*h));
+  shots.push(s);
+}
+function compose(){
+  const F=FRAMES[frame],pw=600,ph=Math.round(pw*shots[0].height/shots[0].width),pad=40,gap=24,th=140;
+  const W=pw+pad*2,H=pad+shots.length*ph+(shots.length-1)*gap+th;
+  c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle=F[1];x.fillRect(0,0,W,H);
+  shots.forEach((s,i)=>x.drawImage(s,pad,pad+i*(ph+gap),pw,ph));
+  x.font='26px serif';x.textAlign='center';x.textBaseline='middle';
+  for(let y=pad+30;y<H-th;y+=64){x.fillText(F[3],pad/2,y);x.fillText(F[3],W-pad/2,y)}
+  x.fillStyle=F[2];x.font='bold 46px system-ui,sans-serif';
+  x.fillText($('title').value||'Photo Booth',W/2,H-th+52);
+  x.font='24px system-ui,sans-serif';x.fillText(new Date().toLocaleDateString(),W/2,H-th+100);
+  $('res').src=c.toDataURL('image/jpeg',.92);$('out').hidden=false;
+}
+$('go').onclick=async()=>{
+  if(busy||!cam.videoWidth){msg.textContent='Waiting for the camera…';return}
+  busy=true;$('go').disabled=true;$('out').hidden=true;shots=[];msg.textContent='';
+  for(let i=0;i<4;i++){
+    msg.textContent='Photo '+(i+1)+' of 4';
+    for(let n=3;n>0;n--){$('count').textContent=n;await wait(1000)}
+    $('count').textContent='';snap();
+    const f=$('flash');f.style.transition='none';f.style.opacity=1;await wait(60);f.style.transition='opacity .35s';f.style.opacity=0;await wait(500);
+  }
+  msg.textContent='';compose();busy=false;$('go').disabled=false;$('go').textContent='Again!';
+};
+$('save').onclick=async()=>{
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));
+  try{
+    const dl=(typeof claude!=='undefined')?await claude.use('downloads'):null;
+    if(dl){await dl.save({filename:'photo-strip.jpg',data:blob});return}
+  }catch(e){}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='photo-strip.jpg';a.click();
+};
+drawChips();startCam();
+</script>
+</body>
+</html>

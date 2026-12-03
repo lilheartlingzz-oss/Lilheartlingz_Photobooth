@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
     tailwind.config = {
       theme: { extend: {
@@ -38,6 +37,7 @@
       #print-area img { max-height:95vh !important; width:auto !important; object-fit:contain !important; box-shadow:none !important; page-break-inside:avoid !important; }
     }
   </style>
+  <style id="print-page-style"></style>
 </head>
 <body class="luxury-surface selection:bg-burgundy selection:text-champagne">
 
@@ -160,7 +160,7 @@
         <div>
           <p class="text-xs font-bold tracking-[0.18em] uppercase text-burgundy mb-1">GUEST EXPERIENCE &bull; STEP 4</p>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepwine">Add your little touch</h2>
-          <p class="text-sm sm:text-base text-maroon/85 mt-1">Choose a mood and a personal keepsake note.</p>
+          <p class="text-sm sm:text-base text-maroon/85 mt-1">Choose a mood, a caption, and cute stickers for your keepsake.</p>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mt-6 items-start">
             <div class="lg:col-span-5 bg-cream/85 backdrop-blur-sm border border-sandgold rounded-3xl p-6 shadow-card space-y-5">
               <div>
@@ -172,6 +172,12 @@
               <div>
                 <label for="input-caption" class="block text-xs font-bold tracking-[0.14em] uppercase text-burgundy mb-2">YOUR CAPTION</label>
                 <input type="text" id="input-caption" maxlength="36" value="A lovely day..." oninput="updateDesignState()" placeholder="Write a sweet memory..." class="w-full px-4 py-3.5 rounded-2xl bg-champagne/60 border-2 border-burgundy/25 focus:border-burgundy text-deepwine font-medium text-sm sm:text-base outline-none" />
+                <p class="block text-xs font-bold tracking-[0.14em] uppercase text-burgundy mt-3 mb-2">CAPTION POSITION</p>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" data-align="left" onclick="setCaptionAlign('left')" class="px-3 py-3 rounded-2xl border-2 text-sm font-bold cursor-pointer">&larr; Left</button>
+                  <button type="button" data-align="center" onclick="setCaptionAlign('center')" class="px-3 py-3 rounded-2xl border-2 text-sm font-bold cursor-pointer">Middle</button>
+                  <button type="button" data-align="right" onclick="setCaptionAlign('right')" class="px-3 py-3 rounded-2xl border-2 text-sm font-bold cursor-pointer">Right &rarr;</button>
+                </div>
               </div>
               <div id="palette-section">
                 <label class="block text-xs font-bold tracking-[0.14em] uppercase text-burgundy mb-2.5">FRAME COLOR PALETTE</label>
@@ -184,18 +190,27 @@
                 </div>
               </div>
               <p id="custom-frame-note" class="hidden text-xs text-maroon/85 bg-champagne/70 border border-sandgold rounded-2xl p-3">This frame uses its own colors, so the color palette is not needed.</p>
-              <p id="no-footer-note" class="hidden text-xs text-maroon/85 bg-champagne/70 border border-sandgold rounded-2xl p-3">This frame has no free space at the bottom, so the caption and QR code are not printed on it.</p>
-              <div class="pt-2 border-t border-sandgold flex items-center justify-between gap-3">
-                <div><p class="text-sm font-bold text-deepwine">Print Digital QR on Strip</p><p class="text-xs text-maroon/80">Guests scan strip to download digital photos</p></div>
-                <label class="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" id="toggle-embed-qr" checked onchange="updateDesignState()" class="sr-only peer" />
-                  <div class="w-12 h-7 bg-sandgold rounded-full peer peer-checked:bg-burgundy transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-cream after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:after:translate-x-5"></div>
-                </label>
+              <p id="no-footer-note" class="hidden text-xs text-maroon/85 bg-champagne/70 border border-sandgold rounded-2xl p-3">This frame has no free space at the bottom, so the caption is not printed on it.</p>
+              <div class="pt-3 border-t border-sandgold">
+                <label class="block text-xs font-bold tracking-[0.14em] uppercase text-burgundy mb-1">CUTE STICKERS</label>
+                <p class="text-xs text-maroon/80 mb-2">Tap a sticker to add it, then drag it on the strip.</p>
+                <div id="sticker-tray" class="grid grid-cols-6 gap-2"></div>
+                <div class="mt-3">
+                  <label for="sticker-size" class="block text-[11px] font-bold tracking-[0.12em] uppercase text-burgundy mb-1">STICKER SIZE</label>
+                  <input type="range" id="sticker-size" min="0.06" max="0.4" step="0.01" value="0.16" class="w-full" style="accent-color:#75162D" />
+                </div>
+                <div class="flex flex-wrap gap-2 mt-3">
+                  <button type="button" onclick="removeSelectedSticker()" class="px-4 py-2 rounded-full bg-champagne hover:bg-sandgold text-deepwine border border-burgundy/25 text-xs font-bold cursor-pointer">Remove selected</button>
+                  <button type="button" onclick="clearStickers()" class="px-4 py-2 rounded-full bg-champagne hover:bg-sandgold text-deepwine border border-burgundy/25 text-xs font-bold cursor-pointer">Clear all</button>
+                </div>
               </div>
             </div>
             <div class="lg:col-span-7 bg-cream/75 border border-sandgold rounded-3xl p-6 sm:p-8 shadow-card flex flex-col items-center justify-center min-h-[420px]">
-              <img id="step4-preview-img" alt="Live Keepsake Preview" class="max-h-[470px] w-auto max-w-full rounded-lg shadow-strip transition-all duration-200" />
-              <p class="text-xs text-maroon/75 mt-4 font-medium">Live high-resolution keepsake preview &bull; ID: <span id="step4-session-id" class="font-mono font-bold text-burgundy"></span></p>
+              <div id="step4-preview-wrap" class="relative inline-block max-w-full rounded-lg shadow-strip" style="touch-action:none">
+                <img id="step4-preview-img" alt="Live Keepsake Preview" class="block max-h-[470px] w-auto max-w-full rounded-lg" draggable="false" />
+                <div id="sticker-layer" class="absolute inset-0 overflow-hidden rounded-lg"></div>
+              </div>
+              <p class="text-xs text-maroon/75 mt-4 font-medium">Live keepsake preview &bull; ID: <span id="step4-session-id" class="font-mono font-bold text-burgundy"></span></p>
             </div>
           </div>
         </div>
@@ -210,35 +225,21 @@
         <div>
           <p class="text-xs font-bold tracking-[0.18em] uppercase text-burgundy mb-1">GUEST EXPERIENCE &bull; STEP 5</p>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepwine">Your keepsake is ready!</h2>
-          <p class="text-sm sm:text-base text-maroon/85 mt-1">A little memory, made just for you. Print or scan your custom QR code below.</p>
+          <p class="text-sm sm:text-base text-maroon/85 mt-1">A little memory, made just for you. Print it or download your copy.</p>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mt-6 items-start">
             <div class="lg:col-span-6 flex flex-col items-center justify-center bg-cream/65 border border-sandgold rounded-3xl p-6 sm:p-8 shadow-card">
               <img id="step5-final-img" alt="Final Heartlingz Photostrip" class="max-h-[540px] w-auto max-w-full rounded-lg shadow-strip" />
               <div class="mt-4 flex items-center gap-2 text-xs font-semibold text-maroon"><span>Keepsake Code:</span><span id="step5-session-badge" class="px-2.5 py-1 rounded-md bg-sandgold text-deepwine font-mono font-bold"></span></div>
             </div>
-            <div class="lg:col-span-6 bg-cream/90 border border-sandgold rounded-3xl p-6 sm:p-8 shadow-luxury space-y-6">
-              <div><h3 class="font-serif text-2xl sm:text-3xl font-bold text-deepwine">Make it yours to keep</h3><p class="text-sm text-maroon/85 mt-1">Print your physical keepsake strip or download your digital copy right away.</p></div>
-              <div class="space-y-3">
-                <label for="select-copies" class="block text-xs font-bold tracking-[0.15em] uppercase text-burgundy">PRINT COPIES</label>
-                <div class="flex flex-col sm:flex-row gap-3">
-                  <select id="select-copies" class="sm:w-28 px-4 py-3.5 rounded-2xl bg-champagne/60 border-2 border-burgundy/30 text-deepwine font-bold text-base outline-none cursor-pointer"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
-                  <button onclick="printAndDownloadPhotostrip()" class="flex-1 py-4 px-6 rounded-full bg-burgundy hover:bg-maroon text-champagne font-bold text-base flex items-center justify-center gap-2.5 shadow-luxury transition-all active:scale-[0.98] cursor-pointer">
-                    <svg class="w-5 h-5 text-sandgold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg><span>Print my photos</span>
-                  </button>
-                </div>
-              </div>
+            <div class="lg:col-span-6 bg-cream/90 border border-sandgold rounded-3xl p-6 sm:p-8 shadow-luxury space-y-5">
+              <div><h3 class="font-serif text-2xl sm:text-3xl font-bold text-deepwine">Make it yours to keep</h3><p class="text-sm text-maroon/85 mt-1">Choose a print layout for a regular strip or a mini keychain strip.</p></div>
+              <button onclick="openPrintModal()" class="w-full py-4 px-6 rounded-full bg-burgundy hover:bg-maroon text-champagne font-bold text-base flex items-center justify-center gap-2.5 shadow-luxury transition-all active:scale-[0.98] cursor-pointer">
+                <svg class="w-5 h-5 text-sandgold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg><span>Print my photos</span>
+              </button>
               <button onclick="downloadPhotostripPNG(true)" class="w-full py-3.5 px-6 rounded-full bg-sandgold hover:bg-sandgold/80 text-deepwine border border-burgundy/25 font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all active:scale-[0.98] cursor-pointer">
                 <svg class="w-5 h-5 text-burgundy" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg><span>Download Photostrip (PNG)</span>
               </button>
-              <div class="p-4 sm:p-5 rounded-2xl bg-champagne/75 border border-burgundy/20 flex flex-col sm:flex-row items-center gap-4">
-                <div id="step5-qr-container" class="bg-cream p-2.5 rounded-xl border border-sandgold shadow-sm shrink-0"></div>
-                <div class="text-center sm:text-left flex-1">
-                  <span class="inline-block text-[10px] font-bold tracking-[0.16em] uppercase px-2.5 py-0.5 rounded-full bg-burgundy text-champagne mb-1">CUSTOM DIGITAL QR</span>
-                  <h4 class="font-serif text-lg font-bold text-deepwine leading-snug">Scan to view &amp; save digitally</h4>
-                  <p class="text-xs text-maroon/85 mt-1 leading-relaxed">Unique to this photostrip (<span id="qr-short-id" class="font-mono font-semibold"></span>).</p>
-                  <button onclick="openDigitalPortalModal()" class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-burgundy hover:text-deepwine underline underline-offset-4 cursor-pointer"><span>Preview Customer Digital Gallery &rarr;</span></button>
-                </div>
-              </div>
+              <p class="text-xs text-maroon/80 bg-champagne/70 border border-sandgold rounded-2xl p-3">&#10003; A copy of this keepsake and its photos is saved in Owner mode, so it can be printed or emailed again later.</p>
               <button onclick="finishAndNextGuest()" class="w-full py-3.5 px-6 rounded-full bg-cream hover:bg-champagne text-deepwine border-2 border-burgundy/25 font-semibold text-sm sm:text-base transition-all cursor-pointer">Finish session</button>
             </div>
           </div>
@@ -254,9 +255,23 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-        <div class="bg-cream/85 border border-sandgold rounded-3xl p-6 shadow-card"><p class="text-xs font-bold uppercase tracking-widest text-burgundy">Completed Sessions</p><p id="owner-stat-sessions" class="font-serif text-4xl font-bold text-deepwine mt-2">0</p><p class="text-xs text-maroon/75 mt-1">Guests photographed today</p></div>
-        <div class="bg-cream/85 border border-sandgold rounded-3xl p-6 shadow-card"><p class="text-xs font-bold uppercase tracking-widest text-burgundy">Total Strips Printed</p><p id="owner-stat-prints" class="font-serif text-4xl font-bold text-deepwine mt-2">0</p><p class="text-xs text-maroon/75 mt-1">Print &amp; PNG exports triggered</p></div>
+        <div class="bg-cream/85 border border-sandgold rounded-3xl p-6 shadow-card"><p class="text-xs font-bold uppercase tracking-widest text-burgundy">Saved Keepsakes</p><p id="owner-stat-sessions" class="font-serif text-4xl font-bold text-deepwine mt-2">0</p><p class="text-xs text-maroon/75 mt-1">Kept even after a refresh</p></div>
+        <div class="bg-cream/85 border border-sandgold rounded-3xl p-6 shadow-card"><p class="text-xs font-bold uppercase tracking-widest text-burgundy">Total Sheets Printed</p><p id="owner-stat-prints" class="font-serif text-4xl font-bold text-deepwine mt-2">0</p><p class="text-xs text-maroon/75 mt-1">All print jobs sent</p></div>
         <div class="bg-cream/85 border border-sandgold rounded-3xl p-6 shadow-card"><p class="text-xs font-bold uppercase tracking-widest text-burgundy">Custom PNG Frames</p><p id="owner-stat-frames" class="font-serif text-4xl font-bold text-deepwine mt-2">0</p><p class="text-xs text-maroon/75 mt-1">Saved on this tablet</p></div>
+      </div>
+
+      <!-- SAVED KEEPSAKES -->
+      <div class="bg-cream/90 border border-sandgold rounded-3xl p-6 sm:p-8 shadow-card space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-deepwine">Saved keepsakes</h3>
+            <p class="text-xs text-maroon/80 mt-1 max-w-xl">Every finished keepsake and its photos are saved on this tablet. Use them to print again, download, or email a guest who missed theirs.</p>
+            <p id="owner-storage" class="text-[11px] text-maroon/70 mt-1"></p>
+          </div>
+          <input type="text" id="owner-search" oninput="drawOwnerSaved()" placeholder="Search code or caption" class="w-full sm:w-64 px-4 py-3 rounded-2xl bg-champagne/60 border border-burgundy/30 text-deepwine text-sm outline-none" />
+        </div>
+        <div id="owner-saved-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+        <div class="text-center"><button id="owner-more" onclick="savedShown+=24;drawOwnerSaved()" class="hidden px-6 py-3 rounded-full bg-champagne hover:bg-sandgold text-deepwine border border-burgundy/25 text-sm font-bold cursor-pointer">Show more</button></div>
       </div>
 
       <!-- FRAME LIBRARY -->
@@ -274,62 +289,70 @@
         <div id="owner-frame-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
 
+
       <div class="bg-cream/90 border border-sandgold rounded-3xl p-6 sm:p-8 shadow-card space-y-5">
         <h3 class="font-serif text-2xl font-bold text-deepwine">Event Branding &amp; Booth Setup</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div><label class="block text-xs font-bold uppercase tracking-wider text-burgundy mb-2">STRIP WATERMARK / EVENT TITLE</label><input type="text" id="owner-watermark-input" value="HEARTLINGZ PHOTOBOOTH" class="w-full px-4 py-3 rounded-2xl bg-champagne/60 border border-burgundy/30 text-deepwine font-semibold text-sm outline-none" /></div>
-          <div><label class="block text-xs font-bold uppercase tracking-wider text-burgundy mb-2">CUSTOM QR GALLERY BASE URL</label><input type="url" id="owner-qr-baseurl-input" value="https://heartlingz.studio/keepsake" class="w-full px-4 py-3 rounded-2xl bg-champagne/60 border border-burgundy/30 text-deepwine font-mono text-sm outline-none" /></div>
           <div><label class="block text-xs font-bold uppercase tracking-wider text-burgundy mb-2">COUNTDOWN TIMER</label><select id="owner-timer-select" class="w-full px-4 py-3 rounded-2xl bg-champagne/60 border border-burgundy/30 text-deepwine font-semibold text-sm outline-none"><option value="3" selected>3 Seconds (Standard)</option><option value="5">5 Seconds (Group Pose)</option><option value="1">1 Second (Quick Snap)</option></select></div>
           <div><label class="block text-xs font-bold uppercase tracking-wider text-burgundy mb-2">CAPTURE MODE</label><select id="owner-auto-select" class="w-full px-4 py-3 rounded-2xl bg-champagne/60 border border-burgundy/30 text-deepwine font-semibold text-sm outline-none"><option value="manual" selected>One tap per photo</option><option value="auto">Automatic sequence (one tap, all photos)</option></select></div>
           <div><label class="block text-xs font-bold uppercase tracking-wider text-burgundy mb-2">OWNER PIN (OPTIONAL)</label><input type="text" id="owner-pin-input" inputmode="numeric" maxlength="8" placeholder="Leave empty for no PIN" class="w-full px-4 py-3 rounded-2xl bg-champagne/60 border border-burgundy/30 text-deepwine font-mono text-sm outline-none" /></div>
         </div>
         <button onclick="saveOwnerSettings()" class="px-7 py-3.5 rounded-full bg-burgundy hover:bg-maroon text-champagne font-bold text-sm shadow-md transition-all cursor-pointer">Save Booth Configuration</button>
       </div>
-
-      <div class="bg-cream/90 border border-sandgold rounded-3xl p-6 sm:p-8 shadow-card">
-        <h3 class="font-serif text-2xl font-bold text-deepwine mb-2">Recent Keepsake Log</h3>
-        <p class="text-xs text-maroon/80 mb-4">Tap any past session to re-download it.</p>
-        <div id="owner-session-log" class="space-y-3 max-h-[300px] overflow-y-auto pr-1"></div>
-      </div>
     </main>
   </div>
 
-  <div id="digital-portal-modal" class="hidden fixed inset-0 z-50 bg-deepwine/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-champagne border-2 border-sandgold rounded-[2rem] max-w-lg w-full p-6 sm:p-8 shadow-2xl relative my-8">
-      <button onclick="closeDigitalPortalModal()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-sandgold hover:bg-burgundy hover:text-champagne text-deepwine flex items-center justify-center font-bold transition-colors cursor-pointer">&times;</button>
-      <div class="text-center mb-5">
-        <span class="text-[10px] font-bold tracking-[0.22em] uppercase px-3 py-1 rounded-full bg-burgundy text-champagne">MOBILE GUEST VIEW</span>
-        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-deepwine mt-3">Heartlingz Digital Keepsake</h3>
-        <p id="modal-qr-url-display" class="text-[11px] font-mono text-maroon/80 break-all mt-1 px-2"></p>
+  <div id="print-modal" class="hidden fixed inset-0 z-50 bg-deepwine/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-champagne border-2 border-sandgold rounded-[2rem] max-w-3xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+      <button onclick="closePrintModal()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-sandgold hover:bg-burgundy hover:text-champagne text-deepwine flex items-center justify-center font-bold transition-colors cursor-pointer">&times;</button>
+      <p class="text-[10px] font-bold tracking-[0.22em] uppercase text-burgundy">PRINT STUDIO</p>
+      <h3 class="font-serif text-2xl sm:text-3xl font-bold text-deepwine mt-1">Print your keepsake</h3>
+      <p class="text-xs font-mono text-maroon/80 mt-1">Keepsake code: <span id="print-ref" class="font-bold text-burgundy"></span></p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-5">
+        <div class="space-y-3">
+          <p class="text-xs font-bold tracking-[0.14em] uppercase text-burgundy">PRINT LAYOUT</p>
+          <div id="print-layout-options" class="space-y-2"></div>
+          <div>
+            <label for="print-copies" class="block text-xs font-bold tracking-[0.14em] uppercase text-burgundy mb-1.5">SHEETS TO PRINT</label>
+            <select id="print-copies" class="w-full px-4 py-3 rounded-2xl bg-cream/80 border-2 border-burgundy/30 text-deepwine font-bold text-sm outline-none cursor-pointer"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="8">8</option><option value="10">10</option></select>
+          </div>
+          <label id="fill-row" class="flex items-center gap-2 text-xs font-semibold text-deepwine cursor-pointer"><input type="checkbox" id="print-fill" onchange="refreshPrintPreview()" /> Fill each strip area (crops the edges)</label>
+          <label id="cut-row" class="flex items-center gap-2 text-xs font-semibold text-deepwine cursor-pointer"><input type="checkbox" id="print-cutmarks" checked onchange="refreshPrintPreview()" /> Show cut marks in the margin</label>
+          <p id="print-spec" class="text-xs text-maroon/85 bg-cream/70 border border-sandgold rounded-2xl p-3 leading-relaxed"></p>
+        </div>
+        <div class="bg-cream/85 border border-sandgold rounded-2xl p-4 flex flex-col items-center">
+          <p class="text-xs font-bold tracking-[0.14em] uppercase text-burgundy mb-2 self-start">SHEET PREVIEW</p>
+          <img id="print-preview" alt="Print sheet preview" class="w-full max-h-72 object-contain rounded shadow-md bg-white" />
+        </div>
       </div>
-      <div class="bg-cream/85 border border-sandgold rounded-2xl p-4 flex flex-col items-center mb-5">
-        <img id="modal-strip-preview" alt="Digital Keepsake Strip" class="max-h-64 w-auto max-w-full rounded shadow-md" />
-        <button onclick="downloadPhotostripPNG(true)" class="mt-4 w-full py-3 px-5 rounded-full bg-burgundy hover:bg-maroon text-champagne font-bold text-sm shadow-md cursor-pointer">Save Full Photostrip to Phone</button>
+      <div class="mt-5 flex flex-wrap items-center justify-end gap-3">
+        <button onclick="downloadSheet()" class="px-6 py-3.5 rounded-full bg-sandgold hover:bg-sandgold/80 text-deepwine border border-burgundy/25 font-bold text-sm cursor-pointer">Download sheet (PNG)</button>
+        <button onclick="doPrint()" class="px-8 py-3.5 rounded-full bg-burgundy hover:bg-maroon text-champagne font-bold text-sm shadow-luxury cursor-pointer">Print now</button>
       </div>
-      <div>
-        <p class="text-xs font-bold uppercase tracking-wider text-burgundy mb-2.5">INDIVIDUAL DIGITAL PHOTOS</p>
-        <div id="modal-individual-photos" class="grid grid-cols-4 gap-2.5"></div>
-      </div>
+      <p class="text-[11px] text-maroon/75 mt-3 leading-relaxed">In the print window, choose paper size <b>4R (4 &times; 6 in), landscape</b>, scale <b>100%</b>, margins <b>none</b>. Or download the sheet and print it from your printer app.</p>
     </div>
   </div>
 
   <canvas id="capture-canvas" class="hidden"></canvas>
   <canvas id="keepsake-canvas" class="hidden"></canvas>
-  <script>
-    // ==================== FRAMES ====================
+    <script>
+    // ==================== FRAMES & STATE ====================
     const BUILTIN = [
       { id:'strip',    name:'Classic strip',  sub:'2 × 6 · Four frames',          n:4, ar:512/345,   builtin:true },
       { id:'postcard', name:'Sweet postcard', sub:'4 × 6 · Two featured frames',  n:2, ar:1056/710,  builtin:true },
       { id:'collage',  name:'Little collage', sub:'Square · Four frames',         n:4, ar:1,          builtin:true }
     ];
+    const STICKER_SET = ['💖','✨','🎀','🌸','🦋','⭐','🌈','👑','🕶️','🫶','🍓','🧸','🐰','🎉','💌','🍒','🐻','☁️'];
 
     const state = {
       mode:'guest', currentStep:1, frameId:'strip',
       photos:[null,null,null,null], retakeIndex:null, stream:null, isCountingDown:false,
-      filter:'original', caption:'A lovely day...', frameColor:'#FFFFFF', embedQr:true,
-      sessionId:generateSessionId(), finalDataUrl:null, qrUrl:'', noFooter:false,
+      filter:'original', caption:'A lovely day...', captionAlign:'center', frameColor:'#FFFFFF',
+      stickers:[], selectedSticker:null, stickerSize:0.16,
+      sessionId:generateSessionId(), sessionTime:null, sessionPrints:0, finalDataUrl:null, noFooter:false,
       customFrames:[], ownerUnlocked:false,
-      owner:{ watermark:'HEARTLINGZ PHOTOBOOTH', qrBaseUrl:'https://heartlingz.studio/keepsake', countdownSeconds:3, auto:false, pin:'', sessionsCount:0, printsCount:0, history:[] }
+      owner:{ watermark:'HEARTLINGZ PHOTOBOOTH', countdownSeconds:3, auto:false, pin:'' }
     };
 
     const $ = id => document.getElementById(id);
@@ -345,31 +368,35 @@
       return code;
     }
 
-    // ==================== STORAGE (frames in IndexedDB, settings in localStorage) ====================
+    // ==================== STORAGE (IndexedDB: frames + saved keepsakes) ====================
     const DB = {
       open() { return new Promise((res, rej) => {
-        const r = indexedDB.open('heartlingz', 1);
-        r.onupgradeneeded = () => r.result.createObjectStore('frames', { keyPath:'id' });
+        const r = indexedDB.open('heartlingz', 2);
+        r.onupgradeneeded = () => {
+          const db = r.result;
+          if (!db.objectStoreNames.contains('frames')) db.createObjectStore('frames', { keyPath:'id' });
+          if (!db.objectStoreNames.contains('sessions')) db.createObjectStore('sessions', { keyPath:'id' });
+        };
         r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
       }); },
-      async all() { try { const db = await this.open(); return await new Promise(res => { const q = db.transaction('frames').objectStore('frames').getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => res([]); }); } catch (e) { return []; } },
-      async put(f) { try { const db = await this.open(); await new Promise(res => { const t = db.transaction('frames','readwrite'); t.objectStore('frames').put(f); t.oncomplete = res; t.onerror = res; }); } catch (e) {} },
-      async del(id) { try { const db = await this.open(); await new Promise(res => { const t = db.transaction('frames','readwrite'); t.objectStore('frames').delete(id); t.oncomplete = res; t.onerror = res; }); } catch (e) {} }
+      async all(store) { try { const db = await this.open(); return await new Promise(res => { const q = db.transaction(store).objectStore(store).getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => res([]); }); } catch (e) { return []; } },
+      async get(store, id) { try { const db = await this.open(); return await new Promise(res => { const q = db.transaction(store).objectStore(store).get(id); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); } catch (e) { return null; } },
+      async put(store, obj) { try { const db = await this.open(); return await new Promise(res => { const t = db.transaction(store, 'readwrite'); t.objectStore(store).put(obj); t.oncomplete = () => res(true); t.onerror = () => res(false); t.onabort = () => res(false); }); } catch (e) { return false; } },
+      async del(store, id) { try { const db = await this.open(); await new Promise(res => { const t = db.transaction(store, 'readwrite'); t.objectStore(store).delete(id); t.oncomplete = res; t.onerror = res; }); } catch (e) {} }
     };
 
     function loadOwnerPrefs() {
       try {
         const o = JSON.parse(localStorage.getItem('hlz-owner') || '{}');
-        ['watermark','qrBaseUrl','countdownSeconds','auto','pin'].forEach(k => { if (o[k] !== undefined) state.owner[k] = o[k]; });
+        ['watermark','countdownSeconds','auto','pin'].forEach(k => { if (o[k] !== undefined) state.owner[k] = o[k]; });
       } catch (e) {}
       $('owner-watermark-input').value = state.owner.watermark;
-      $('owner-qr-baseurl-input').value = state.owner.qrBaseUrl;
       $('owner-timer-select').value = String(state.owner.countdownSeconds);
       $('owner-auto-select').value = state.owner.auto ? 'auto' : 'manual';
       $('owner-pin-input').value = state.owner.pin || '';
     }
     function saveOwnerPrefs() {
-      try { localStorage.setItem('hlz-owner', JSON.stringify({ watermark:state.owner.watermark, qrBaseUrl:state.owner.qrBaseUrl, countdownSeconds:state.owner.countdownSeconds, auto:state.owner.auto, pin:state.owner.pin })); } catch (e) {}
+      try { localStorage.setItem('hlz-owner', JSON.stringify({ watermark:state.owner.watermark, countdownSeconds:state.owner.countdownSeconds, auto:state.owner.auto, pin:state.owner.pin })); } catch (e) {}
     }
 
     // ==================== TOAST ====================
@@ -421,7 +448,8 @@
         $('step4-session-id').textContent = state.sessionId;
         $('palette-section').classList.toggle('hidden', !f.builtin);
         $('custom-frame-note').classList.toggle('hidden', !!f.builtin);
-        await renderKeepsakeCanvas();
+        updateAlignButtons(); renderStickerTray(); $('sticker-size').value = state.stickerSize;
+        await renderKeepsakeCanvas(true);
       } else if (stepNumber === 5) await prepareStep5Final();
     }
 
@@ -434,8 +462,7 @@
     }
 
     function renderFrameGrid() {
-      const grid = $('frame-grid');
-      grid.innerHTML = allFrames().map(f => {
+      $('frame-grid').innerHTML = allFrames().map(f => {
         const sel = f.id === state.frameId;
         const cls = sel ? 'border-burgundy bg-cream ring-2 ring-burgundy/25' : 'border-sandgold bg-cream/65';
         return `<button type="button" data-frame-id="${esc(f.id)}" onclick="selectFrame('${esc(f.id)}')" class="text-center p-6 rounded-3xl border-2 ${cls} shadow-card transition-all flex flex-col items-center justify-between cursor-pointer hover:bg-cream">
@@ -542,7 +569,6 @@
       const video = $('camera-video'), canvas = $('capture-canvas'), flash = $('flash-overlay'), vf = $('viewfinder');
       flash.classList.remove('hidden', 'animate-flash'); void flash.offsetWidth; flash.classList.add('animate-flash');
       setTimeout(() => flash.classList.add('hidden'), 480);
-
       const vw = video.videoWidth || 1280, vh = video.videoHeight || 960;
       const Vw = vf.clientWidth || 800, Vh = vf.clientHeight || 600;
       const scale = Math.max(Vw / vw, Vh / vh);
@@ -602,7 +628,58 @@
     function retakeSinglePhoto(index) { state.retakeIndex = index; goToStep(2); }
     function retakeAllPhotos() { state.photos = Array(getFrame().n).fill(null); state.retakeIndex = null; goToStep(2); }
 
-    // ==================== STEP 4/5: RENDERING ====================
+    // ==================== STEP 4: CAPTION POSITION & STICKERS ====================
+    function updateAlignButtons() {
+      document.querySelectorAll('[data-align]').forEach(b => {
+        const on = b.dataset.align === state.captionAlign;
+        b.className = 'px-3 py-3 rounded-2xl border-2 text-sm font-bold cursor-pointer ' + (on ? 'border-burgundy bg-burgundy text-champagne' : 'border-sandgold bg-champagne/60 text-deepwine');
+      });
+    }
+    function setCaptionAlign(a) { state.captionAlign = a; updateAlignButtons(); renderKeepsakeCanvas(true); }
+
+    function renderStickerTray() {
+      $('sticker-tray').innerHTML = STICKER_SET.map(e => `<button type="button" onclick="addSticker('${e}')" class="aspect-square rounded-2xl bg-champagne/70 border border-sandgold text-2xl hover:bg-sandgold active:scale-95 cursor-pointer">${e}</button>`).join('');
+    }
+    function addSticker(e) {
+      const st = { id:'s' + Date.now() + Math.floor(Math.random() * 999), e, x:0.5 + (Math.random() - 0.5) * 0.4, y:0.45 + (Math.random() - 0.5) * 0.5, s:state.stickerSize };
+      state.stickers.push(st); state.selectedSticker = st.id; renderStickerLayer();
+    }
+    function removeSelectedSticker() {
+      if (!state.selectedSticker) { showToast('Tap a sticker on the strip first.'); return; }
+      state.stickers = state.stickers.filter(s => s.id !== state.selectedSticker); state.selectedSticker = null; renderStickerLayer();
+    }
+    function clearStickers() { state.stickers = []; state.selectedSticker = null; renderStickerLayer(); }
+    $('sticker-size').addEventListener('input', e => {
+      const v = parseFloat(e.target.value); state.stickerSize = v;
+      const st = state.stickers.find(s => s.id === state.selectedSticker);
+      if (st) { st.s = v; renderStickerLayer(); }
+    });
+    function selectSticker(id) {
+      state.selectedSticker = id;
+      const st = state.stickers.find(s => s.id === id); if (st) $('sticker-size').value = st.s;
+      document.querySelectorAll('#sticker-layer [data-id]').forEach(el => { el.style.outline = el.dataset.id === id ? '2px dashed #75162D' : 'none'; });
+    }
+    function renderStickerLayer() {
+      const layer = $('sticker-layer'), w = $('step4-preview-wrap').clientWidth;
+      layer.innerHTML = '';
+      state.stickers.forEach(st => {
+        const el = document.createElement('div');
+        el.dataset.id = st.id; el.textContent = st.e;
+        el.style.cssText = `position:absolute;left:${st.x * 100}%;top:${st.y * 100}%;transform:translate(-50%,-50%);font-size:${st.s * w}px;line-height:1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:8px;outline:${st.id === state.selectedSticker ? '2px dashed #75162D' : 'none'};outline-offset:2px;`;
+        el.addEventListener('pointerdown', ev => {
+          ev.preventDefault(); selectSticker(st.id); el.setPointerCapture(ev.pointerId);
+          const wrap = $('step4-preview-wrap');
+          const move = e => { const r = wrap.getBoundingClientRect(); st.x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); st.y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)); el.style.left = st.x * 100 + '%'; el.style.top = st.y * 100 + '%'; };
+          const up = () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
+          el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+        });
+        layer.appendChild(el);
+      });
+    }
+    $('step4-preview-img').addEventListener('load', renderStickerLayer);
+    window.addEventListener('resize', () => { if (state.currentStep === 4) renderStickerLayer(); });
+
+    // ==================== RENDERING THE KEEPSAKE ====================
     function setFrameColor(hex) {
       state.frameColor = hex;
       document.querySelectorAll('.frame-swatch').forEach(btn => {
@@ -610,28 +687,13 @@
         btn.classList.toggle('border-sandgold', !on);
         ['border-burgundy', 'ring-2', 'ring-burgundy/25'].forEach(c => btn.classList.toggle(c, on));
       });
-      renderKeepsakeCanvas();
+      renderKeepsakeCanvas(true);
     }
 
     async function updateDesignState() {
       state.filter = $('select-filter').value;
       state.caption = $('input-caption').value.trim() || 'A lovely day...';
-      state.embedQr = $('toggle-embed-qr').checked;
-      await renderKeepsakeCanvas();
-    }
-
-    function buildCustomQrUrl() {
-      const base = state.owner.qrBaseUrl.replace(/\/+$/, '');
-      state.qrUrl = `${base}?${new URLSearchParams({ id:state.sessionId, layout:state.frameId, note:state.caption }).toString()}`;
-      return state.qrUrl;
-    }
-
-    function generateQrCanvasElement(text, size = 160, darkColor = '#3B010B', lightColor = '#FFFDF9') {
-      return new Promise(resolve => {
-        const tempDiv = document.createElement('div');
-        new QRCode(tempDiv, { text, width:size, height:size, colorDark:darkColor, colorLight:lightColor, correctLevel:QRCode.CorrectLevel.M });
-        setTimeout(() => resolve(tempDiv.querySelector('canvas') || tempDiv.querySelector('img')), 40);
-      });
+      await renderKeepsakeCanvas(true);
     }
 
     function loadImage(src) { return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = src; }); }
@@ -660,42 +722,45 @@
       ctx.restore();
     }
 
-    // Footer drawing for custom PNG frames (uses space below the last window)
-    function drawCustomFooter(ctx, W, H, f, qrCanvas) {
+    // Caption + watermark lines, aligned left / middle / right
+    function drawFooterText(ctx, W, pad, yCaption, capSize, yMark, markSize, primary, accent, maxW) {
+      const al = state.captionAlign;
+      const x = al === 'left' ? pad : (al === 'right' ? W - pad : W / 2);
+      ctx.textAlign = al; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = primary; ctx.font = `italic 600 ${capSize}px "Playfair Display", Georgia, serif`;
+      ctx.fillText(state.caption, x, yCaption, maxW);
+      ctx.fillStyle = accent; ctx.font = `700 ${markSize}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText(`${state.owner.watermark.toUpperCase()}  •  ${state.sessionId}`, x, yMark, maxW);
+    }
+
+    function drawCustomFooter(ctx, W, H, f) {
       const y0 = f.wins[f.wins.length - 1].y1 * H, sp = H - y0;
       state.noFooter = sp < H * 0.07;
       if (state.noFooter) return;
-      const color = f.txtCol, cy = y0 + sp / 2, padX = W * 0.08;
-      const withQr = state.embedQr && qrCanvas && sp >= W * 0.17;
-      const qs = Math.min(sp * 0.7, W * 0.2);
-      const s1 = Math.min(W * 0.05, sp * 0.2);
-      ctx.fillStyle = color; ctx.textBaseline = 'middle';
-      const cx = withQr ? padX : W / 2;
-      ctx.textAlign = withQr ? 'left' : 'center';
-      const maxW = withQr ? W - padX * 2 - qs - W * 0.04 : W - padX * 2;
+      const cy = y0 + sp / 2, padX = W * 0.08, s1 = Math.min(W * 0.05, sp * 0.2);
+      const al = state.captionAlign, x = al === 'left' ? padX : (al === 'right' ? W - padX : W / 2);
+      ctx.textAlign = al; ctx.textBaseline = 'middle'; ctx.fillStyle = f.txtCol;
       ctx.font = `italic 600 ${Math.round(s1)}px "Playfair Display", Georgia, serif`;
-      ctx.fillText(state.caption, cx, cy - s1 * 0.8, maxW);
-      ctx.globalAlpha = 0.9;
-      ctx.font = `700 ${Math.round(s1 * 0.5)}px "Plus Jakarta Sans", sans-serif`;
-      ctx.fillText(state.owner.watermark.toUpperCase(), cx, cy + s1 * 0.35, maxW);
-      ctx.globalAlpha = 0.7;
-      ctx.font = `600 ${Math.round(s1 * 0.42)}px monospace`;
-      ctx.fillText(state.sessionId, cx, cy + s1 * 0.95, maxW);
+      ctx.fillText(state.caption, x, cy - s1 * 0.5, W - padX * 2);
+      ctx.globalAlpha = 0.85; ctx.font = `700 ${Math.round(s1 * 0.5)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText(`${state.owner.watermark.toUpperCase()}  •  ${state.sessionId}`, x, cy + s1 * 0.6, W - padX * 2);
       ctx.globalAlpha = 1;
-      if (withQr) {
-        const qx = W - padX - qs, qy = cy - qs / 2;
-        ctx.fillStyle = '#FFFDF9'; ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(qx - 6, qy - 6, qs + 12, qs + 12, 10); else ctx.rect(qx - 6, qy - 6, qs + 12, qs + 12);
-        ctx.fill(); ctx.drawImage(qrCanvas, qx, qy, qs, qs);
-      }
     }
 
-    async function renderKeepsakeCanvas() {
+    function drawStickersOnCanvas(ctx, W, H) {
+      ctx.filter = 'none'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      state.stickers.forEach(st => {
+        ctx.font = `${Math.round(st.s * W)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+        ctx.fillText(st.e, st.x * W, st.y * H);
+      });
+    }
+
+    // forPreview = true: draws without stickers (stickers are dragged live on top) into the Step 4 preview
+    async function renderKeepsakeCanvas(forPreview = false) {
       const canvas = $('keepsake-canvas'), ctx = canvas.getContext('2d');
-      const f = getFrame(), qrUrl = buildCustomQrUrl();
+      const f = getFrame();
       const loaded = await Promise.all(state.photos.map(src => loadImage(src)));
       const filterStr = getCanvasFilterString(state.filter);
-      const qrCanvas = state.embedQr ? await generateQrCanvasElement(qrUrl, 130, '#3B010B', '#FFFDF9') : null;
 
       if (!f.builtin) {
         const W = Math.min(f.img.naturalWidth, 1200), H = Math.round(W * f.img.naturalHeight / f.img.naturalWidth);
@@ -704,53 +769,34 @@
         f.wins.forEach((q, i) => drawCoverImage(ctx, loaded[i], q.x0 * W - 2, q.y0 * H - 2, (q.x1 - q.x0) * W + 4, (q.y1 - q.y0) * H + 4, filterStr, 0));
         ctx.filter = 'none';
         ctx.drawImage(f.img, 0, 0, W, H);
-        drawCustomFooter(ctx, W, H, f, qrCanvas);
+        drawCustomFooter(ctx, W, H, f);
         $('no-footer-note').classList.toggle('hidden', !state.noFooter);
       } else {
         state.noFooter = false; $('no-footer-note').classList.add('hidden');
         const isDark = state.frameColor === '#3B010B';
-        const primaryText = isDark ? '#F2E5C6' : '#3B010B', accentText = isDark ? '#F2D9A0' : '#75162D';
-        const borderStroke = isDark ? 'rgba(242,217,160,0.35)' : 'rgba(117,22,45,0.22)';
+        const primary = isDark ? '#F2E5C6' : '#3B010B', accent = isDark ? '#F2D9A0' : '#75162D';
+        const border = isDark ? 'rgba(242,217,160,0.35)' : 'rgba(117,22,45,0.22)';
         if (f.id === 'strip') {
           canvas.width = 600; canvas.height = 1800;
           ctx.fillStyle = state.frameColor; ctx.fillRect(0, 0, 600, 1800);
-          ctx.strokeStyle = borderStroke; ctx.lineWidth = 4; ctx.strokeRect(18, 18, 564, 1764);
+          ctx.strokeStyle = border; ctx.lineWidth = 4; ctx.strokeRect(18, 18, 564, 1764);
           const padX = 44, photoW = 512, photoH = 345, gapY = 26; let curY = 46;
           for (let i = 0; i < 4; i++) { drawCoverImage(ctx, loaded[i], padX, curY, photoW, photoH, filterStr); curY += photoH + gapY; }
           ctx.filter = 'none';
-          const footerTop = curY + 12;
-          if (state.embedQr && qrCanvas) {
-            ctx.fillStyle = primaryText; ctx.font = 'italic 600 30px "Playfair Display", Georgia, serif'; ctx.textAlign = 'left'; ctx.fillText(state.caption, padX, footerTop + 42, 340);
-            ctx.fillStyle = accentText; ctx.font = '700 15px "Plus Jakarta Sans", sans-serif'; ctx.fillText(state.owner.watermark.toUpperCase(), padX, footerTop + 76, 340);
-            ctx.fillStyle = primaryText; ctx.globalAlpha = 0.7; ctx.font = '600 13px monospace'; ctx.fillText(`SCAN FOR DIGITAL • ${state.sessionId}`, padX, footerTop + 104); ctx.globalAlpha = 1;
-            const qs = 114, qx = 600 - padX - qs, qy = footerTop + 4;
-            ctx.fillStyle = '#FFFDF9'; ctx.beginPath(); ctx.roundRect(qx - 6, qy - 6, qs + 12, qs + 12, 10); ctx.fill(); ctx.drawImage(qrCanvas, qx, qy, qs, qs);
-          } else {
-            ctx.textAlign = 'center'; ctx.fillStyle = primaryText; ctx.font = 'italic 600 34px "Playfair Display", Georgia, serif'; ctx.fillText(state.caption, 300, footerTop + 48, 500);
-            ctx.fillStyle = accentText; ctx.font = '700 16px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`${state.owner.watermark.toUpperCase()} • ${state.sessionId}`, 300, footerTop + 86);
-          }
+          drawFooterText(ctx, 600, padX, curY + 60, 34, curY + 98, 16, primary, accent, 512);
         } else if (f.id === 'postcard') {
           canvas.width = 1200; canvas.height = 1800;
           ctx.fillStyle = state.frameColor; ctx.fillRect(0, 0, 1200, 1800);
-          ctx.strokeStyle = borderStroke; ctx.lineWidth = 6; ctx.strokeRect(28, 28, 1144, 1744);
+          ctx.strokeStyle = border; ctx.lineWidth = 6; ctx.strokeRect(28, 28, 1144, 1744);
           const padX = 72, photoW = 1056, photoH = 710;
           drawCoverImage(ctx, loaded[0], padX, 72, photoW, photoH, filterStr);
           drawCoverImage(ctx, loaded[1], padX, 72 + photoH + 44, photoW, photoH, filterStr);
           ctx.filter = 'none';
-          const footerY = 1615;
-          if (state.embedQr && qrCanvas) {
-            ctx.textAlign = 'left'; ctx.fillStyle = primaryText; ctx.font = 'italic 600 48px "Playfair Display", Georgia, serif'; ctx.fillText(state.caption, padX, footerY + 28, 820);
-            ctx.fillStyle = accentText; ctx.font = '700 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`${state.owner.watermark.toUpperCase()}  •  ${state.sessionId}`, padX, footerY + 72);
-            const qs = 136, qx = 1200 - padX - qs, qy = footerY - 36;
-            ctx.fillStyle = '#FFFDF9'; ctx.beginPath(); ctx.roundRect(qx - 8, qy - 8, qs + 16, qs + 16, 12); ctx.fill(); ctx.drawImage(qrCanvas, qx, qy, qs, qs);
-          } else {
-            ctx.textAlign = 'center'; ctx.fillStyle = primaryText; ctx.font = 'italic 600 52px "Playfair Display", Georgia, serif'; ctx.fillText(state.caption, 600, footerY + 28, 980);
-            ctx.fillStyle = accentText; ctx.font = '700 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`${state.owner.watermark.toUpperCase()}  •  ${state.sessionId}`, 600, footerY + 74);
-          }
+          drawFooterText(ctx, 1200, padX, 1643, 52, 1689, 22, primary, accent, 1056);
         } else {
           canvas.width = 1200; canvas.height = 1360;
           ctx.fillStyle = state.frameColor; ctx.fillRect(0, 0, 1200, 1360);
-          ctx.strokeStyle = borderStroke; ctx.lineWidth = 5; ctx.strokeRect(24, 24, 1152, 1312);
+          ctx.strokeStyle = border; ctx.lineWidth = 5; ctx.strokeRect(24, 24, 1152, 1312);
           const pad = 64, gap = 32, cell = (1200 - pad * 2 - gap) / 2;
           drawCoverImage(ctx, loaded[0], pad, pad, cell, cell, filterStr);
           drawCoverImage(ctx, loaded[1], pad + cell + gap, pad, cell, cell, filterStr);
@@ -758,32 +804,45 @@
           drawCoverImage(ctx, loaded[3], pad + cell + gap, pad + cell + gap, cell, cell, filterStr);
           ctx.filter = 'none';
           const footerY = pad + cell * 2 + gap + 65;
-          if (state.embedQr && qrCanvas) {
-            ctx.textAlign = 'left'; ctx.fillStyle = primaryText; ctx.font = 'italic 600 44px "Playfair Display", Georgia, serif'; ctx.fillText(state.caption, pad, footerY + 12, 820);
-            ctx.fillStyle = accentText; ctx.font = '700 20px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`${state.owner.watermark.toUpperCase()}  •  ${state.sessionId}`, pad, footerY + 52);
-            const qs = 120, qx = 1200 - pad - qs, qy = footerY - 38;
-            ctx.fillStyle = '#FFFDF9'; ctx.beginPath(); ctx.roundRect(qx - 6, qy - 6, qs + 12, qs + 12, 10); ctx.fill(); ctx.drawImage(qrCanvas, qx, qy, qs, qs);
-          } else {
-            ctx.textAlign = 'center'; ctx.fillStyle = primaryText; ctx.font = 'italic 600 46px "Playfair Display", Georgia, serif'; ctx.fillText(state.caption, 600, footerY + 14, 980);
-            ctx.fillStyle = accentText; ctx.font = '700 20px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`${state.owner.watermark.toUpperCase()}  •  ${state.sessionId}`, 600, footerY + 54);
-          }
+          drawFooterText(ctx, 1200, pad, footerY + 26, 46, footerY + 66, 20, primary, accent, 1072);
         }
       }
-      state.finalDataUrl = canvas.toDataURL('image/png');
-      $('step4-preview-img').src = state.finalDataUrl;
+      if (forPreview) {
+        $('step4-preview-img').src = canvas.toDataURL('image/jpeg', 0.88);
+      } else {
+        drawStickersOnCanvas(ctx, canvas.width, canvas.height);
+        state.finalDataUrl = canvas.toDataURL('image/png');
+      }
     }
 
+    // ==================== STEP 5 & SAVED COPY ====================
     async function prepareStep5Final() {
-      await renderKeepsakeCanvas();
+      await renderKeepsakeCanvas(false);
       $('step5-final-img').src = state.finalDataUrl;
       $('step5-session-badge').textContent = state.sessionId;
-      $('qr-short-id').textContent = state.sessionId;
-      const qrContainer = $('step5-qr-container');
-      qrContainer.innerHTML = '';
-      new QRCode(qrContainer, { text:state.qrUrl, width:112, height:112, colorDark:'#3B010B', colorLight:'#FFFDF9', correctLevel:QRCode.CorrectLevel.M });
+      await saveCurrentSession();
     }
 
-    // ==================== DOWNLOAD & PRINT ====================
+    function makeThumb(canvas) {
+      const th = 300, tw = Math.max(1, Math.round(canvas.width * th / canvas.height));
+      const t = document.createElement('canvas'); t.width = tw; t.height = th;
+      t.getContext('2d').drawImage(canvas, 0, 0, tw, th);
+      return t.toDataURL('image/jpeg', 0.75);
+    }
+
+    async function saveCurrentSession() {
+      const canvas = $('keepsake-canvas'), f = getFrame();
+      if (!state.sessionTime) state.sessionTime = Date.now();
+      const rec = {
+        id:state.sessionId, time:state.sessionTime, caption:state.caption, captionAlign:state.captionAlign,
+        frameId:f.id, frameName:f.name, filter:state.filter, frameColor:state.frameColor,
+        stickers:state.stickers.slice(), photos:state.photos.slice(),
+        dataUrl:canvas.toDataURL('image/jpeg', 0.95), thumb:makeThumb(canvas), prints:state.sessionPrints
+      };
+      const ok = await DB.put('sessions', rec);
+      if (!ok) showToast('Could not save a copy on this tablet. Storage may be full.', 'error');
+    }
+
     function downloadPhotostripPNG(notify = true) {
       if (!state.finalDataUrl) return;
       const link = document.createElement('a');
@@ -793,50 +852,191 @@
       if (notify) showToast(`Saved Heartlingz-${state.sessionId}.png to your device!`);
     }
 
-    function printAndDownloadPhotostrip() {
-      if (!state.finalDataUrl) return;
-      const copies = parseInt($('select-copies').value, 10) || 1;
-      downloadPhotostripPNG(false);
-      const printArea = $('print-area'); printArea.innerHTML = '';
-      for (let i = 0; i < copies; i++) { const img = document.createElement('img'); img.src = state.finalDataUrl; printArea.appendChild(img); }
-      state.owner.printsCount += copies; recordSessionInHistory(copies);
-      showToast(`Downloading PNG & preparing ${copies} print ${copies > 1 ? 'copies' : 'copy'}...`);
-      setTimeout(() => window.print(), 250);
-    }
-
-    function recordSessionInHistory(copiesAdded = 0) {
-      const existing = state.owner.history.find(h => h.id === state.sessionId);
-      if (existing) { existing.prints += copiesAdded; existing.dataUrl = state.finalDataUrl; existing.qrUrl = state.qrUrl; }
-      else {
-        state.owner.sessionsCount += 1;
-        state.owner.history.unshift({ id:state.sessionId, caption:state.caption, layout:getFrame().name, prints:copiesAdded, time:new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }), dataUrl:state.finalDataUrl, qrUrl:state.qrUrl });
-      }
-    }
-
-    function finishAndNextGuest() { recordSessionInHistory(0); resetSession(); showToast('Ready for the next guest!'); }
+    function finishAndNextGuest() { resetSession(); showToast('Ready for the next guest!'); }
     function resetSession() {
       state.photos = Array(getFrame().n).fill(null); state.retakeIndex = null;
-      state.sessionId = generateSessionId(); state.finalDataUrl = null;
+      state.sessionId = generateSessionId(); state.sessionTime = null; state.sessionPrints = 0; state.finalDataUrl = null;
+      state.stickers = []; state.selectedSticker = null;
       $('input-caption').value = 'A lovely day...'; state.caption = 'A lovely day...';
       goToStep(1);
     }
 
-    // ==================== DIGITAL GALLERY MODAL ====================
-    function openDigitalPortalModal() {
-      $('modal-qr-url-display').textContent = state.qrUrl;
-      $('modal-strip-preview').src = state.finalDataUrl;
-      const grid = $('modal-individual-photos'); grid.innerHTML = '';
-      state.photos.forEach((src, i) => {
-        const btn = document.createElement('button');
-        btn.type = 'button'; btn.title = `Download Shot #${i + 1}`;
-        btn.className = 'group relative aspect-[3/4] rounded-xl overflow-hidden border border-sandgold shadow-sm cursor-pointer';
-        btn.innerHTML = `<img src="${src}" class="w-full h-full object-cover" /><div class="absolute inset-0 bg-deepwine/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity"><span class="text-[10px] font-bold text-champagne px-2 py-1 rounded bg-burgundy">Save #${i + 1}</span></div>`;
-        btn.onclick = () => { const a = document.createElement('a'); a.download = `Heartlingz-${state.sessionId}-Shot-${i + 1}.jpg`; a.href = src; a.click(); showToast(`Saved individual photo #${i + 1}!`); };
-        grid.appendChild(btn);
-      });
-      $('digital-portal-modal').classList.remove('hidden');
+    // ==================== PRINT STUDIO ====================
+    const PRINT_LAYOUTS = [
+      { id:'single',  name:'Single keepsake',             desc:'Original shape, one keepsake per page' },
+      { id:'regular', name:'Regular / Classic photostrip', desc:'2 vertical strips per 4R sheet' },
+      { id:'mini',    name:'Mini keychain photostrip',    desc:'4 small strips per 4R sheet' }
+    ];
+    const PRINT_SPECS = {
+      single:  'Prints your keepsake at its own size. Choose any paper size in the print window.',
+      regular: '4R landscape sheet: 6 × 4 in (15.24 × 10.16 cm), 1800 × 1200 px at 300 DPI. Two portrait strips, 3 × 4 in each (900 × 1200 px). The first strip is on the left and the second on the right (3 to 6 in), so both edges meet cleanly in the center.',
+      mini:    '4R landscape sheet: 15.24 × 10.16 cm (1800 × 1200 px at 300 DPI). Four strips standing upright, 3.3 cm wide × 8.3 cm tall (390 × 980 px) each, side by side: 13.2 × 8.3 cm in total, centered with about 1 cm white margin. Cut along the lines after printing.'
+    };
+    const SHEET_CSS = '@page{size:6in 4in;margin:0}@media print{html,body{margin:0!important;padding:0!important;background:#fff!important}body>*:not(#print-area){display:none!important}#print-area{position:static!important;display:block!important;width:6in!important;height:auto!important;padding:0!important;margin:0!important;gap:0!important;background:#fff!important}#print-area img{display:block!important;width:6in!important;height:4in!important;max-height:none!important;object-fit:fill!important;box-shadow:none!important;break-after:page;page-break-after:always}#print-area img:last-child{break-after:auto;page-break-after:auto}}';
+    const pctx = { src:null, id:null, layout:'regular' };
+
+    function renderPrintOptions() {
+      $('print-layout-options').innerHTML = PRINT_LAYOUTS.map(l => {
+        const on = l.id === pctx.layout;
+        return `<button type="button" onclick="setPrintLayout('${l.id}')" class="w-full text-left p-3.5 rounded-2xl border-2 transition-all cursor-pointer ${on ? 'border-burgundy bg-cream ring-2 ring-burgundy/25' : 'border-sandgold bg-cream/60'}"><p class="font-serif text-base font-bold text-deepwine">${esc(l.name)}</p><p class="text-xs text-maroon/80">${esc(l.desc)}</p></button>`;
+      }).join('');
+      $('print-spec').textContent = PRINT_SPECS[pctx.layout];
+      $('fill-row').classList.toggle('hidden', pctx.layout === 'single');
+      $('cut-row').classList.toggle('hidden', pctx.layout !== 'mini');
     }
-    function closeDigitalPortalModal() { $('digital-portal-modal').classList.add('hidden'); }
+    function setPrintLayout(id) { pctx.layout = id; renderPrintOptions(); refreshPrintPreview(); }
+
+    function openPrintModal(src, id) {
+      pctx.src = src || state.finalDataUrl; pctx.id = id || state.sessionId;
+      if (!pctx.src) return;
+      $('print-ref').textContent = pctx.id;
+      renderPrintOptions(); $('print-modal').classList.remove('hidden'); refreshPrintPreview();
+    }
+    function closePrintModal() { $('print-modal').classList.add('hidden'); }
+
+    function fitDraw(ctx, img, x, y, w, h, fill) {
+      const ir = img.width / img.height, br = w / h;
+      if (fill) {
+        let sw, sh, sx, sy;
+        if (ir > br) { sh = img.height; sw = sh * br; sx = (img.width - sw) / 2; sy = 0; }
+        else { sw = img.width; sh = sw / br; sx = 0; sy = (img.height - sh) / 2; }
+        ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+      } else {
+        let dw, dh;
+        if (ir > br) { dw = w; dh = w / ir; } else { dh = h; dw = h * ir; }
+        ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+      }
+    }
+
+    function buildPrintSheet(img, layout, fill, cutMarks) {
+      const c = document.createElement('canvas'); c.width = 1800; c.height = 1200;
+      const x = c.getContext('2d'); x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, 1800, 1200);
+      if (layout === 'regular') {
+        for (let i = 0; i < 2; i++) fitDraw(x, img, i * 900, 0, 900, 1200, fill);
+      } else if (layout === 'mini') {
+        const sw = 390, sh = 980, sx = 120, sy = 110;
+        for (let i = 0; i < 4; i++) fitDraw(x, img, sx + i * sw, sy, sw, sh, fill);
+        if (cutMarks) {
+          x.strokeStyle = '#8a8a8a'; x.lineWidth = 2; x.beginPath();
+          for (let i = 0; i <= 4; i++) { const px = sx + i * sw; x.moveTo(px, sy - 85); x.lineTo(px, sy - 20); x.moveTo(px, sy + sh + 20); x.lineTo(px, sy + sh + 85); }
+          [sy, sy + sh].forEach(py => { x.moveTo(sx - 90, py); x.lineTo(sx - 25, py); x.moveTo(sx + 4 * sw + 25, py); x.lineTo(sx + 4 * sw + 90, py); });
+          x.stroke();
+        }
+      }
+      return c;
+    }
+
+    async function refreshPrintPreview() {
+      if (!pctx.src) return;
+      const img = await loadImage(pctx.src);
+      if (pctx.layout === 'single') { $('print-preview').src = pctx.src; return; }
+      const c = buildPrintSheet(img, pctx.layout, $('print-fill').checked, $('print-cutmarks').checked);
+      $('print-preview').src = c.toDataURL('image/jpeg', 0.85);
+    }
+
+    async function bumpPrints(copies) {
+      if (pctx.id === state.sessionId) state.sessionPrints += copies;
+      const rec = await DB.get('sessions', pctx.id);
+      if (rec) { rec.prints = (rec.prints || 0) + copies; await DB.put('sessions', rec); }
+      if (state.mode === 'owner') renderOwnerSaved();
+    }
+
+    async function doPrint() {
+      const copies = parseInt($('print-copies').value, 10) || 1;
+      let src = pctx.src;
+      if (pctx.layout === 'single') { $('print-page-style').textContent = ''; }
+      else {
+        const img = await loadImage(pctx.src);
+        src = buildPrintSheet(img, pctx.layout, $('print-fill').checked, $('print-cutmarks').checked).toDataURL('image/png');
+        $('print-page-style').textContent = SHEET_CSS;
+      }
+      const area = $('print-area'); area.innerHTML = ''; const imgs = [];
+      for (let i = 0; i < copies; i++) { const im = document.createElement('img'); im.src = src; area.appendChild(im); imgs.push(im); }
+      await Promise.all(imgs.map(i => i.decode().catch(() => {})));
+      await bumpPrints(copies);
+      closePrintModal();
+      showToast(`Preparing ${copies} ${copies > 1 ? 'sheets' : 'sheet'} to print...`);
+      setTimeout(() => window.print(), 200);
+    }
+    window.addEventListener('afterprint', () => { $('print-page-style').textContent = ''; });
+
+    async function downloadSheet() {
+      const a = document.createElement('a');
+      if (pctx.layout === 'single') { a.href = pctx.src; a.download = `Heartlingz-${pctx.id}.${pctx.src.startsWith('data:image/png') ? 'png' : 'jpg'}`; }
+      else {
+        const img = await loadImage(pctx.src);
+        a.href = buildPrintSheet(img, pctx.layout, $('print-fill').checked, $('print-cutmarks').checked).toDataURL('image/png');
+        a.download = `Heartlingz-${pctx.id}-${pctx.layout}-4R.png`;
+      }
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      showToast('Sheet downloaded.');
+    }
+
+    // ==================== OWNER: SAVED KEEPSAKES ====================
+    let savedCache = [], savedShown = 24;
+
+    async function renderOwnerSaved() {
+      savedCache = (await DB.all('sessions')).sort((a, b) => b.time - a.time);
+      $('owner-stat-sessions').textContent = savedCache.length;
+      $('owner-stat-prints').textContent = savedCache.reduce((s, r) => s + (r.prints || 0), 0);
+      drawOwnerSaved();
+      try {
+        if (navigator.storage && navigator.storage.estimate) {
+          const e = await navigator.storage.estimate();
+          $('owner-storage').textContent = `Using about ${Math.round((e.usage || 0) / 1048576)} MB of tablet storage.`;
+        }
+      } catch (err) {}
+    }
+
+    function drawOwnerSaved() {
+      const q = $('owner-search').value.trim().toLowerCase();
+      const list = savedCache.filter(r => !q || r.id.toLowerCase().includes(q) || (r.caption || '').toLowerCase().includes(q));
+      const el = $('owner-saved-grid'); el.innerHTML = '';
+      if (!list.length) { el.innerHTML = '<div class="col-span-full p-4 rounded-2xl bg-champagne/50 border border-sandgold text-sm text-maroon/80 text-center">No saved keepsakes yet. Finished keepsakes appear here automatically.</div>'; $('owner-more').classList.add('hidden'); return; }
+      list.slice(0, savedShown).forEach(r => {
+        const d = new Date(r.time);
+        const card = document.createElement('div');
+        card.className = 'p-3 rounded-2xl bg-champagne/70 border border-sandgold flex flex-col gap-2';
+        card.innerHTML = `<div class="flex items-center justify-center bg-cream/70 rounded-xl p-2 h-44"><img src="${r.thumb}" alt="" class="max-h-full w-auto rounded shadow-sm" /></div>
+          <div><p class="font-mono text-xs font-bold text-burgundy">${esc(r.id)}</p>
+          <p class="text-[11px] text-maroon/80">${esc(d.toLocaleDateString())} ${esc(d.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }))}</p>
+          <p class="font-serif text-sm font-semibold text-deepwine truncate">"${esc(r.caption || '')}"</p>
+          <p class="text-[11px] text-maroon/80">${esc(r.frameName || '')} &bull; ${r.prints || 0} printed</p></div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-act="print" class="px-2 py-2 rounded-full bg-burgundy text-champagne text-xs font-bold hover:bg-maroon cursor-pointer">Print</button>
+            <button type="button" data-act="save" class="px-2 py-2 rounded-full bg-sandgold text-deepwine text-xs font-bold hover:bg-sandgold/80 cursor-pointer">Download</button>
+            <button type="button" data-act="email" class="px-2 py-2 rounded-full bg-sandgold text-deepwine text-xs font-bold hover:bg-sandgold/80 cursor-pointer">Email / Share</button>
+            <button type="button" data-act="del" class="px-2 py-2 rounded-full bg-cream text-burgundy border border-burgundy/30 text-xs font-bold hover:bg-champagne cursor-pointer">Delete</button>
+          </div>`;
+        card.querySelector('[data-act=print]').onclick = () => openPrintModal(r.dataUrl, r.id);
+        card.querySelector('[data-act=save]').onclick = () => { const a = document.createElement('a'); a.href = r.dataUrl; a.download = `Heartlingz-${r.id}.jpg`; document.body.appendChild(a); a.click(); document.body.removeChild(a); showToast(`Saved ${r.id}.jpg`); };
+        card.querySelector('[data-act=email]').onclick = () => emailOrShare(r);
+        card.querySelector('[data-act=del]').onclick = () => deleteSaved(r.id);
+        el.appendChild(card);
+      });
+      $('owner-more').classList.toggle('hidden', list.length <= savedShown);
+    }
+
+    async function emailOrShare(r) {
+      try {
+        const blob = await (await fetch(r.dataUrl)).blob();
+        const file = new File([blob], `Heartlingz-${r.id}.jpg`, { type:'image/jpeg' });
+        if (navigator.canShare && navigator.canShare({ files:[file] })) {
+          await navigator.share({ files:[file], title:'Your Heartlingz keepsake', text:'Your photostrip from Heartlingz Photobooth' });
+          return;
+        }
+      } catch (e) { if (e && e.name === 'AbortError') return; }
+      const a = document.createElement('a'); a.href = r.dataUrl; a.download = `Heartlingz-${r.id}.jpg`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      const to = window.prompt('Guest email address (optional). The photo was downloaded. Attach it to the email.') || '';
+      const subject = encodeURIComponent('Your Heartlingz Photobooth keepsake');
+      const body = encodeURIComponent(`Hi! Thank you for visiting Heartlingz Photobooth. Your keepsake (${r.id}) is attached.`);
+      window.location.href = `mailto:${encodeURIComponent(to)}?subject=${subject}&body=${body}`;
+    }
+
+    async function deleteSaved(id) {
+      if (!window.confirm(`Delete keepsake ${id} permanently?`)) return;
+      await DB.del('sessions', id); renderOwnerSaved();
+    }
 
     // ==================== CUSTOM PNG FRAMES ====================
     async function prepareFrameAsset(f) {
@@ -871,7 +1071,7 @@
           await prepareFrameAsset(f);
           if (f.invalid) { showToast(`"${file.name}" has no see-through windows.`, 'error'); continue; }
           state.customFrames.push(f);
-          await DB.put({ id:f.id, name:f.name, dataUrl:f.dataUrl });
+          await DB.put('frames', { id:f.id, name:f.name, dataUrl:f.dataUrl });
           showToast(`Added "${f.name}" (${f.n} photos)`);
         } catch (err) { showToast('Could not read that PNG.', 'error'); }
       }
@@ -881,7 +1081,7 @@
     async function deleteFrame(id) {
       if (!window.confirm('Delete this frame from the booth?')) return;
       state.customFrames = state.customFrames.filter(f => f.id !== id);
-      await DB.del(id);
+      await DB.del('frames', id);
       if (state.frameId === id) { state.frameId = 'strip'; state.photos = Array(4).fill(null); }
       renderOwnerFrames(); renderFrameGrid();
     }
@@ -897,7 +1097,7 @@
         row.innerHTML = `<div class="rounded-lg overflow-hidden border border-burgundy/25 shrink-0 peach"><img src="${f.dataUrl}" class="block h-20 w-auto" alt="" /></div>
           <div class="flex-1 min-w-0"><input type="text" value="${esc(f.name)}" maxlength="28" class="frame-name w-full px-3 py-2 rounded-xl bg-cream border border-burgundy/25 text-deepwine text-sm font-semibold outline-none" /><p class="text-[11px] text-maroon/80 mt-1">${f.n} photo window${f.n > 1 ? 's' : ''} found</p></div>
           <button type="button" class="del px-3.5 py-2 rounded-full bg-burgundy text-champagne text-xs font-bold hover:bg-maroon cursor-pointer">Delete</button>`;
-        row.querySelector('.frame-name').onchange = async e => { f.name = e.target.value.trim() || f.name; await DB.put({ id:f.id, name:f.name, dataUrl:f.dataUrl }); renderFrameGrid(); };
+        row.querySelector('.frame-name').onchange = async e => { f.name = e.target.value.trim() || f.name; await DB.put('frames', { id:f.id, name:f.name, dataUrl:f.dataUrl }); renderFrameGrid(); };
         row.querySelector('.del').onclick = () => deleteFrame(f.id);
         el.appendChild(row);
       });
@@ -905,9 +1105,8 @@
 
     // ==================== OWNER ====================
     function saveOwnerSettings() {
-      const wm = $('owner-watermark-input').value.trim(), base = $('owner-qr-baseurl-input').value.trim();
+      const wm = $('owner-watermark-input').value.trim();
       if (wm) state.owner.watermark = wm;
-      if (base) state.owner.qrBaseUrl = base;
       state.owner.countdownSeconds = parseInt($('owner-timer-select').value, 10) || 3;
       state.owner.auto = $('owner-auto-select').value === 'auto';
       state.owner.pin = $('owner-pin-input').value.trim();
@@ -915,29 +1114,14 @@
       showToast('Owner studio settings saved!');
     }
 
-    function renderOwnerDashboard() {
-      $('owner-stat-sessions').textContent = state.owner.sessionsCount;
-      $('owner-stat-prints').textContent = state.owner.printsCount;
-      renderOwnerFrames();
-      const logEl = $('owner-session-log');
-      if (!state.owner.history.length) { logEl.innerHTML = '<div class="p-4 rounded-2xl bg-champagne/50 border border-sandgold text-sm text-maroon/80 text-center">No completed keepsakes yet in this session.</div>'; return; }
-      logEl.innerHTML = '';
-      state.owner.history.forEach(item => {
-        const row = document.createElement('div');
-        row.className = 'p-3.5 rounded-2xl bg-champagne/70 border border-sandgold flex items-center justify-between gap-3';
-        row.innerHTML = `<div class="flex items-center gap-3"><img src="${item.dataUrl}" class="w-10 h-14 object-cover rounded border border-burgundy/25" /><div><p class="font-mono text-xs font-bold text-burgundy">${esc(item.id)} &bull; ${esc(item.time)}</p><p class="font-serif text-sm font-semibold text-deepwine">"${esc(item.caption)}"</p><p class="text-[11px] text-maroon/80">${esc(item.layout)} &bull; ${item.prints} printed</p></div></div>
-          <button type="button" class="px-3.5 py-2 rounded-full bg-burgundy text-champagne text-xs font-bold hover:bg-maroon cursor-pointer">Download</button>`;
-        row.querySelector('button').onclick = () => { const a = document.createElement('a'); a.download = `Heartlingz-${item.id}.png`; a.href = item.dataUrl; a.click(); showToast(`Re-downloaded ${item.id}.png`); };
-        logEl.appendChild(row);
-      });
-    }
+    function renderOwnerDashboard() { renderOwnerFrames(); renderOwnerSaved(); }
 
     // ==================== STARTUP ====================
     window.addEventListener('DOMContentLoaded', async () => {
+      try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
       loadOwnerPrefs();
-      renderFrameGrid();
-      updateStep2Indicators();
-      const saved = await DB.all();
+      renderFrameGrid(); updateStep2Indicators(); updateAlignButtons(); renderStickerTray();
+      const saved = await DB.all('frames');
       for (const rec of saved) {
         try { const f = await prepareFrameAsset({ id:rec.id, name:rec.name, dataUrl:rec.dataUrl }); if (!f.invalid) state.customFrames.push(f); } catch (e) {}
       }

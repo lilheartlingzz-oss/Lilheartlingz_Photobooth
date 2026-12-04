@@ -734,7 +734,7 @@
     }
 
     function drawCustomFooter(ctx, W, H, f) {
-      const y0 = f.wins[f.wins.length - 1].y1 * H, sp = H - y0;
+      const y0 = Math.max(...f.wins.map(q => q.y1)) * H, sp = H - y0;
       state.noFooter = sp < H * 0.07;
       if (state.noFooter) return;
       const cy = y0 + sp / 2, padX = W * 0.08, s1 = Math.min(W * 0.05, sp * 0.2);
@@ -864,15 +864,18 @@
     // ==================== PRINT STUDIO ====================
     const PRINT_LAYOUTS = [
       { id:'single',  name:'Single keepsake',             desc:'Original shape, one keepsake per page' },
-      { id:'regular', name:'Regular / Classic photostrip', desc:'2 vertical strips per 4R sheet' },
-      { id:'mini',    name:'Mini keychain photostrip',    desc:'4 small strips per 4R sheet' }
+      { id:'regular', name:'Regular / Classic photostrip', desc:'2 strips per 4R portrait sheet (4 × 6 in)' },
+      { id:'mini',    name:'Mini keychain photostrip',    desc:'4 strips per 4R landscape sheet (6 × 4 in)' }
     ];
     const PRINT_SPECS = {
       single:  'Prints your keepsake at its own size. Choose any paper size in the print window.',
-      regular: '4R landscape sheet: 6 × 4 in (15.24 × 10.16 cm), 1800 × 1200 px at 300 DPI. Two portrait strips, 3 × 4 in each (900 × 1200 px). The first strip is on the left and the second on the right (3 to 6 in), so both edges meet cleanly in the center.',
-      mini:    '4R landscape sheet: 15.24 × 10.16 cm (1800 × 1200 px at 300 DPI). Four strips standing upright, 3.3 cm wide × 8.3 cm tall (390 × 980 px) each, side by side: 13.2 × 8.3 cm in total, centered with about 1 cm white margin. Cut along the lines after printing.'
+      regular: '4R portrait sheet: 4 × 6 in (10.16 × 15.24 cm), 1200 × 1800 px at 300 DPI. Two photostrips side by side, 2 × 6 in each (600 × 1800 px). The first strip is on the left and the second on the right, so both edges meet cleanly in the center.',
+      mini:    '4R landscape sheet: 6 × 4 in (1800 × 1200 px at 300 DPI). Four photostrips side by side, 1.3 × 3.3 in each (390 × 990 px), centered as one collage with an even white border. Cut along the marks after printing.'
     };
-    const SHEET_CSS = '@page{size:6in 4in;margin:0}@media print{html,body{margin:0!important;padding:0!important;background:#fff!important}body>*:not(#print-area){display:none!important}#print-area{position:static!important;display:block!important;width:6in!important;height:auto!important;padding:0!important;margin:0!important;gap:0!important;background:#fff!important}#print-area img{display:block!important;width:6in!important;height:4in!important;max-height:none!important;object-fit:fill!important;box-shadow:none!important;break-after:page;page-break-after:always}#print-area img:last-child{break-after:auto;page-break-after:auto}}';
+    const PRINT_PAGE = { regular:[4, 6], mini:[6, 4] };
+    function sheetCss(wIn, hIn) {
+      return `@page{size:${wIn}in ${hIn}in;margin:0}@media print{html,body{margin:0!important;padding:0!important;background:#fff!important}body>*:not(#print-area){display:none!important}#print-area{position:static!important;display:block!important;width:${wIn}in!important;height:auto!important;padding:0!important;margin:0!important;gap:0!important;background:#fff!important}#print-area img{display:block!important;width:${wIn}in!important;height:${hIn}in!important;max-height:none!important;object-fit:fill!important;box-shadow:none!important;break-after:page;page-break-after:always}#print-area img:last-child{break-after:auto;page-break-after:auto}}`;
+    }
     const pctx = { src:null, id:null, layout:'regular' };
 
     function renderPrintOptions() {
@@ -909,16 +912,21 @@
     }
 
     function buildPrintSheet(img, layout, fill, cutMarks) {
-      const c = document.createElement('canvas'); c.width = 1800; c.height = 1200;
-      const x = c.getContext('2d'); x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, 1800, 1200);
+      const c = document.createElement('canvas');
       if (layout === 'regular') {
-        for (let i = 0; i < 2; i++) fitDraw(x, img, i * 900, 0, 900, 1200, fill);
-      } else if (layout === 'mini') {
-        const sw = 390, sh = 980, sx = 120, sy = 110;
+        // 4R portrait: 4 x 6 in = 1200 x 1800 px. Two strips, 2 x 6 in (600 x 1800 px) each.
+        c.width = 1200; c.height = 1800;
+        const x = c.getContext('2d'); x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, 1200, 1800);
+        for (let i = 0; i < 2; i++) fitDraw(x, img, i * 600, 0, 600, 1800, fill);
+      } else {
+        // 4R landscape: 6 x 4 in = 1800 x 1200 px. Four strips, 1.3 x 3.3 in (390 x 990 px) each, centered.
+        c.width = 1800; c.height = 1200;
+        const x = c.getContext('2d'); x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, 1800, 1200);
+        const sw = 390, sh = 990, sx = (1800 - 4 * sw) / 2, sy = (1200 - sh) / 2;
         for (let i = 0; i < 4; i++) fitDraw(x, img, sx + i * sw, sy, sw, sh, fill);
         if (cutMarks) {
           x.strokeStyle = '#8a8a8a'; x.lineWidth = 2; x.beginPath();
-          for (let i = 0; i <= 4; i++) { const px = sx + i * sw; x.moveTo(px, sy - 85); x.lineTo(px, sy - 20); x.moveTo(px, sy + sh + 20); x.lineTo(px, sy + sh + 85); }
+          for (let i = 0; i <= 4; i++) { const px = sx + i * sw; x.moveTo(px, sy - 80); x.lineTo(px, sy - 20); x.moveTo(px, sy + sh + 20); x.lineTo(px, sy + sh + 80); }
           [sy, sy + sh].forEach(py => { x.moveTo(sx - 90, py); x.lineTo(sx - 25, py); x.moveTo(sx + 4 * sw + 25, py); x.lineTo(sx + 4 * sw + 90, py); });
           x.stroke();
         }
@@ -948,7 +956,7 @@
       else {
         const img = await loadImage(pctx.src);
         src = buildPrintSheet(img, pctx.layout, $('print-fill').checked, $('print-cutmarks').checked).toDataURL('image/png');
-        $('print-page-style').textContent = SHEET_CSS;
+        $('print-page-style').textContent = sheetCss(PRINT_PAGE[pctx.layout][0], PRINT_PAGE[pctx.layout][1]);
       }
       const area = $('print-area'); area.innerHTML = ''; const imgs = [];
       for (let i = 0; i < copies; i++) { const im = document.createElement('img'); im.src = src; area.appendChild(im); imgs.push(im); }
@@ -1041,21 +1049,40 @@
     // ==================== CUSTOM PNG FRAMES ====================
     async function prepareFrameAsset(f) {
       const img = await loadImage(f.dataUrl);
-      const w = 300, h = Math.round(w * img.naturalHeight / img.naturalWidth);
+      const w = 320, h = Math.round(w * img.naturalHeight / img.naturalWidth), total = w * h;
       const c = document.createElement('canvas'); c.width = w; c.height = h;
       const cx = c.getContext('2d'); cx.drawImage(img, 0, 0, w, h);
-      const d = cx.getImageData(0, 0, w, h).data, runs = []; let cur = null;
-      for (let y = 0; y < h; y++) {
-        let a0 = w, a1 = -1;
-        for (let i = 0; i < w; i++) if (d[(y * w + i) * 4 + 3] < 128) { if (i < a0) a0 = i; if (i > a1) a1 = i; }
-        if (a1 >= 0) { if (!cur) cur = { x0:a0, x1:a1, y0:y, y1:y }; else { cur.x0 = Math.min(cur.x0, a0); cur.x1 = Math.max(cur.x1, a1); cur.y1 = y; } }
-        else if (cur) { runs.push(cur); cur = null; }
+      const d = cx.getImageData(0, 0, w, h).data;
+      const mask = new Uint8Array(total);
+      for (let i = 0; i < total; i++) mask[i] = d[i * 4 + 3] < 128 ? 1 : 0;
+      // find every separate see-through area (connected components), in any arrangement
+      const label = new Int32Array(total), stack = new Int32Array(total), comps = [];
+      let id = 0;
+      for (let st = 0; st < total; st++) {
+        if (!mask[st] || label[st]) continue;
+        id++; let sp = 0; stack[sp++] = st; label[st] = id;
+        let area = 0, x0 = w, x1 = 0, y0 = h, y1 = 0;
+        while (sp) {
+          const p = stack[--sp]; area++;
+          const px = p % w, py = (p / w) | 0;
+          if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py;
+          if (px > 0 && mask[p - 1] && !label[p - 1]) { label[p - 1] = id; stack[sp++] = p - 1; }
+          if (px < w - 1 && mask[p + 1] && !label[p + 1]) { label[p + 1] = id; stack[sp++] = p + 1; }
+          if (py > 0 && mask[p - w] && !label[p - w]) { label[p - w] = id; stack[sp++] = p - w; }
+          if (py < h - 1 && mask[p + w] && !label[p + w]) { label[p + w] = id; stack[sp++] = p + w; }
+        }
+        comps.push({ area, x0, y0, x1, y1 });
       }
-      if (cur) runs.push(cur);
-      const ok = runs.filter(r => r.y1 - r.y0 > h * 0.03 && r.x1 - r.x0 > w * 0.1);
-      if (ok.length < 1 || ok.length > 6) { f.invalid = true; return f; }
-      const last = ok[ok.length - 1]; let r = 0, g = 0, b = 0, n = 0;
-      for (let y = Math.min(h - 1, last.y1 + 3); y < h; y++) for (let i = 0; i < w; i += 3) { const k = (y * w + i) * 4; if (d[k + 3] > 200) { r += d[k]; g += d[k + 1]; b += d[k + 2]; n++; } }
+      let ok = comps.filter(q => q.area >= total * 0.012 && q.area < total * 0.9);
+      if (ok.length < 1 || ok.length > 8) { f.invalid = true; return f; }
+      // reading order: top to bottom, then left to right
+      ok.sort((a, b) => a.y0 - b.y0);
+      const rows = [];
+      ok.forEach(q => { const r = rows.find(rw => Math.abs(rw[0].y0 - q.y0) < h * 0.06); if (r) r.push(q); else rows.push([q]); });
+      ok = rows.flatMap(rw => rw.sort((a, b) => a.x0 - b.x0));
+      const lowest = Math.max(...ok.map(q => q.y1));
+      let r = 0, g = 0, b = 0, n = 0;
+      for (let y = Math.min(h - 1, lowest + 3); y < h; y++) for (let i = 0; i < w; i += 3) { const k = (y * w + i) * 4; if (d[k + 3] > 200) { r += d[k]; g += d[k + 1]; b += d[k + 2]; n++; } }
       f.txtCol = (n && (0.3 * r + 0.59 * g + 0.11 * b) / n > 150) ? '#3B010B' : '#FFFDF9';
       f.wins = ok.map(q => ({ x0:q.x0 / w, y0:q.y0 / h, x1:(q.x1 + 1) / w, y1:(q.y1 + 1) / h }));
       f.ar = f.wins.reduce((s, q) => s + ((q.x1 - q.x0) * img.naturalWidth) / ((q.y1 - q.y0) * img.naturalHeight), 0) / f.wins.length;
